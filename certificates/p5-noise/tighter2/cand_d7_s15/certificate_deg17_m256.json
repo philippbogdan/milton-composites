@@ -1,0 +1,230 @@
+{
+  "degree": 17,
+  "radius": 0.5205078125,
+  "reference_conductivity": 0.3153500321130379,
+  "angular_grid": 256,
+  "cell_model": {
+    "nodal_bits": 44,
+    "triangles": 86528,
+    "primitive_determinant_lcm": 161280,
+    "reference_lower": 0.9999999532822532,
+    "coefficient_radius": 1.2640903937606221e-11,
+    "effective_error": 1.264090452975872e-10,
+    "radii": [
+      2.4736368422146905e-12,
+      1.5950268663263914e-12,
+      2.156578600034679e-12,
+      2.1602095363472284e-12,
+      1.5771737838101888e-12,
+      2.678278308873043e-12
+    ]
+  },
+  "tree_model": {
+    "bits": 84,
+    "internal_nodes": 255,
+    "leaves": 256,
+    "reference_lower": 1,
+    "coeff_radii": [
+      7.0141734412593315e-15,
+      1.0974331772533418e-14,
+      1.2761158380447923e-14,
+      7.167090009306944e-15,
+      1.1009993595461822e-14,
+      1.292457296457131e-14
+    ],
+    "coefficient_radius": 6.185132016358076e-14,
+    "phase_one_fraction": "1099997863309245963428762403054914250879281125629545124438808035079653/2500000000000000000000000000000000000000000000000000000000000000000000",
+    "effective_error": 6.185144386632119e-13
+  },
+  "upper_error_budget": {
+    "degree": 17,
+    "round_kv": 1.0030354555431942e-08,
+    "round_full": 1.0391056681457857e-08,
+    "cleared_r": 1.0030358406265128e-08,
+    "cleared_s": 1.0391057200376227e-08,
+    "disk_margin": 0.002506260503352646,
+    "low_order": 1.5262589339787386e-06,
+    "tail": 3.609932653006104e-05,
+    "total": 3.7625585464039783e-05,
+    "base_floor": 0.9999999532824015,
+    "weighted_kv": 5601.773442231691,
+    "weighted_df": 201.44567960802829,
+    "physical_low": 4.813058376853728e-07,
+    "physical_tail": 1.1383923780513794e-05,
+    "physical_total": 1.1865229618199169e-05,
+    "analytic_radius": 0.995,
+    "weight_ratio": 1.0000000000000018,
+    "norm_inflation": 2.000000000718711,
+    "stored_round": 3.384236645893203e-14
+  },
+  "lower_error_budget": {
+    "degree": 17,
+    "round_kv": 1.6110372625706017e-08,
+    "round_full": 1.6127265814760702e-08,
+    "cleared_r": 1.6127274468581195e-08,
+    "cleared_s": 0.0,
+    "disk_margin": 0.002506260503352646,
+    "low_order": 9.744598927195546e-07,
+    "tail": 3.6099328216532696e-05,
+    "total": 3.707378810925225e-05,
+    "base_floor": 0.9999999532824015,
+    "weighted_kv": 8997.354681770774,
+    "weighted_df": 9.434543642318058,
+    "physical_low": 3.0729599230436903e-07,
+    "physical_tail": 1.1383924312342685e-05,
+    "physical_total": 1.1691220304647055e-05,
+    "analytic_radius": 0.995,
+    "weight_ratio": 1.0000000000000018,
+    "norm_inflation": 2.000000000718711,
+    "stored_round": 3.384238989983047e-14
+  },
+  "tree_error_budget": {
+    "degree": 17,
+    "round_kv": 1.4062678761975674e-08,
+    "round_full": 1.4501534014351705e-08,
+    "cleared_r": 1.4062683987613872e-08,
+    "cleared_s": 1.4501534353662227e-08,
+    "disk_margin": 0.0025062656394817255,
+    "low_order": 2.1385686433246195e-06,
+    "tail": 3.609932653006147e-05,
+    "total": 3.823789517338609e-05,
+    "base_floor": 0.9999999999999247,
+    "weighted_kv": 6446.7299299803,
+    "weighted_df": 201.1836676573655,
+    "physical_low": 6.743977241470483e-07,
+    "physical_tail": 1.138392378051393e-05,
+    "physical_total": 1.2058321504660977e-05,
+    "analytic_radius": 0.995,
+    "weight_ratio": 1.0000000000000018,
+    "norm_inflation": 2.0000000007191017,
+    "stored_round": 3.379869329850593e-14
+  },
+  "upper_gap": {
+    "pages": [
+      {
+        "page": 0,
+        "numerator": 420071440,
+        "denominator": 1099511627776,
+        "grid": 410034540,
+        "fft": 479509,
+        "angular": 5103154,
+        "radial": 4454237,
+        "indices": [
+          0,
+          3,
+          14
+        ]
+      },
+      {
+        "page": 1,
+        "numerator": 432502070,
+        "denominator": 1099511627776,
+        "grid": 427479360,
+        "fft": 425767,
+        "angular": 142706,
+        "radial": 4454237,
+        "indices": [
+          13,
+          12,
+          5
+        ]
+      },
+      {
+        "page": 2,
+        "numerator": 420071420,
+        "denominator": 1099511627776,
+        "grid": 410034520,
+        "fft": 479509,
+        "angular": 5103154,
+        "radial": 4454237,
+        "indices": [
+          3,
+          0,
+          17
+        ]
+      },
+      {
+        "page": 3,
+        "numerator": 420071420,
+        "denominator": 1099511627776,
+        "grid": 410034520,
+        "fft": 479509,
+        "angular": 5103154,
+        "radial": 4454237,
+        "indices": [
+          3,
+          0,
+          17
+        ]
+      }
+    ],
+    "polynomial_upper": 0.00039335834117082413,
+    "subtraction_error": 2.2062171028479374e-13,
+    "upper_bound": 0.00041728201955186576
+  },
+  "lower_gap": {
+    "pages": [
+      {
+        "page": 0,
+        "numerator": 412712399,
+        "denominator": 1099511627776,
+        "grid": 402904104,
+        "fft": 473644,
+        "angular": 4880796,
+        "radial": 4453855,
+        "indices": [
+          3,
+          0,
+          17
+        ]
+      },
+      {
+        "page": 1,
+        "numerator": 435317179,
+        "denominator": 1099511627776,
+        "grid": 429658960,
+        "fft": 428963,
+        "angular": 775401,
+        "radial": 4453855,
+        "indices": [
+          2,
+          12,
+          5
+        ]
+      },
+      {
+        "page": 2,
+        "numerator": 412712383,
+        "denominator": 1099511627776,
+        "grid": 402904088,
+        "fft": 473644,
+        "angular": 4880796,
+        "radial": 4453855,
+        "indices": [
+          0,
+          3,
+          14
+        ]
+      },
+      {
+        "page": 3,
+        "numerator": 433727012,
+        "denominator": 1099511627776,
+        "grid": 428713132,
+        "fft": 425555,
+        "angular": 134470,
+        "radial": 4453855,
+        "indices": [
+          15,
+          9,
+          8
+        ]
+      }
+    ],
+    "polynomial_upper": 0.0003959186678912374,
+    "subtraction_error": 2.206205904710878e-13,
+    "upper_bound": 0.00041966833695872584
+  },
+  "uniform_upper_bound": 0.00041966833695872584,
+  "matched_fraction_upper_bound": 0.0004334041851380611
+}
