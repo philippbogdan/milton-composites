@@ -1,0 +1,527 @@
+{
+ "constants": {
+  "b": "8/17",
+  "rho": "15/32",
+  "a": "17/64",
+  "c_outer": "16/9"
+ },
+ "parameters": {
+  "eta": 0.5,
+  "theta": 0.4,
+  "eps": 0.021250000000000005,
+  "eps_formula": "a theta^2 / 2",
+  "pattern": "dyadic quadtree of the cell [-1/2,1/2]^2, the origin a corner of the squares of every level; a square is a leaf when its side <= eta * depth of its centre; squares centred outside O are subdivided further; caps at the leaf centres",
+  "truncation": "squares smaller than h * eta / theta are not generated (h the spacing of the solve that sees them): the unresolved tail of the cascade"
+ },
+ "outer_body": {
+  "method": "boundary r(t) = sum_k a_k cos(4kt), Newton (Levenberg-Marquardt) on: Phi = (c+2) G*1_O - |x|^2/2 constant on the boundary (periodic Cauchy integral with the Weierstrass zeta function of Z^2, trapezoidal rule, 2048 nodes) and |O| = 8/17",
+  "fourier_coefficients": [
+   0.3866082130906266,
+   -0.025454556714943743,
+   0.002438826655329282,
+   -0.0002669907217722324,
+   2.7428218695854522e-05,
+   -2.04415526224719e-06,
+   -5.338178756820427e-08,
+   6.880604494052416e-08,
+   -1.9827955974872423e-08,
+   4.279024300187709e-09,
+   -7.798420368553233e-10,
+   1.2150403197089743e-10,
+   -1.524143060717972e-11,
+   1.1206068408569778e-12,
+   1.295677384450463e-13,
+   -8.177806865612159e-14,
+   2.3463949971195385e-14,
+   -5.212530929326003e-15,
+   9.803445726780325e-16,
+   -1.540175483787191e-16,
+   3.253957920641868e-17,
+   -2.6636700673935677e-18,
+   -7.453619509551176e-18,
+   3.912586137773842e-18,
+   -6.821970754704948e-18,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "r_axis": 0.36335087557560725,
+  "r_diagonal": 0.41479791234435026,
+  "area": 0.47058823529411764,
+  "given": {
+   "r_axis": 0.3633509,
+   "r_diagonal": 0.4147979,
+   "area": "8/17 = 0.470588235"
+  },
+  "independent_check": {
+   "method": "projected SOR for v on a 2048 x 2048 grid of the cell (quarter with mirror lines), contact set {v = psi} against the boundary from the boundary-integral solve",
+   "grid_h": 0.000244140625,
+   "nodes_disagreeing": 986,
+   "max_distance_of_disagreeing_nodes_from_boundary": 0.00011573427339812365,
+   "v_minus_psi_min": 0.0
+  }
+ },
+ "grids": {
+  "main": {
+   "region": "quarter cell [0, 0.40]^2, mirror lines x = 0 and y = 0, w = 0 at x = 0.40 and y = 0.40 (outside O); solved coarse to fine from h = 1/512",
+   "h": 0.0001220703125,
+   "h_as_fraction": "1/8192",
+   "nodes": [
+    3278,
+    3278
+   ],
+   "sweeps": 3425,
+   "residual_free_rel": 8.926913142204285e-06,
+   "caps": 10043
+  },
+  "lens_intermediate": {
+   "window": [
+    0.2933508756,
+    0.36933964513125,
+    0.0,
+    0.07000732421875
+   ],
+   "mirror": "y = 0",
+   "h": 3.0517578125e-05,
+   "h_as_fraction": "1/32768",
+   "nodes": [
+    2491,
+    2295
+   ],
+   "sweeps": 3925,
+   "residual_free_rel": 2.7200207114219665e-06,
+   "caps": 4637,
+   "data": "Dirichlet data on x = xa and y = yb from the main solve, w = 0 on x = xb"
+  },
+  "lens": {
+   "window": [
+    0.3283508756,
+    0.36635288976015623,
+    0.0,
+    0.035003662109375
+   ],
+   "mirror": "y = 0",
+   "h": 7.62939453125e-06,
+   "h_as_fraction": "1/131072",
+   "nodes": [
+    4982,
+    4589
+   ],
+   "sweeps": 5950,
+   "residual_free_rel": 1.769016186396281e-05,
+   "caps": 9289,
+   "data": "Dirichlet data on x = xa and y = yb from the intermediate solve, w = 0 on x = xb"
+  },
+  "solver": "projected SOR (red-black, omega 1.9 to 1.95) for the 5-point Laplacian, stopped when the largest change per sweep, divided by (rho/2) max(d, 4h)^2, is below 1e-12"
+ },
+ "areas": {
+  "cavities_vector_outlines": 0.22011435742225371,
+  "cavities_too_small_to_outline_raster_upper_bound": 0.0012480616569519043,
+  "cavities_total_estimate": [
+   0.22011435742225371,
+   0.22136241907920562
+  ],
+  "target_cavities": "rho b = 15/68 = 0.220588",
+  "inclusion_U": {
+   "from_outlines": 0.2504738778718639,
+   "from_outlines_and_raster": 0.24922581621491202,
+   "target": 0.25
+  },
+  "collar_area_w_zero_inside_O": 0.0009168386459350586,
+  "identity_check": "with a collar Z where w = 0, integrating the Laplacian gives |K| = rho (|O| - |Z|) = 0.220158",
+  "method": "cavity areas from the vector outlines (main solve, four quarters); cavities whose outline would fold (radius below about one spacing) counted by contact nodes times h^2, an overestimate"
+ },
+ "checks": {
+  "w_outside_O": {
+   "main": 0.0,
+   "lens": 0.0,
+   "nodes_with_w_positive_outside_O": 0
+  },
+  "w_zero_inside_O_collar": {
+   "main": {
+    "max_depth": 0.0004024245985272205,
+    "max_depth_mm_at_print": 0.0354133646703954,
+    "nodes": 15382
+   },
+   "lens": {
+    "max_depth": 2.5874054161429383e-05,
+    "max_depth_mm_at_print": 0.03643066825929257,
+    "nodes": 14001
+   },
+   "hairline_mm": 0.106
+  },
+  "cavities_not_drawn": {
+   "what": "cavities whose outline would fold at the spacing of their solve (radius below about one spacing); every other cavity is drawn",
+   "main": {
+    "count_per_quarter": 3577,
+    "max_depth": 0.002222906640602275,
+    "max_raster_equivalent_diameter_mm_at_print": 0.051426153332997174
+   },
+   "lens": {
+    "count_in_lens_field_upper_half": 1910,
+    "max_depth": 0.00013744035443956213,
+    "max_raster_equivalent_diameter_mm_at_print": 0.045353604201261985
+   }
+  },
+  "caps_below_half_rho_d2": {
+   "main": {
+    "caps": 10043,
+    "max_Q_over_half_rho_d2": 0.1078431372549135,
+    "cap_points_outside_O": 0
+   },
+   "lens": {
+    "caps": 9289,
+    "max_Q_over_half_rho_d2": 0.10784313725508098,
+    "cap_points_outside_O": 0
+   }
+  },
+  "points_of_O_under_no_positive_cap": {
+   "main": {
+    "nodes": 15804,
+    "max_depth": 0.00043583651310724614
+   },
+   "lens": {
+    "nodes": 14172,
+    "max_depth": 2.5895189891265945e-05
+   }
+  },
+  "laplacian_w_equals_rho_in_U": {
+   "max_rel_error_main": 8.926913142204285e-06,
+   "max_rel_error_lens": 1.769016186396281e-05,
+   "at": "nodes whose 3 x 3 block is free"
+  },
+  "hessian_w_equals_minus_a_I_in_cavities": {
+   "max_rel_error_main": 6.687461042448002e-15,
+   "max_rel_error_lens": 4.3826944687787224e-10,
+   "at": "nodes whose 3 x 3 block lies in one cavity"
+  },
+  "convexity": {
+   "max_distance_from_convex_hull_over_h_main": 0.016479223009839516,
+   "lens": 0.014738219220552823
+  },
+  "agreement_between_spacings": {
+   "G_main_vs_L2": {
+    "shared_in_lens_field": 234,
+    "with_radius_over_10_coarse_h": 8,
+    "max_rel_area_diff_those": 0.0019014640544050938,
+    "median_rel_area_diff_those": 0.0012666685418010032
+   },
+   "L1_vs_L2": {
+    "shared_in_lens_field": 1093,
+    "with_radius_over_10_coarse_h": 59,
+    "max_rel_area_diff_those": 0.002320578272279396,
+    "median_rel_area_diff_those": 0.0009247507995202739
+   },
+   "G_main_vs_L1": {
+    "shared_in_lens_field": 234,
+    "with_radius_over_10_coarse_h": 8,
+    "max_rel_area_diff_those": 0.0013094415391961532,
+    "median_rel_area_diff_those": 0.0008605343561100675
+   }
+  },
+  "cavities": {
+   "main_outlined_quarter": 6419,
+   "main_too_small_quarter": 3577,
+   "lens_outlined_half": 6417,
+   "lens_too_small_half": 2822
+  }
+ },
+ "figure_H": {
+  "file": "hero-inclusion.pdf",
+  "size_mm": [
+   164.0,
+   90.0
+  ],
+  "bytes": 1407776,
+  "lens": {
+   "centre_cell_units": [
+    0.36335087557560725,
+    0.0
+   ],
+   "magnification": 16,
+   "field_radius_cell_units": 0.024147727272727272
+  },
+  "layout_mm": {
+   "width": 164.0,
+   "height": 90.0,
+   "cell_side": 88.0,
+   "cell_lower_left": [
+    1.0,
+    1.0
+   ],
+   "lens_centre": [
+    128.5,
+    45.0
+   ],
+   "lens_radius": 34.0,
+   "locator_radius": 2.125,
+   "magnification": 16
+  },
+  "cavities_drawn": {
+   "main": 25676,
+   "lens": 8970,
+   "main_by_square_level": {
+    "3": 4,
+    "4": 44,
+    "5": 96,
+    "6": 276,
+    "7": 600,
+    "8": 1288,
+    "9": 2412,
+    "10": 5036,
+    "11": 5492,
+    "12": 10428
+   },
+   "lens_by_square_level": {
+    "7": 8,
+    "8": 18,
+    "9": 50,
+    "10": 100,
+    "11": 200,
+    "12": 396,
+    "13": 824,
+    "14": 1592,
+    "15": 2394,
+    "16": 3388
+   },
+   "main_by_equivalent_diameter_at_print": {
+    "0-0.05 mm": 16484,
+    "0.05-0.1 mm": 4748,
+    "0.1-0.2 mm": 2268,
+    "0.2-0.5 mm": 1464,
+    "0.5-1 mm": 432,
+    "1-2 mm": 180,
+    "2-5 mm": 92,
+    "5-10 mm": 4,
+    "10-100 mm": 4
+   },
+   "lens_by_equivalent_diameter_at_print": {
+    "0-0.05 mm": 5788,
+    "0.05-0.1 mm": 1590,
+    "0.1-0.2 mm": 820,
+    "0.2-0.5 mm": 496,
+    "0.5-1 mm": 150,
+    "1-2 mm": 76,
+    "2-5 mm": 42,
+    "5-10 mm": 8,
+    "10-100 mm": 0
+   },
+   "smallest_equivalent_diameter_mm": {
+    "main": 0.02449259791265023,
+    "lens": 0.02475627771264521
+   },
+   "note": "square level k: the cap's square has side 2^-k; every outlined cavity is drawn"
+  }
+ },
+ "figure_W": {
+  "file": "potential.pdf",
+  "line": "the diagonal x1 = x2 from the centre of O, |x| from 0 to 0.44",
+  "boundary_point": 0.41479791234435026,
+  "vertical_scale": "square root of w (every cap a half ellipse of one shape)",
+  "labels": [
+   "$\\sqrt{w}$ (the curve)",
+   "cap",
+   "cavity",
+   "$|x|$ (position)"
+  ],
+  "w_drawn_as": "a vermilion band of 1.6 pt whose lower edge is the graph of w (raised by half the 0.4 pt cap line), so that it lies on the caps where w rests on them",
+  "caps_on_line": [
+   {
+    "t": 0.08838834764831845,
+    "depth": 0.29927367656297416,
+    "level": 3,
+    "highest_on": [
+     0.0,
+     0.18635003611026107
+    ]
+   },
+   {
+    "t": 0.2209708691207961,
+    "depth": 0.1925507512298932,
+    "level": 4,
+    "highest_on": [
+     0.1863521100998228,
+     0.2792295106528463
+    ]
+   },
+   {
+    "t": 0.287262129857035,
+    "depth": 0.1275357824873153,
+    "level": 5,
+    "highest_on": [
+     0.279231584642408,
+     0.3262281881110229
+    ]
+   },
+   {
+    "t": 0.33145630368119416,
+    "depth": 0.0833416086631561,
+    "level": 5,
+    "highest_on": [
+     0.3262302621005846,
+     0.35871101262670896
+    ]
+   },
+   {
+    "t": 0.36460193404931357,
+    "depth": 0.050195978295036685,
+    "level": 6,
+    "highest_on": [
+     0.35871308661627066,
+     0.37959193953412357
+    ]
+   },
+   {
+    "t": 0.3811747492333733,
+    "depth": 0.033623163110976975,
+    "level": 7,
+    "highest_on": [
+     0.37959401352368527,
+     0.39119383714239503
+    ]
+   },
+   {
+    "t": 0.3922232926894131,
+    "depth": 0.02257461965493717,
+    "level": 7,
+    "highest_on": [
+     0.39119591113195673,
+     0.39931350627653567
+    ]
+   },
+   {
+    "t": 0.40050970028144295,
+    "depth": 0.014288212062907315,
+    "level": 8,
+    "highest_on": [
+     0.3993155802660974,
+     0.4051144550806714
+    ]
+   },
+   {
+    "t": 0.40603397200946284,
+    "depth": 0.008763940334887413,
+    "level": 8,
+    "highest_on": [
+     0.40511652907023316,
+     0.4091753266425226
+    ]
+   },
+   {
+    "t": 0.4101771758054778,
+    "depth": 0.004620736538872484,
+    "level": 9,
+    "highest_on": [
+     0.40917740063208435,
+     0.4117864795007303
+    ]
+   },
+   {
+    "t": 0.4122487777034853,
+    "depth": 0.002549134640865022,
+    "level": 10,
+    "highest_on": [
+     0.41178855349029203,
+     0.4130910189350533
+    ]
+   },
+   {
+    "t": 0.41328457865248897,
+    "depth": 0.0015133336918612898,
+    "level": 11,
+    "highest_on": [
+     0.413093092924615,
+     0.4137422516574339
+    ]
+   }
+  ],
+  "contact_stretches": [
+   {
+    "t0": 0.03677093368963248,
+    "t1": 0.1652102513660952,
+    "cap_depth": 0.29927367656297416,
+    "cap": 0
+   },
+   {
+    "t0": 0.20802335725824947,
+    "t1": 0.2701714141984734,
+    "cap_depth": 0.1925507512298932,
+    "cap": 6
+   },
+   {
+    "t0": 0.28829793080603866,
+    "t1": 0.31919932578465,
+    "cap_depth": 0.1275357824873153,
+    "cap": 27
+   },
+   {
+    "t0": 0.333355272087701,
+    "t1": 0.3519996891697682,
+    "cap_depth": 0.0833416086631561,
+    "cap": 46
+   },
+   {
+    "t0": 0.36650090245582045,
+    "t1": 0.3770315454373584,
+    "cap_depth": 0.050195978295036685,
+    "cap": 47
+   },
+   {
+    "t0": 0.3820379166908764,
+    "t1": 0.3891158898424019,
+    "cap_depth": 0.033623163110976975,
+    "cap": 148
+   },
+   {
+    "t0": 0.3932590936384168,
+    "t1": 0.3980928314004343,
+    "cap_depth": 0.02257461965493717,
+    "cap": 263
+   },
+   {
+    "t0": 0.4006823337729436,
+    "t1": 0.404135003602956,
+    "cap_depth": 0.014288212062907315,
+    "cap": 282
+   },
+   {
+    "t0": 0.4062066055009635,
+    "t1": 0.40827820739897097,
+    "cap_depth": 0.008763940334887413,
+    "cap": 549
+   },
+   {
+    "t0": 0.4101771758054778,
+    "t1": 0.41138561024598214,
+    "cap_depth": 0.004620736538872484,
+    "cap": 630
+   },
+   {
+    "t0": 0.4124214111949859,
+    "t1": 0.4127666781779871,
+    "cap_depth": 0.002549134640865022,
+    "cap": 1537
+   },
+   {
+    "t0": 0.4134572121439896,
+    "t1": 0.4136298456354902,
+    "cap_depth": 0.0015133336918612898,
+    "cap": 3238
+   },
+   {
+    "t0": 0.41380247912699086,
+    "t1": 0.41397511261849146,
+    "cap_depth": 0.000995433217359424,
+    "cap": 6571
+   },
+   {
+    "t0": 0.4141477461099921,
+    "t1": 0.4143203796014927,
+    "cap_depth": 0.0006501662343581801,
+    "cap": 10028
+   }
+  ],
+  "bytes": 209483
+ }
+}

@@ -1,0 +1,81 @@
+\section{Proof of Theorem~\ref{thm:closure}}\label{sec:closure}
+
+\subsection{Releasing one load}
+For $A\succ0$ and a unit $e\in V$ let
+\[
+ A_e=A-\frac{(Ae)\otimes(Ae)}{e:Ae}.
+\]
+This is the largest positive semidefinite tensor below $A$ that annihilates $e$, and
+\begin{equation}\label{eq:release}
+ F:A_eF=\min_{s\in\R}\,(F+se):A(F+se)=\max_{H\perp e}\,\bigl(2F:H-H:A^{-1}H\bigr).
+\end{equation}
+The first identity is a completed square. For the second take $H=A_eF$: then $A^{-1}H-F$ is parallel to $e$, which is the stationarity condition on $e^\perp$.
+
+\begin{lemma}[Release]\label{lem:release}
+If $A\succ0$ belongs to $\cP_f$, then $A_e\in\cP_f$ for every unit $e\in V$, with void and with a rigid phase.
+\end{lemma}
+\begin{proof}
+We build cells in which a room $Q$ of volume close to one is filled with the material $A$ by Lemma~\ref{lem:cube}, and the small rest holds a frame. The frame makes the response to $e$ vanish and passes every dual load $H\perp e$ to the room unchanged.
+
+\emph{Void.} Choose orthonormal axes in which $e=\operatorname{diag}(s_1,\dots,s_d)$, and use the cubic lattice in these axes. Fix a closed cube $Q$ in the open unit cube and a smooth $\zeta$ equal to $1$ near $Q$ with compact support in the open unit cube. For large $N$ the block of the frame $G$ of Lemma~\ref{lem:frame}, with $F=e$, contains the support of $\zeta$. For $H\perp e$ write $\tau_H=H+\cL\Psi$ with $\|\Psi\|_{H^2}\le c\|\tau_H-H\|_2$ by Lemma~\ref{lem:potential} and put
+\[
+ \tau_H'=H+\cL\bigl((1-\zeta)\Psi\bigr).
+\]
+This stress is equilibrated, has mean $H$, equals $\tau_H$ outside the block, so it vanishes in the pores, and equals $H$ near $Q$. Moreover $\|\tau_H'-H\|_2\le c_\zeta\|\tau_H-H\|_2\le c_\zeta|H|/\sqrt N$.
+
+\emph{Rigid.} Take $\Lambda$, $Z$ and $O$ from Lemma~\ref{lem:rigid} for the stress $e$ and a small $\epsilon$, and let $Q$ be a finite union of closed cubes with disjoint interiors in $\T\setminus\overline O$, of volume at least $1-2\epsilon$. The rigid phase will contain $Z$. For $H\perp e$ the strain $H+e(w_H)$ vanishes on $Z$, has mean $H$, equals $H$ near $Q$ and is within $\epsilon|H|$ of $H$ in $L^2$.
+
+\emph{Filling the room.} Subdivide $Q$ into small cubes and fill each with a scaled copy of the cube of Lemma~\ref{lem:cube} for $A$, with error $\epsilon$. Outside $Q$ keep the frame, and solid elsewhere. All phase boundaries have measure zero, and the solid fraction tends to $f$ as $|Q|\to1$ and $\epsilon\to0$. Three families of tests on the new cell:
+\begin{enumerate}
+\item[\textup{(a)}] For $F\in V$ the primal field equal to the inserted fields of mean $F$ in the small cubes and to $F$ elsewhere costs at most $F:AF+\epsilon|F|^2+(1-|Q|)\,F:DF$.
+\item[\textup{(b)}] With void, the displacement of Lemma~\ref{lem:frame}(1) is a translation on the block, whatever fills $Q$, and costs at most $c/N$ at the mean strain $e$. With a rigid phase, by Lemma~\ref{lem:rigid}(1) every dual field has a mean orthogonal to $e$, so by Lemma~\ref{lem:dual}(ii) the range of the response is orthogonal to $e$.
+\item[\textup{(c)}] For $H\perp e$ the dual field equal to the inserted fields of mean $H$ in the small cubes, and to $\tau_H'$ or to $H+e(w_H)$ elsewhere, has mean $H$ and costs at most $H:A^{-1}H+\epsilon|H|^2+c\,(1-|Q|)|H|^2+c\,\|\tau_H'-H\|_2^2$, respectively with $\epsilon^2|H|^2$ as the last term.
+\end{enumerate}
+With void let first $N\to\infty$ and then $|Q|\to1$ and $\epsilon\to0$. With a rigid phase let $\epsilon\to0$. The responses are bounded by $D$. Every limit $A_\infty$ of a subsequence satisfies $A_\infty\preceq A$ by (a), $A_\infty e=0$ by (b), and $F:A_\infty F\ge2F:H-H:A^{-1}H$ for all $H\perp e$ by (c) and \eqref{eq:dualtest}. The first two give $F:A_\infty F=(F+se):A_\infty(F+se)\le(F+se):A(F+se)$ for all $s$. By \eqref{eq:release}, $A_\infty=A_e$.
+\end{proof}
+
+\subsection{Limits with varying fraction}
+
+\begin{proposition}\label{prop:joint}
+For $0<f<1$ the section $\cP_f$ is exactly the set of tensors $T$ with $0\preceq T\preceq B_f(\Pi)$ for some $\Pi\in\cM$.
+\end{proposition}
+\begin{proof}
+One inclusion is Lemma~\ref{lem:testset}(iv). For the other, let $A\succ0$ be in $\cP_f$ and $e$ a unit load. There is a normal $n$ with $e\notin L_n$, because the spaces $L_n$ have zero intersection (proof of Lemma~\ref{lem:testset}). Both $A$ and $A_e$ are positive definite on $L_n$, and $A_e\in\cP_f$ by Lemma~\ref{lem:release}. So the laminates $\mathsf L_n^t(A,A_e)$, $0\le t\le1$, lie in $\cP_f$ by Lemma~\ref{lem:layer} and depend continuously on $t$. Formula \eqref{eq:layer} is monotone in its two arguments and $\mathsf L_n^t(X,X)=X$, so these laminates lie between $A_e$ and $A$. As $A-A_e$ has rank one, the tensors between $A_e$ and $A$ form a segment, and by continuity the laminates cover it. In other words
+\begin{equation}\label{eq:rankone}
+ \bigl(A^{-1}+\beta\,e\otimes e\bigr)^{-1}=A-\frac{\beta}{1+\beta\,e:Ae}\,(Ae)\otimes(Ae)\ \in\cP_f\qquad(0\le\beta\le\infty).
+\end{equation}
+Now let $0\prec T\preceq B$ with $B=B_f(\Pi)$. Then $B\succ0$ and $B\in\cP_f$ by Lemma~\ref{lem:upper}. Write $T^{-1}-B^{-1}=\sum_\nu\beta_\nu\,e_\nu\otimes e_\nu$ by the spectral theorem and add the terms to $B^{-1}$ one at a time by \eqref{eq:rankone}. This gives $T\in\cP_f$.
+
+Finally let $T$ be singular with $(T,\Pi)\in\mathcal K_f$, and let $B_0=B_f(\Pi_0)\succ0$ with $\Pi_0$ as in Lemma~\ref{lem:testset}(iii). For $0<\varepsilon<1$, convexity of $\mathcal K_f$ gives
+\begin{equation}\label{eq:strict}
+ 0\prec T_\varepsilon:=(1-\varepsilon)T+\tfrac\varepsilon2B_0\prec B_f\bigl((1-\varepsilon)\Pi+\varepsilon\Pi_0\bigr).
+\end{equation}
+So $T_\varepsilon\in\cP_f$, and $T\in\cP_f$ because $\cP$ is closed.
+\end{proof}
+
+\subsection{The exact fraction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:closure}]
+Every cell of fraction $f$ satisfies \eqref{eq:test} by Lemma~\ref{lem:moment}, on any lattice and with no regularity, and so does every limit, by Lemma~\ref{lem:testset}. That lemma also gives compactness and convexity.
+
+Conversely let first $0\prec T\prec B_f(\Pi)$, and let a lattice be prescribed. By continuity $T\prec B_{f-\delta}(\Pi)$ for all small $\delta>0$, so $T\in\cP_{f-\delta}$ by Proposition~\ref{prop:joint}. Lemma~\ref{lem:cube} gives a cube $Q_\delta$, filled with solid and finitely many disjoint closed cubes of the other phase, with both errors below $\delta$ and solid fraction $g$ within $\delta/2$ of $f-\delta$. In particular $g<f$. In a fundamental parallelepiped of the lattice a fine grid of disjoint congruent cubes covers a share larger than $(1-f)/(1-g)<1$. Shrink them by a common factor until their share is exactly $(1-f)/(1-g)$, fill each with a scaled copy of $Q_\delta$, and fill the rest with solid. The solid fraction of this cell is exactly $f$. The primal fields of mean $F$ and the dual fields of mean $H=TF$ of the copies, continued by the constants through the added solid, cost at most $F:TF+c\,\delta\,|F|^2$, since the share of the added solid is $1-(1-f)/(1-g)\le c\,\delta$. By \eqref{eq:dualtest} the responses of these cells tend to $T$ as $\delta\to0$. So $T\in\cG_f$, through cells on the prescribed lattice whose second phase is a finite union of disjoint closed cubes.
+
+A general $T$ in the set \eqref{eq:test} is the limit of the tensors $T_\varepsilon$ of \eqref{eq:strict}, which are of the kind just treated at the same $f$. A diagonal sequence gives $T\in\cG_f$.
+
+For $f=1$ the fluctuation of a primal field is orthogonal to the constants in the product $\avg{z:Dz}$, so the response is $D$. For $f=0$ it is $0$.
+\end{proof}
+
+\subsection{A nearly void or nearly rigid phase}\label{sec:nearly}
+Let $D_0\succ0$ and, for $\delta>0$, let $T_\delta$ be the response of a cell whose second phase carries $\delta D_0$:
+\[
+ F:T_\delta F=\inf\bigl\{\avg{\chi\,z:Dz+\delta\,(1-\chi)\,z:D_0z}\ :\ z\ \text{primal},\ \avg z=F\bigr\}.
+\]
+With void this is the effective stiffness when the second phase has the stiffness $\delta D_0$. With a rigid phase it is the effective compliance when the second phase has the compliance $\delta D_0$. We show that the limits of such responses, for cells of fraction $0<f<1$ and $\delta\to0$, are exactly the tensors of $\cG_f$.
+
+For a fixed cell the form $F:T_\delta F$ decreases as $\delta$ decreases, and its infimum over $\delta>0$ is the infimum over $z$ and $\delta$ together, which is $F:TF$. So $T_\delta\to T$ as $\delta\to0$. Every response of a cell is therefore such a limit, and by a diagonal choice so is every tensor of $\cG_f$.
+
+Conversely let $\delta_j\to0$ and let the responses $T_{\delta_j}$ of cells of fraction $f$ converge to $T_\infty$. The proof of Lemma~\ref{lem:moment} obtains the bound from the primal field $z=D^{-1/2}(Z+g)$ for $g=-P_{\mathcal F}(\eta p)$ and $p=-(\phi\,\Id+f\,\Pi)^{-1}Z$. Here $|p|\le|Z|/\phi$ and $\|g\|_2^2\le\phi\,|p|^2$, so $\avg{|Z+g|^2}=|Z|^2+\|g\|_2^2\le(1+1/\phi)\,|Z|^2$. Using the same field in the cell with the second phase $\delta D_0$,
+\[
+ T_\delta\preceq B_f(\Pi)+c\,\delta\,D,
+\]
+where $\Pi$ is the moment of the cell and $c$ depends only on $f$, $D$ and $D_0$. As $\cM$ is compact, $0\preceq T_\infty\preceq B_f(\Pi_\infty)$ for a limit $\Pi_\infty$ of the moments, and $T_\infty\in\cG_f$ by Theorem~\ref{thm:closure}.

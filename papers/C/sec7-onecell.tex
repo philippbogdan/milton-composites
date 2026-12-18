@@ -1,0 +1,51 @@
+\section{One cell: proof of Theorem~\ref{thm:onecell}}\label{sec:onecell}
+
+Near a positive definite tensor the arithmetic and the harmonic mean of nearby tensors agree to first order. So mixing a few nearby materials in variable proportions moves the response and the fraction linearly, up to a small error, and a fixed point argument hits the target exactly. The zero mode, if there is one, is held fixed by the frame during the whole motion.
+
+Let $R=\ran T$, so $R=V$ or $R=e^\perp$ for a unit $e$, and let $T_R\succ0$ be the restriction of $T$ to $R$. Let $\mathsf r$ be the dimension of the space $\R\times\Sym(R)$ of pairs of a number and a self-adjoint operator on $R$, and $b_1,\dots,b_{\mathsf r}$ an orthonormal basis of this space. Throughout, $\delta>0$ is small and $c$ does not depend on $\delta$.
+
+\step{Step 1: nearby materials.} If $R\ne V$ fix $a>0$ with $T+a\,e\otimes e\prec B_f(\Pi)$. For $1\le j\le\mathsf r$ and both signs let
+\[
+ (f_{j\pm},T_{j\pm})=(f,T_R)\pm\delta\,b_j,\qquad A_{j\pm}=T_{j\pm}\oplus a\ \text{ on }R\oplus R^\perp .
+\]
+For small $\delta$ these tensors are positive definite with $A_{j\pm}\prec B_{f_{j\pm}}(\Pi)$, so $A_{j\pm}\in\cP_{f_{j\pm}}$ by Proposition~\ref{prop:joint}. Lemma~\ref{lem:cube} gives for each a cube $Q_{j\pm}$, filled with solid and finitely many disjoint closed cubes of the other phase, with solid fraction within $\delta^2$ of $f_{j\pm}$ and with primal and dual fields for the loads $E,H\in R$ of costs at most
+\[
+ E:T_{j\pm}E+\delta^2|E|^2,\qquad H:T_{j\pm}^{-1}H+\delta^2|H|^2 .
+\]
+
+\step{Step 2: the host.} We fix a cell with a \emph{room}: a set $Q$ of finitely many congruent closed cubes with disjoint interiors and $|Q|>1-\delta^2$, to be filled in Step 3. The host guarantees that for every filling the response vanishes on $R^\perp$, and it provides for each $H\in R$ a dual field of mean $H$ that equals $H$ near $Q$ and costs at most $c\,\delta^2|H|^2$ outside $Q$.
+\begin{itemize}
+\item If $R=V$ the host is the solid on the prescribed lattice, the dual field is the constant, and $Q$ consists of grid cubes in a fundamental parallelepiped.
+\item With void and $R=e^\perp$ the host is the frame with fibres of Lemma~\ref{lem:fibres} for $F=e$, in the principal axes of $e$. The room is one cube in the open unit cube, subdivided later. As in the proof of Lemma~\ref{lem:release}, a cutoff $\zeta$ near $Q$ turns $\tau_H$ into $\tau_H'=H+\cL((1-\zeta)\Psi)$, and $N$ is taken so large that $\|\tau_H'-H\|_2\le\delta|H|$. The energy of the strain $e$ has infimum zero for every filling of $Q$.
+\item With a rigid phase and $R=e^\perp$ the host is the framework $Z$ of Lemma~\ref{lem:rigid} with $\epsilon=\delta^2/2$, the room consists of grid cubes in $\T\setminus\overline O$, and the dual field is $H+e(w_H)$. Every dual field of every filling has a mean in $R$.
+\end{itemize}
+
+\step{Step 3: a family of cells.} Subdivide each cube of the room into the same number of congruent cubes, a multiple of $\mathsf r$, so that there are $\mathsf rM$ cubes in all with $M>\delta^{-2}$, and assign $M$ of them to each index $j$. Let $x\in[-1,1]^{\mathsf r}$ and $p_j=(1+x_j)/2$. Write $Mp_j=m+\vartheta$ with an integer $m$ and $0\le\vartheta<1$. Number the cubes of index $j$ from $1$ to $M$. The cubes $1,\dots,m$ carry a scaled copy of $Q_{j+}$ and the cubes $m+2,\dots,M$ a scaled copy of $Q_{j-}$. The cube $m+1$, if $m<M$, is in transition: for $\vartheta\le1/2$ it carries the copy of $Q_{j-}$ shrunk about its centre by the factor $1-2\vartheta$, for $\vartheta\ge1/2$ the copy of $Q_{j+}$ shrunk by the factor $2\vartheta-1$, and solid elsewhere. Let $g(x)$ be the solid fraction of this cell and $U(x)$ its response restricted to $R$. The inserted fields, continued by constants, and the fields of the host give as in the proof of Lemma~\ref{lem:release}
+\[
+ \Bigl|g(x)-\sum_{j,\pm}w_{j\pm}f_{j\pm}\Bigr|\le c\,\delta^2,\qquad
+ \Bigl(\sum_{j,\pm}w_{j\pm}T_{j\pm}^{-1}+c\,\delta^2\Bigr)^{-1}\preceq U(x)\preceq\sum_{j,\pm}w_{j\pm}T_{j\pm}+c\,\delta^2,
+\]
+with the weights $w_{j+}=p_j/\mathsf r$, $w_{j-}=(1-p_j)/\mathsf r$. The cubes in transition have total volume at most $1/M<\delta^2$ and are covered by the error terms. Both means of the $T_{j\pm}$ equal $T_R+(\delta/\mathsf r)\sum_jx_jb_j$ up to $c\,\delta^2$, where $b_j$ now stands for its operator part. So
+\begin{equation}\label{eq:tune}
+ \bigl(g(x),U(x)\bigr)=(f,T_R)+\frac\delta{\mathsf r}\sum_jx_j\,b_j+\delta^2\,\rho(x),\qquad|\rho(x)|\le c .
+\end{equation}
+
+\step{Step 4: continuity.} The map $x\mapsto(g(x),U(x))$ is continuous. The indicator of the solid moves continuously in $L^1$, also when an insert shrinks to nothing, so $g$ is continuous. A primal field does not depend on the phases, and its cost is continuous in $x$. An infimum of continuous functions is upper semicontinuous, so every energy $F:U(x)F$ is upper semicontinuous.
+
+For the lower semicontinuity at $x_0$ take the dual field $y$ of Lemma~\ref{lem:dual}(ii) for a load $F$, of mean $H$ and cost $F:U(x_0)F$. It suffices to find, for $x$ near $x_0$, dual fields $y_x$ of the cell $x$ with mean $H$ and $y_x\to y$ in $L^2$, by \eqref{eq:dualtest}. The cell $x$ differs from the cell $x_0$ only in finitely many cubes, in each of which an insert is rescaled by a factor close to $1$ or is born from nothing. In such a cube $y=\mathsf P\,\Psi$ with $\mathsf P=\cL$, a potential $\Psi\in H^2$ and $\mathsf k=2$ with void, by Lemma~\ref{lem:potential}, or with $\mathsf P=e$, a displacement $\Psi\in H^1$ and $\mathsf k=1$ with a rigid phase.
+
+If the insert is present at $x_0$ and is rescaled by a factor $\varsigma$ close to $1$, put $\Psi_\varsigma(x)=\varsigma^{\mathsf k}\Psi(x/\varsigma)$ in coordinates centred in the cube. Then $\mathsf P\Psi_\varsigma(x)=(\mathsf P\Psi)(x/\varsigma)$ vanishes on the rescaled second phase. Let $\xi$ be a smooth cutoff, equal to $1$ near the second phase of the insert for all $\varsigma$ near $1$ and supported in the cube, and take
+\[
+ y_x=\mathsf P\bigl(\Psi+\xi\,(\Psi_\varsigma-\Psi)\bigr).
+\]
+It is a dual field for the rescaled insert, it equals $y$ near the boundary of the cube, its mean is unchanged, and $y_x\to y$ in $L^2$ as $\varsigma\to1$, because dilations are continuous in $H^{\mathsf k}$.
+
+If the cube is solid at $x_0$ and an insert of size $\varsigma\to0$ appears, it lies in a ball $D_\varsigma$ of radius $c\varsigma$. Let $p$ be the polynomial of degree less than $\mathsf k$ with the same mean, and for $\mathsf k=2$ the same mean gradient, as $\Psi$ on $D_{2\varsigma}$, and let $\xi_\varsigma$ be a cutoff equal to $1$ on $D_\varsigma$ and supported in $D_{2\varsigma}$ with $|\nabla^i\xi_\varsigma|\le c\varsigma^{-i}$. Take $y_x=\mathsf P(\Psi-\xi_\varsigma(\Psi-p))$. It vanishes on $D_\varsigma$, since $\mathsf Pp=0$, and by the Poincar\'e inequality on $D_{2\varsigma}$
+\[
+ \|y_x-y\|_{L^2}\le c\sum_{i\le\mathsf k}\varsigma^{i-\mathsf k}\|\nabla^i(\Psi-p)\|_{L^2(D_{2\varsigma})}\le c\,\|\nabla^{\mathsf k}\Psi\|_{L^2(D_{2\varsigma})}\longrightarrow0 .
+\]
+Finitely many cubes change, with disjoint supports. This proves the continuity.
+
+\step{Step 5: the fixed point.} In the coordinates of the basis $b_j$, multiply \eqref{eq:tune} minus $(f,T_R)$ by $\mathsf r/\delta$. The result is a continuous map $x\mapsto x+\mathsf r\,\delta\,\rho(x)$ of the cube $[-1,1]^{\mathsf r}$, and $|\mathsf r\,\delta\,\rho|<1$ in each coordinate for small $\delta$. Brouwer's theorem applied to $x\mapsto-\mathsf r\,\delta\,\rho(x)$, which maps the cube into itself, gives a point where the map vanishes. The cell at this point has solid fraction exactly $f$ and response $T_R$ on $R$, and its response vanishes on $R^\perp$. So its response is $T$.
+
+If $T\succ0$ the lattice was prescribed and the second phase consists of the finitely many cubes of the inserts. If $T$ has a zero mode, the solid with void is the frame with fibres of Lemma~\ref{lem:fibres} together with the solid of the inserts, and the rigid phase is the framework $Z$ of Lemma~\ref{lem:rigid} together with finitely many cubes. This proves Theorem~\ref{thm:onecell}. \qed

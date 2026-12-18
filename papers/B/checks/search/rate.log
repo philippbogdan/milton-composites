@@ -1,0 +1,42 @@
+t=0.36  L=0.022400  fitted exponent of L-B on 1e-4 <= b <= 1e-2: 0.555
+    b=0.01    smallest B=0.01679036  L-B=+5.610e-03  (L-B)/sqrt(b)=+0.0561  (L-B)/b=+0.561
+    b=0.00562 smallest B=0.01829218  L-B=+4.108e-03  (L-B)/sqrt(b)=+0.0548  (L-B)/b=+0.731
+    b=0.00316 smallest B=0.01940108  L-B=+2.999e-03  (L-B)/sqrt(b)=+0.0533  (L-B)/b=+0.949
+    b=0.00178 smallest B=0.02020855  L-B=+2.191e-03  (L-B)/sqrt(b)=+0.0519  (L-B)/b=+1.231
+    b=0.001   smallest B=0.02079847  L-B=+1.602e-03  (L-B)/sqrt(b)=+0.0506  (L-B)/b=+1.602
+    b=0.000562 smallest B=0.02122590  L-B=+1.174e-03  (L-B)/sqrt(b)=+0.0495  (L-B)/b=+2.089
+    b=0.000316 smallest B=0.02153734  L-B=+8.627e-04  (L-B)/sqrt(b)=+0.0485  (L-B)/b=+2.730
+    b=0.000178 smallest B=0.02179091  L-B=+6.091e-04  (L-B)/sqrt(b)=+0.0457  (L-B)/b=+3.422
+    b=0.0001  smallest B=0.02197633  L-B=+4.237e-04  (L-B)/sqrt(b)=+0.0424  (L-B)/b=+4.237
+    b=5.62e-05 smallest B=0.02214589  L-B=+2.541e-04  (L-B)/sqrt(b)=+0.0339  (L-B)/b=+4.521
+    b=3.16e-05 smallest B=0.02222640  L-B=+1.736e-04  (L-B)/sqrt(b)=+0.0309  (L-B)/b=+5.494
+    b=1.78e-05 smallest B=0.02227089  L-B=+1.291e-04  (L-B)/sqrt(b)=+0.0306  (L-B)/b=+7.254
+    b=1e-05   smallest B=0.02231638  L-B=+8.362e-05  (L-B)/sqrt(b)=+0.0264  (L-B)/b=+8.362
+t=0.4  L=0.040000  fitted exponent of L-B on 1e-4 <= b <= 1e-2: 0.554
+    b=0.01    smallest B=0.03012641  L-B=+9.874e-03  (L-B)/sqrt(b)=+0.0987  (L-B)/b=+0.987
+    b=0.00562 smallest B=0.03251308  L-B=+7.487e-03  (L-B)/sqrt(b)=+0.0999  (L-B)/b=+1.332
+    b=0.00316 smallest B=0.03435773  L-B=+5.642e-03  (L-B)/sqrt(b)=+0.1004  (L-B)/b=+1.786
+    b=0.00178 smallest B=0.03575970  L-B=+4.240e-03  (L-B)/sqrt(b)=+0.1005  (L-B)/b=+2.382
+    b=0.001   smallest B=0.03682494  L-B=+3.175e-03  (L-B)/sqrt(b)=+0.1004  (L-B)/b=+3.175
+    b=0.000562 smallest B=0.03763517  L-B=+2.365e-03  (L-B)/sqrt(b)=+0.0998  (L-B)/b=+4.208
+    b=0.000316 smallest B=0.03828805  L-B=+1.712e-03  (L-B)/sqrt(b)=+0.0963  (L-B)/b=+5.418
+    b=0.000178 smallest B=0.03882808  L-B=+1.172e-03  (L-B)/sqrt(b)=+0.0878  (L-B)/b=+6.584
+    b=0.0001  smallest B=0.03930217  L-B=+6.978e-04  (L-B)/sqrt(b)=+0.0698  (L-B)/b=+6.978
+    b=5.62e-05 smallest B=0.03947873  L-B=+5.213e-04  (L-B)/sqrt(b)=+0.0695  (L-B)/b=+9.275
+    b=3.16e-05 smallest B=0.03961390  L-B=+3.861e-04  (L-B)/sqrt(b)=+0.0687  (L-B)/b=+12.218
+    b=1.78e-05 smallest B=0.03971013  L-B=+2.899e-04  (L-B)/sqrt(b)=+0.0687  (L-B)/b=+16.285
+    b=1e-05   smallest B=0.03979748  L-B=+2.025e-04  (L-B)/sqrt(b)=+0.0640  (L-B)/b=+20.252
+t=0.45  L=0.035000  fitted exponent of L-B on 1e-4 <= b <= 1e-2: 0.535
+    b=0.01    smallest B=0.02382409  L-B=+1.118e-02  (L-B)/sqrt(b)=+0.1118  (L-B)/b=+1.118
+    b=0.00562 smallest B=0.02640187  L-B=+8.598e-03  (L-B)/sqrt(b)=+0.1147  (L-B)/b=+1.530
+    b=0.00316 smallest B=0.02844475  L-B=+6.555e-03  (L-B)/sqrt(b)=+0.1166  (L-B)/b=+2.074
+    b=0.00178 smallest B=0.03002747  L-B=+4.973e-03  (L-B)/sqrt(b)=+0.1179  (L-B)/b=+2.794
+    b=0.001   smallest B=0.03124738  L-B=+3.753e-03  (L-B)/sqrt(b)=+0.1187  (L-B)/b=+3.753
+    b=0.000562 smallest B=0.03217707  L-B=+2.823e-03  (L-B)/sqrt(b)=+0.1191  (L-B)/b=+5.023
+    b=0.000316 smallest B=0.03293132  L-B=+2.069e-03  (L-B)/sqrt(b)=+0.1164  (L-B)/b=+6.546
+    b=0.000178 smallest B=0.03355617  L-B=+1.444e-03  (L-B)/sqrt(b)=+0.1082  (L-B)/b=+8.111
+    b=0.0001  smallest B=0.03414032  L-B=+8.597e-04  (L-B)/sqrt(b)=+0.0860  (L-B)/b=+8.597
+    b=5.62e-05 smallest B=0.03435707  L-B=+6.429e-04  (L-B)/sqrt(b)=+0.0858  (L-B)/b=+11.440
+    b=3.16e-05 smallest B=0.03452013  L-B=+4.799e-04  (L-B)/sqrt(b)=+0.0854  (L-B)/b=+15.186
+    b=1.78e-05 smallest B=0.03464538  L-B=+3.546e-04  (L-B)/sqrt(b)=+0.0841  (L-B)/b=+19.922
+    b=1e-05   smallest B=0.03475956  L-B=+2.404e-04  (L-B)/sqrt(b)=+0.0760  (L-B)/b=+24.044

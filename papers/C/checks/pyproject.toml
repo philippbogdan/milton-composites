@@ -1,0 +1,9 @@
+[project]
+name = "milton-c-checks"
+version = "1.0.0"
+description = "Recomputes every printed number and identity of the paper on solids with voids or rigid inclusions"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0", "scipy>=1.13", "sympy>=1.13"]
+
+[tool.uv]
+package = false

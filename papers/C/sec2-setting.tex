@@ -1,0 +1,55 @@
+\section{Cells, loads and two energy principles}\label{sec:setting}
+
+\subsection{Fields on the torus}
+Let $\Lambda^*$ be the dual lattice, the set of $k$ for which $e^{ik\cdot x}$ is $\Lambda$-periodic. For $k\in\Lambda^*\setminus\{0\}$ put $n=k/|k|$. The Fourier coefficient of a strain $e(w)$ at $k$ is $i\,\widehat w(k)\odot k$, an element of $J_n\otimes\mathbb C$. Conversely $|a\odot n|^2=(|a|^2+(a\cdot n)^2)/2\ge|a|^2/2$, so a field in $L^2(\T;V)$ of mean zero whose coefficients lie in $J_n\otimes\mathbb C$ is $e(w)$ for some $w\in H^1(\T;\R^d)$. A field is an equilibrated stress exactly when its coefficients lie in $N_n\otimes\mathbb C$. Thus the mean-zero compatible strains and the mean-zero equilibrated stresses are closed subspaces of $L^2(\T;V)$, each the orthogonal complement of the other among mean-zero fields, and Parseval gives the work identity
+\begin{equation}\label{eq:work}
+ \avg{z:y}=\avg z:\avg y\qquad\text{for a compatible strain $z$ and an equilibrated stress $y$.}
+\end{equation}
+A \emph{dual field} of a cell is a field of the dual type that vanishes almost everywhere outside $S$: a stress that vanishes in the pores, or a strain that vanishes in the rigid inclusions. For a positive semidefinite $A$ we write $A^\dagger$ for its inverse on $\ran A$, extended by zero.
+
+\begin{lemma}[Dual tests]\label{lem:dual}
+For a cell with solid $S$ of fraction $f$:
+\begin{enumerate}
+\item[\textup{(i)}] the infimum \eqref{eq:response} is a quadratic form $F:AF$ with $0\preceq A\preceq fD$.
+\item[\textup{(ii)}] For every $F$ there is a dual field $y_F$, linear in $F$, with $\avg{y_F}=AF$ and $\avg{y_F:D^{-1}y_F}=F:AF$.
+\item[\textup{(iii)}] Every dual field $y$ of mean $H$ satisfies
+\begin{equation}\label{eq:dualtest}
+ F:AF\ \ge\ 2\,F:H-\avg{y:D^{-1}y}\qquad(F\in V).
+\end{equation}
+\item[\textup{(iv)}] The mean of a dual field lies in $\ran A$. For $H\in\ran A$ the least cost $\avg{y:D^{-1}y}$ of a dual field of mean $H$ is $H:A^\dagger H$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In the Hilbert space $L^2(S;V)$ with the product $(u,v)_D=\avg{\chi\,u:Dv}$ let $\mathcal E$ be the closure of the restrictions to $S$ of the mean-zero primal fields, and let $p_F$ be the projection of the constant $F$ onto $\mathcal E^\perp$. The infimum \eqref{eq:response} is the squared distance from $F$ to $\mathcal E$, which is $(p_F,p_F)_D$. As $p_F$ is linear in $F$ this is a quadratic form, and $(p_F,p_G)_D=F:AG$. The constant trial gives $A\preceq fD$. This is (i).
+
+Put $y_F=\chi\,Dp_F$. For a mean-zero primal field $z$ we get $\avg{y_F:z}=(p_F,z)_D=0$. So $y_F$ is orthogonal in $L^2(\T;V)$ to the mean-zero primal fields, and by the Fourier description it is a constant plus a mean-zero field of the dual type. It vanishes outside $S$, so it is a dual field. For $G\in V$ choose mean-zero primal fields $z_j$ with $G+z_j\to p_G$ in $L^2(S;V)$. Then $G:\avg{y_F}=\avg{y_F:(G+z_j)}\to(p_F,p_G)_D=G:AF$, and $\avg{y_F:D^{-1}y_F}=(p_F,p_F)_D$. This is (ii).
+
+Let $y$ be a dual field of mean $H$ and $z$ a primal field of mean $F$. By \eqref{eq:work} and since $y=\chi y$,
+\[
+ 2F:H=2\avg{\chi\,z:y}\le\avg{\chi\,z:Dz}+\avg{y:D^{-1}y}.
+\]
+The infimum over $z$ is (iii). Applying (iii) to the multiples of an $F\in\ker A$ gives $F:H=0$, so $H\in\ran A$. For $H\in\ran A$ and $F=A^\dagger H$ the field $y_F$ has mean $H$ and cost $H:A^\dagger H$, and (iii) with the same $F$ shows that no dual field of mean $H$ costs less.
+\end{proof}
+
+\subsection{Potentials for stresses}
+To paste a stress into a region we cut off a potential. Let $\Psi=(\Psi_{ikjl})$ be a field of four-index arrays, antisymmetric in $(i,k)$ and in $(j,l)$ and symmetric under the exchange of the two pairs, and let
+\[
+ (\cL\Psi)_{ij}=\sum_{k,l}\partial_k\partial_l\Psi_{ikjl}.
+\]
+Then $\cL\Psi$ is symmetric and has zero divergence, by the symmetries of $\Psi$. In the plane $\Psi$ has one component and $\cL\Psi$ is the stress of the Airy function.
+
+\begin{lemma}[Stress potentials]\label{lem:potential}
+\textup{(i)} Every mean-zero equilibrated stress $\tau$ on $\T$ is $\cL\Psi$ for a periodic $\Psi$ with $\|\Psi\|_{H^2}\le c_\Lambda\|\tau\|_{L^2}$, linear in $\tau$.
+\textup{(ii)} A constant $H\in V$ is $\cL\Psi^H$ for the quadratic polynomial
+\[
+ \Psi^H_{ikjl}=\frac{x_kx_lH_{ij}-x_ix_lH_{kj}-x_kx_jH_{il}+x_ix_jH_{kl}}{d(d-1)} .
+\]
+\textup{(iii)} If $\tau=H+\cL\Psi$ and $\zeta$ is a smooth function, then $H+\cL(\zeta\Psi)$ is an equilibrated stress, equal to $\tau$ where $\zeta=1$ and to $H$ where $\zeta=0$.
+\end{lemma}
+\begin{proof}
+For (i) set $\widehat\Psi(0)=0$ and, for $\xi\in\Lambda^*\setminus\{0\}$,
+\[
+ \widehat\Psi_{ikjl}(\xi)=-\frac{\widehat\tau_{ij}\xi_k\xi_l-\widehat\tau_{kj}\xi_i\xi_l-\widehat\tau_{il}\xi_k\xi_j+\widehat\tau_{kl}\xi_i\xi_j}{|\xi|^4}.
+\]
+The symmetries hold. Contracting with $-\xi_k\xi_l$ returns $\widehat\tau_{ij}$, because $\widehat\tau\xi=0$. The bound follows from $|\xi|^2|\widehat\Psi|\le 4|\widehat\tau|$ and $|\xi|\ge c>0$. For (ii) differentiate: the four terms contribute $d(d+1)$, $-(d+1)$, $-(d+1)$ and $2$ times $H_{ij}$. Part (iii) is the fact that $\cL$ produces equilibrated stresses.
+\end{proof}

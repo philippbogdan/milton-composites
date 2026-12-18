@@ -1,0 +1,1072 @@
+\input{face}
+\input{questions}
+\usepackage{fancyvrb}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=5pt}
+\setlength{\textfloatsep}{13pt plus 2pt minus 2pt}\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\hypersetup{pdfauthor={Philipp Bogdan},pdftitle={A stretch of the Bergman-Milton arc attained by laminates, and the doubly coated sphere as one periodic inclusion},pdfdisplaydoctitle=true}
+\DeclareFontFamily{U}{leanmono}{}
+\DeclareFontShape{U}{leanmono}{m}{n}{<-> s*[0.74] "[DejaVuSansMono.ttf]"}{}
+\newcommand{\leanfont}{\usefont{U}{leanmono}{m}{n}}
+\newcommand{\leanN}{\ensuremath{\mathcal N}}
+\newcommand{\leanU}{\ensuremath{\textstyle\bigcup}}
+\begingroup\catcode`𝓝=\active\catcode`⋃=\active
+\gdef\leanactive{\catcode`𝓝=\active\catcode`⋃=\active\let𝓝=\leanN\let⋃=\leanU}
+\endgroup
+\DefineVerbatimEnvironment{lean}{Verbatim}{formatcom=\leanfont,codes={\leanactive},baselinestretch=0.88,xleftmargin=1em}
+\newcommand{\lname}[1]{\texttt{#1}}
+% With a ragged bottom, the default preference for a page break before a theorem or after a proof leaves pages short.
+\makeatletter\@beginparpenalty=0 \@endparpenalty=0 \makeatother
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\eps}{\varepsilon}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\dv}{div}
+\newcommand{\mean}[1]{\langle #1\rangle}
+\newcommand{\cl}[1]{\overline{#1}}
+\newif\ifarchero
+\ifdefined\UseArcHero\archerotrue\fi
+\newcommand{\FigInclusion}[1]{\begin{figure}[#1]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/hero-inclusion.pdf}
+\caption{The inclusion of Theorem~\ref{thm:inclusion} in one period of the square lattice,
+for $f=1/4$ and $b=8/17$: one connected piece whose convex cavities shrink towards its
+boundary without end. A numerical solution of the two obstacle problems of
+Section~\ref{sec:inclusion} with larger caps than the proof uses, drawn down to the cavities
+that the grid resolves.}
+\label{fig:inclusion}
+\end{figure}}
+\newcommand{\FigArc}[1]{\begin{figure}[#1]
+\centering
+\includegraphics[width=\ifarchero\textwidth\else0.92\textwidth\fi]{figures/hero-arc.pdf}
+\caption{The values the bounds allow for $\eps_1=-1+i$, $\eps_2=1+i$ and $f=1/4$. The black
+dots are the points of Table~\ref{tab:known}, with their $u$. Theorems
+\ref{thm:arc} and \ref{thm:below} and two points of the table attain the vermilion stretch,
+$r_0(1/4)\le u\le7/12$, which contains the top.}
+\label{fig:arc}
+\end{figure}}
+\begin{document}
+\Face{A stretch of the Bergman-Milton arc attained by laminates, and the doubly coated sphere as one periodic inclusion}{December 2026}
+\textbf{Abstract.}
+Milton asked whether further geometries lie on the one-pole arc that bounds the complex
+permittivity of isotropic two-phase composites in three dimensions, and whether the
+assemblages of doubly coated disks or coated spheres that attain such bounds may be replaced by
+simpler geometries, in particular by periodic ones with one inclusion per cell. We answer the
+first question, and the second as far as one inclusion per cell.
+At each volume fraction $f<(5+\sqrt5)/10$, laminates of at most nine stages attain every point
+of the arc with pole parameter $r_0(f)\le u\le\min\{(2-f)/3,\,1-f\}$, where
+$36\,r_0(f)=23-9f-\sqrt{9f^2+18f+25}$. The laminates of Milton and of Kern, Miller and Milton
+attain at most two of these points. For $\eps_1=-1+i$, $\eps_2=1+i$ and $f=1/4$ the interval is
+$r_0(1/4)\le u\le7/12$, about $0.4241$ to $0.5833$, and contains the top of the arc, $\eps_*=\tfrac12+\tfrac54 i$, the largest absorption of any isotropic
+composite of these two materials in these proportions.
+In every dimension $n\ge2$, on every lattice and for all volumes $0<f<b<1$, one connected inclusion
+per cell has exactly the effective tensor of the doubly coated sphere, for every ratio of the
+two permittivities off the negative real axis. It has infinitely many convex cavities and a boundary of infinite measure, and whether a
+simpler inclusion has this law is left open.
+The inclusion comes from a potential on a convex body, and in the plane no such potential on
+that body has finitely many cavities with disjoint closures.
+
+\ifarchero\FigArc{h!}\else\FigInclusion{h!}\fi
+
+\section{Two questions of Milton}\label{sec:intro}
+In the quasistatic regime a composite of two materials with complex permittivities $\eps_1$,
+$\eps_2$ has an effective permittivity $\eps_*$. With time dependence $e^{-i\omega t}$ the
+power absorbed in a mean field $e$ is proportional to $\Im(\bar e\cdot\eps_*e)$. For an
+isotropic composite in three dimensions with material~1 at volume fraction $f$, Bergman and
+Milton
+\cite{bergman,milton80,milton81} confined $\eps_*$ to a lens in the complex plane bounded by
+two circular arcs. One of them is
+\begin{equation}\label{arc}
+\eps_*=\eps_2\,K_f(u,z),\qquad K_f(u,z)=1+fs-\frac{f(1-f)\,s^2}{3(1+us)},\qquad
+\frac{1-f}{3}\le u\le 1-\frac f3,
+\end{equation}
+where $z=\eps_1/\eps_2$ and $s=z-1$ \cite[Eq.~(7)]{kmm}. As a function of $z$ it has one pole,
+at $s=-1/u$. Kern, Miller and Milton \cite{kmm} replaced the other arc by a sharper one, every
+point of which is attained by an assemblage of doubly coated spheres. In the plane both arcs
+of the corresponding lens are attained by doubly coated disks \cite{milton81}. Milton's list of
+open problems \cite{milton} has two questions here, and \cite{E} sets out where each of its
+fourteen problems stands.
+
+\Milton{6}
+Theorems \ref{thm:arc} and \ref{thm:below} attain a stretch of the arc at every volume
+fraction below $(5+\sqrt5)/10$, and Corollary~\ref{cor:mirror} a second one above
+$(5-\sqrt5)/10$. Corollary~\ref{cor:top} gives pairs of
+materials for which the laminate is the most absorbing isotropic composite there is.
+
+\Milton{7}
+He continues: ``In particular, can the assemblages of doubly coated disks or coated spheres be
+replaced by periodic ones with only one inclusion per unit cell?'', and recalls that for coated
+spheres such geometries are known \cite{vig,gk,ljl}. Theorem~\ref{thm:inclusion} does this for
+doubly coated disks and doubly coated spheres, with one connected inclusion that has
+infinitely many cavities. So the question about one inclusion per cell is answered, and the
+question about simpler geometries is not: the one inclusion has infinitely many cavities. Proposition~\ref{prop:top} shows the inclusion at a
+maximum of absorption, and Theorem~\ref{thm:forced} shows that in the plane, on the same outer
+body, the potential behind the construction cannot be had with finitely many cavities.
+
+\textbf{Conventions.} $\Lambda\subset\R^n$ is a lattice of covolume one, and all sets, functions
+and fields are $\Lambda$-periodic unless said otherwise. $\mean{\cdot}$ is the mean over a period.
+A cell is a measurable periodic set, filled with the coefficient $\eps_1$ (or $p$), in a host
+$\eps_2$ (or $q$). Its effective tensor $\eps_*$ is defined by $\eps_*e=\mean{\eps E}$, where
+$E=e+\nabla\varphi$ with $\varphi\in H^1_{\mathrm{loc}}$ periodic and $\dv(\eps E)=0$. For
+$\eps_1/\eps_2\notin(-\infty,0]$ one rotation of the complex plane gives both coefficients a
+positive real part, so $E$ exists and is unique for every $e\in\C^n$. A pair $(p,q)$ of
+non-zero complex numbers is \emph{admissible} if $p/q\notin(-\infty,0]$, that is, if some open
+half-plane with $0$ on its edge contains both.
+
+\section{A stretch of the one-pole arc}\label{sec:arc}
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+$u$ & geometry & volume fractions & source\\
+\midrule
+$(1-f)/3$ and $1-f/3$ & coated spheres & all & \cite{hs}\\
+$(1-f)/2$ and $1-f/2$ & coated cylinders, made isotropic & all & \cite{milton81}\\
+$1-f$ & simple laminate, made isotropic & all & \cite{milton81}\\
+$(2-f)/3$ & laminates LA1 and LA2 & $f\ge1/2$ and $f\le1/2$ & \cite[Eqs.~(22) to (24)]{kmm}\\
+$(2-f)/4$ & laminate LB1 & $f\le2/3$ & \cite[Eqs.~(25) to (28)]{kmm}\\
+$(3-f)/4$ & laminate LB2 & $f\ge1/3$ & \cite[Eq.~(29)]{kmm}\\
+\bottomrule
+\end{tabular}
+\caption{The points of the arc \eqref{arc} attained in \cite{hs,milton81,kmm}, at the volume
+fraction $f$ of material~1.}
+\label{tab:known}
+\end{table}
+\textbf{Earlier points.} Table~\ref{tab:known} lists the points of the arc \eqref{arc} that
+were known to be attained. Kern, Miller and Milton built their four laminates from the pure
+materials and from blocks that already attain the arc, joined so that no further pole
+appears, and wrote that ``it remains presently unclear whether this strategy succeeds for
+every permittivity on the bound''. They also found numerically that laminates of two of the
+earlier geometries, which in general have more than one pole, come very close to the arc
+\cite[Fig.~6]{kmm}. Deshmukh and Milton \cite{dm} wrote later, of what hierarchical laminates
+attain, that the arc ``appears to have such gaps''. Theorem~\ref{thm:arc} attains an interval
+exactly. Its inner blocks do carry a second pole, and a later lamination removes it. The
+interval lies between two points of the table, and Theorem~\ref{thm:below} continues it
+below LB1.
+
+\textbf{Laminates.} Let $M=\diag(m_1,m_2,m_3)$ and $M'=\diag(m_1',m_2',m_3')$, and let $0<\theta<1$.
+The laminate $[M,M']_{j,\theta}$ of layers normal to the axis $e_j$, with $M$ in the share
+$\theta$, has the diagonal tensor with entries
+\begin{equation}\label{lam}
+\theta m_k+(1-\theta)m_k'\quad(k\ne j),\qquad
+\Bigl(\frac{\theta}{m_j}+\frac{1-\theta}{m_j'}\Bigr)^{-1}\quad(k=j).
+\end{equation}
+Start from $P=zI$ and $Q=I$, the two materials in units of $\eps_2$, and iterate. If
+$z\notin(-\infty,0]$, a rotation of the complex plane puts $1$ and $z$ in the open right
+half-plane and \eqref{lam} keeps every entry there, so no denominator vanishes. The tensor
+that \eqref{lam} assigns to a laminate of laminates is the limit of the effective tensors of
+periodic cells with the same volume fractions, as the scales of successive steps separate
+\cite[Chapter~9]{book}. Every geometry listed above is of this kind, or has the law of one
+that is \cite{kmm}. We count stages: a pure material has none, a laminate has one more
+than the deeper of its two parts, and exchanging axes adds none.
+
+\begin{theorem}\label{thm:arc}
+Let $0<f<2/3$ and
+\[
+\frac{2-f}{4}<u<\min\Bigl\{\frac{2-f}{3},\,1-f\Bigr\}.
+\]
+Put $h=f+3u-1$ and
+\begin{align*}
+A&=[P,Q]_{3,\,h}, & B&=[Q,A]_{1,\,u/h}, & C&=[B,A]_{2,\,(1-f-u)/u},\\
+D&=[C,Q]_{3,\,f/(2(h-u))}, & E&=[D^{(1)},D^{(2)}]_{3,\,1/3}, & F&=[E,E']_{1,\,1/2},
+\end{align*}
+where $D^{(j)}$ is $D$ with the axes $3$ and $j$ exchanged and $E'$ is $E$ with the axes $2$
+and $3$ exchanged. Then all six shares lie in $(0,1)$, material~1 fills the fraction $f$ of
+$F$, and for every $z\notin(-\infty,0]$
+\[
+F=K_f(u,z)\,I .
+\]
+For $f=1/4$ and $u=1/2$ the shares are $3/4$, $2/3$, $1/2$, $1/2$, $1/3$, $1/2$ and
+$F=\dfrac{z^2+10z+5}{8(z+1)}\,I$.
+\end{theorem}
+\begin{proof}
+The lower bound $(2-f)/4$ exceeds $(1-f)/3$ and $(1-f)/2$, so $(1-f)/3<u<(2-f)/3$ and
+$(1-f)/2<u<1-f$. The first gives $0<h<1$. The second gives $h-u=f+2u-1>0$, hence $0<u/h<1$,
+and $0<(1-f-u)/u<1$. Finally $0<f/(2(h-u))<1$ because $2(h-u)-f=4u-(2-f)>0$. By
+the shares, material~1 fills $h$ of $A$, then $(1-u/h)h=h-u$ of $B$, then
+$h-(1-f-u)=2(h-u)$ of $C$, then $f$ of $D$, $E$ and $F$.
+
+Write $s=z-1$. Applying \eqref{lam} four times,
+\begin{align*}
+A&=\diag\Bigl(1+hs,\ 1+hs,\ \frac{1+s}{1+(1-h)s}\Bigr),\\
+B&=\diag\Bigl(\frac{1+hs}{1+us},\ 1+(h-u)s,\ \frac{1+(1-u)s}{1+(1-h)s}\Bigr),\\
+C&=\diag\Bigl(c,\ c,\ \frac{1+(f+u)s}{1+(1-h)s}\Bigr),\qquad c=\frac{(1+hs)(1+(h-u)s)}{1+us},\\
+D&=\diag(T,T,N),\qquad T=1+\frac{fs(2+hs)}{2(1+us)},\qquad N=\frac{1+(f+u)s}{1+us}.
+\end{align*}
+The last two steps are Schulgasser's \cite{schulgasser}. The blocks $D^{(1)}=\diag(N,T,T)$ and
+$D^{(2)}=\diag(T,N,T)$ have the same entry on axis~3, so
+$E=\diag\bigl(\tfrac{N+2T}{3},\tfrac{2N+T}{3},T\bigr)$. Then $E$ and $E'$ have the same entry
+on axis~1, and their other entries average to $\tfrac{N+2T}{3}$ as well. So $F=\tfrac{N+2T}{3}I$,
+and
+\[
+\frac{N+2T}{3}=\frac{3+3(f+u)s+fhs^2}{3(1+us)}=K_f(u,z),
+\]
+since $(1+fs)(1+us)-\tfrac13f(1-f)s^2=1+(f+u)s+\tfrac13fhs^2$.
+\end{proof}
+The point of the shares is this. On axis~3 the blocks $A$, $B$ and $C$ carry the pole
+$s=-1/(1-h)$. The last share of $D$ is the one that moves it to $s=-1/u$, where the other two
+axes have theirs. From there on the three entries have that one pole, and Schulgasser's two
+steps replace them by their mean.
+At $u=(2-f)/4$ the last share of $D$ becomes $1$, and $D=C$ is the laminate LB1. At
+$u=(2-f)/3$ the block $A$ becomes $P$, and $D$ is the laminate LA2. For $f>1/2$ the stretch
+ends at the simple laminate, $u=1-f$. Figure~\ref{fig:tree} shows $F$ as a tree.
+\begin{figure}[h!]
+\centering
+\includegraphics{figures/tree.pdf}
+\caption{The laminate of Theorem~\ref{thm:arc} at $f=1/4$, $u=1/2$. Subscripts are the axes of
+lamination, edges carry the shares, and $D$ enters four times.}
+\label{fig:tree}
+\end{figure}
+
+
+
+\textbf{Below LB1.} A deeper laminate continues the stretch below $u=(2-f)/4$. Its proof
+keeps a record of the poles. Fix a real number $h$. A diagonal tensor $M$, with entries that are rational functions of
+$s$, \emph{has the form} $\langle c;p;q\rangle$, with $c\in\R$ and $p,q\in\R^3$, if as rational
+functions
+\[
+m_j=\frac{1+(c+p_j)s+q_js^2}{1+p_js}\quad(j=1,2,3),\qquad c+p_1+p_2+p_3=1+h,\qquad
+q_1+q_2+q_3=ch .
+\]
+One tensor can have several forms. Exchanging two axes of $M$ exchanges the two entries of $p$
+and the two of $q$.
+\begin{lemma}\label{lem:forms}
+\textup{(a)} $Q$ has the form $\langle0;p;0\rangle$ for every $p$ with $p_1+p_2+p_3=1+h$.
+
+\textup{(b)} The simple laminate $[P,Q]_{i,c}$ has the form $\langle c;p;q\rangle$ with $p_i=1-c$,
+$q_i=0$ and $q_j=cp_j$ for $j\ne i$, for every choice of the two numbers $p_j$, $j\ne i$, with
+sum $h$.
+
+\textup{(c)} Let $M$ and $M'$ have the forms $\langle c;p;q\rangle$ and $\langle c';p';q'\rangle$,
+with $p_j=p_j'$ for $j\ne i$ and $q_i=q_i'$. Then $[M,M']_{i,\theta}$ has the form
+$\langle\theta c+(1-\theta)c';\,\theta p+(1-\theta)p';\,\theta q+(1-\theta)q'\rangle$.
+
+\textup{(d)} Let $M$ have the form $\langle c;(u,u,u);q\rangle$. Then $h=c+3u-1$, and at most two
+further laminations, of $M$ and of copies of it with two axes exchanged, give the tensor
+$K_c(u,z)I$.
+\end{lemma}
+\begin{proof}
+(a) Every entry is $1$. (b) The entry along $e_i$ is $(1+s)/(1+(1-c)s)$, and the two others are
+$1+cs=(1+(c+p_j)s+cp_js^2)/(1+p_js)$. The two sums are $c+(1-c)+h$ and $c\,h$. (c) For
+$j\ne i$ the entries $m_j$ and $m_j'$ have the same denominator, so \eqref{lam} takes the mean
+of their numerators. The number $c+p_i=1+h-\sum_{j\ne i}p_j$ is the same for $M$ and $M'$, and
+$q_i=q_i'$, so $m_i$ and $m_i'$ have the same numerator, and \eqref{lam} takes the mean of
+their denominators. The two sums pass to the means. (d) The first sum gives $h$. Put $\bar q=ch/3$, the mean of the $q_j$. An entry with
+$q_j=\bar q$ is $(1+(c+u)s+\tfrac13chs^2)/(1+us)$, which is $K_c(u,z)$ by the last line of the
+proof of Theorem~\ref{thm:arc}. Number the axes so that $q_1\le q_2\le q_3$. If $q_1=q_3$
+there is nothing to do. Otherwise $q_1<\bar q<q_3$. Let $\theta\in(0,1)$ be the number with
+$\theta q_1+(1-\theta)q_3=\bar q$, and let $X=[M,M']_{2,\theta}$, where $M'$ is $M$ with the axes
+1 and 3 exchanged. By (c), $X$ has the form
+$\langle c;(u,u,u);(\bar q,\,q_2,\,q_1+q_3-\bar q)\rangle$. Let $X'$ be $X$ with the axes 2 and 3
+exchanged. By (c) again, $[X,X']_{1,1/2}$ has the form $\langle c;(u,u,u);(\bar q,\bar q,\bar q)\rangle$,
+because $q_2+q_1+q_3-\bar q=2\bar q$.
+\end{proof}
+In (a), (b) and (c) the number $c$ is the volume fraction of material~1.
+\begin{theorem}\label{thm:below}
+Let $0<f<(5+\sqrt5)/10$ and
+\[
+r_0(f)=\frac{23-9f-\sqrt{9f^2+18f+25}}{36}\ \le\ u\ <\ \min\Bigl\{\frac{2-f}{4},\,1-f\Bigr\}.
+\]
+Put $h=f+3u-1$, $t=1-h$, $w=h-u$, $g=w(t-u)$,
+\[
+\ell=\frac{\sqrt{g^2+2(1-u)hg}-g}{2(1-u)},\qquad k=h-\ell,\qquad
+\eta=\frac{t-u+2\ell}{w+\ell},
+\]
+and, with the simple laminates $S=[P,Q]_{3,h}$ and $R=[P,Q]_{1,1-u}$,
+\begin{align*}
+M_1&=[S,Q]_{1,\,w/h}, & M_2&=[S,M_1]_{2,\,\ell/u}, & M_3&=[M_2,Q]_{3,\,\eta},\\
+M_4&=[M_3,M_3']_{1,\,1/2}, & M_5&=[R,M_4]_{2,\,(k-u)/(k-\ell)}, & M_6&=[R,M_5]_{3,\,(k-u)/(k-w)},
+\end{align*}
+where $M_3'$ is $M_3$ with the axes 2 and 3 exchanged. Then the range of $u$ is not empty, all
+shares lie in $(0,1)$, except that $\eta=1$ and $M_3=M_2$ when $u=r_0(f)$, and material~1
+fills the fraction $f$ of $M_6$. The laminations of Lemma~\ref{lem:forms}(d) turn $M_6$ into a
+laminate of at most nine stages with the tensor $K_f(u,z)I$ for every $z\notin(-\infty,0]$. For $f=1/4$ the range is $(83-\sqrt{481})/144\le u<7/16$, and
+$(83-\sqrt{481})/144\approx0.42409$.
+\end{theorem}
+\begin{proof}
+\emph{The order of the parameters.} The number $r_0(f)$ is the smaller root of
+$\pi_f(x)=18x^2+(9f-23)x+f^2-6f+7$. Since $\pi_f(\tfrac12)=f(f-\tfrac32)<0$, the point
+$\tfrac12$ lies between the roots, and $\pi_f\le0$ on $[r_0(f),\tfrac12]$. At the points
+$\tfrac{1-f}2$ and $\tfrac12-\tfrac f3$, which lie below $\tfrac12$, the values are $f(f+1)$ and
+$f/6$, so both points lie below $r_0(f)$. Further $\pi_f(\tfrac{2-f}4)=-f(f+2)/8<0$, so
+$r_0(f)<\tfrac{2-f}4<\tfrac12$. And $r_0(f)<1-f$: for $f\le\tfrac12$ because $1-f\ge\tfrac12$, and
+for $\tfrac12<f<(5+\sqrt5)/10$ because $1-f<\tfrac12$ and $\pi_f(1-f)=2(5f^2-5f+1)<0$. So the
+range is not empty, and on it
+\[
+w=f+2u-1>0,\quad\ 2h-1>0,\quad\ t-u=2-f-4u>0,\quad\ u-w=1-f-u>0,\quad\ \pi_f(u)\le0 .
+\]
+So $g>0$, and $0<h<1$ because $h=u+w$ and $1-h=t>u>0$. Hence $\ell$ is the positive root of
+$H(x)=2(1-u)x^2+2gx-hg$, which increases for $x\ge0$ from $H(0)=-hg<0$. Expanding,
+$H(2h-1)=-(w+2h-1)\,\pi_f(u)\ge0$. Hence $0<\ell\le2h-1$, with equality only for $u=r_0(f)$.
+Since $(2h-1)-w=u-t<0$, this gives
+\[
+0<\ell<w<u<k<h .
+\]
+\emph{The shares.} The shares $h$ of $S$ and $1-u$ of $R$ lie in $(0,1)$, and so do $w/h$,
+$\ell/u$, $(k-u)/(k-\ell)$ and $(k-u)/(k-w)$, by this order. And $0<\eta\le1$, because $t>u$ and
+$\eta\le1$ means $\ell\le w-t+u=2h-1$. If $\eta=1$, then $\ell=2h-1$ and $k=t$, there is no
+third lamination, and the form listed below for $M_3$ is the form of $M_2$.
+
+\emph{The forms.} We use Lemma~\ref{lem:forms} with the present $h$. The equation $H(\ell)=0$
+is $\eta hw=2(1-u)\ell$, and $\eta$ is the share for which $\eta t+(1-\eta)(1+w-k)=k$. By (a)
+and (b), using $t=1-h$, $u+w=h$ and $k+\ell=h$,
+\begin{align*}
+S&:\ \langle h;(0,h,t);(0,h^2,0)\rangle\ \text{and}\ \langle h;(u,w,t);(hu,hw,0)\rangle,\\
+Q&:\ \langle0;(h,h,t);0\rangle\ \text{and}\ \langle0;(u,k,1+w-k);0\rangle,\\
+R&:\ \langle1-u;(u,\ell,k);(0,(1-u)\ell,(1-u)k)\rangle\ \text{and}\\
+&\phantom{:\ }\langle1-u;(u,u,w);(0,(1-u)u,(1-u)w)\rangle .
+\end{align*}
+Now (c) applies six times, or five if $\eta=1$. Each time the two poles across the layers agree, and so do the
+coefficients $q$ along the normal.
+\begin{align*}
+M_1&:\ \langle w;(u,h,t);(0,hw,0)\rangle &&\text{from $S$ and $Q$, first forms,}\\
+M_2&:\ \langle w+\ell;(u,k,t);(h\ell,hw,0)\rangle &&\text{from $S$, second form, and $M_1$,}\\
+M_3&:\ \langle\eta(w+\ell);(u,k,k);(\eta h\ell,\eta hw,0)\rangle &&\text{from $M_2$ and $Q$, second form,}\\
+M_4&:\ \langle\eta(w+\ell);(u,k,k);(\eta h\ell,(1-u)\ell,(1-u)\ell)\rangle &&\text{from $M_3$ and $M_3'$,}\\
+M_5&:\ \langle c_5;(u,u,k);(q_5,(1-u)\ell,(1-u)w)\rangle &&\text{from $R$, first form, and $M_4$,}\\
+M_6&:\ \langle c_6;(u,u,u);q_6\rangle &&\text{from $R$, second form, and $M_5$.}
+\end{align*}
+The poles that change are $\tfrac wh\cdot0+(1-\tfrac wh)h=u$ in $M_1$,
+$\tfrac\ell uw+(1-\tfrac\ell u)h=k$ in $M_2$, $k$ in $M_3$ by the choice of $\eta$, and $u$ in
+$M_5$ and $M_6$: their shares $\lambda=(k-u)/(k-\ell)$ and $\mu=(k-u)/(k-w)$ are those for which
+$\lambda\ell+(1-\lambda)k=u$ and $\mu w+(1-\mu)k=u$. In $M_4$ the two coefficients
+$\eta hw$ and $0$ of $M_3$ and $M_3'$ average to $(1-u)\ell$. This is what lets $R$ enter
+$M_5$. In $M_5$ the third coefficient is $(1-u)(\lambda k+(1-\lambda)\ell)=(1-u)(k+\ell-u)=(1-u)w$. This is what lets $R$ enter
+$M_6$. The numbers $c_5$, $q_5$ and $q_6$ are not needed.
+
+By the first sum in the form of $M_6$, the volume fraction of material~1 is
+$c_6=1+h-3u=f$, and it stays $f$ in the laminations of (d), which give the tensor
+$K_f(u,z)I$. $S$ and $R$ have one stage, $M_6$ has at most seven, and the two laminations of
+(d) bring the count to nine at most.
+\end{proof}
+\begin{corollary}\label{cor:mirror}
+Let either $1/3<f<1$ and $\max\{(2-f)/3,\,1-f\}<u<(3-f)/4$, or $(5-\sqrt5)/10<f<1$ and
+$\max\{(3-f)/4,\,1-f\}<u\le1-r_0(1-f)$. The laminate of Theorem~\ref{thm:arc} in the first case,
+of Theorem~\ref{thm:below} in the second, for the fraction $1-f$ and the parameter $1-u$ and
+with the two materials exchanged, has material~1 at fraction $f$ and the tensor $K_f(u,z)I$.
+\end{corollary}
+\begin{proof}
+With the materials exchanged their ratio is $1/z$ and the unit is $\eps_1$, so by the theorem
+the laminate has material~2 at the fraction $1-f$ and the tensor $\eps_1K_{1-f}(1-u,1/z)I$. This
+is $\eps_2K_f(u,z)I$, because $z\,K_{1-f}(1-u,1/z)=K_f(u,z)$: here $1/z-1=-s/z$, and
+$z-(1-f)s=1+fs$, $z-(1-u)s=1+us$. The conditions of the two theorems on $(1-f,1-u)$ are the
+ones stated.
+\end{proof}
+With the points of Table~\ref{tab:known} the stretches close up to intervals. For
+$f<(5+\sqrt5)/10$ every $u$ with $r_0(f)\le u\le\min\{(2-f)/3,\,1-f\}$ is attained, and for
+$f>(5-\sqrt5)/10$ every $u$ with $\max\{(2-f)/3,\,1-f\}\le u\le1-r_0(1-f)$. At $f=1/4$ this
+is $r_0(1/4)\le u\le7/12$. At $f=1/2$ the two intervals meet at the simple laminate and
+fill $r_0(1/2)\le u\le1-r_0(1/2)$, about $0.34664$ to $0.65336$.
+\ifarchero\else\FigArc{h!}\fi
+
+\begin{corollary}\label{cor:top}
+Let $\Im\eps_1=\Im\eps_2=\gamma>0$ and $\Re\eps_1\Re\eps_2<0$, and put
+$u_0=\Re\eps_2/(\Re\eps_2-\Re\eps_1)$. Every isotropic composite of the two materials in three
+dimensions, with material~1 at volume fraction $f$, satisfies
+\[
+\Im\eps_*\le\gamma+\frac{f(1-f)(\Re\eps_1-\Re\eps_2)^2}{3\gamma},
+\]
+and a point of the arc \eqref{arc} gives equality only if its $u$ is $u_0$. So whenever $u_0$
+lies in a stretch of Theorem~\ref{thm:arc}, Theorem~\ref{thm:below} or
+Corollary~\ref{cor:mirror}, the laminate with $u=u_0$ has the largest absorption of all
+isotropic composites. For $\eps_1=-1+i$, $\eps_2=1+i$ and $f=1/4$ this
+is the case, with $u_0=1/2$ and $\eps_*=\tfrac12+\tfrac54i$.
+\end{corollary}
+\begin{proof}
+Put $Y=f(1-f)(\eps_1-\eps_2)^2/(f\eps_1+(1-f)\eps_2-\eps_*)$. The bounds of Bergman and Milton,
+in the form of \cite[Eqs.~(13), (14) and the paragraph after them]{kmm}, confine
+$Y-(1-f)\eps_1-f\eps_2$ to a region between the segment from $2\eps_1$ to $2\eps_2$ and a
+circular arc with the same end points which, continued, passes through the origin. The segment
+is horizontal at height $2\gamma$ and the origin lies below it, so the arc lies above it and
+$\Im Y\ge3\gamma$. Since $(\eps_1-\eps_2)^2$ is a positive number,
+\[
+\Im\eps_*=\gamma+f(1-f)(\eps_1-\eps_2)^2\,\frac{\Im Y}{|Y|^2}
+\le\gamma+\frac{f(1-f)(\eps_1-\eps_2)^2}{3\gamma},
+\]
+with equality only if $\Re Y=0$ and $\Im Y=3\gamma$. On the arc
+$Y=3(u\eps_1+(1-u)\eps_2)$, whose real part vanishes at $u_0$ only. In the example
+$u_0=1/2$ lies in $(7/16,7/12)$ and the bound is $1+\tfrac{3}{16}\cdot\tfrac43=\tfrac54$.
+\end{proof}
+In this example the seven earlier points of the arc give
+$\Im\eps_*=1+1/(8(u^2+(1-u)^2))$ at $u=1/4$, $3/8$, $7/16$, $7/12$, $3/4$, $7/8$, $11/12$. The
+largest of them is $81/65\approx1.24615$, at $u=7/16$ (Figure~\ref{fig:arc}). A laminate of
+two of the earlier geometries, of the kind studied numerically in \cite[Fig.~6]{kmm}, can
+come nearer to the top. Take the assemblage of coated cylinders along $e_1$, with material~1
+in the cores at the fraction $131/1000$, and laminate it normal to $e_1$, in the share
+$351/500$, with the simple laminate of layers normal to $e_3$ that brings the fraction of
+material~1 to $1/4$. Its tensor $\diag(m_1,m_2,m_3)$ has three distinct entries. Equal shares of it and of its copy
+with the axes 1 and 2 exchanged, laminated normal to $e_3$, and then Schulgasser's two steps
+give $\tfrac13(m_1+m_2+m_3)I$, with imaginary part about $1.24648$.
+
+
+
+In Lean, \lname{Milton.P6.answer} is the case $f=1/4$, $u=1/2$ of Theorem~\ref{thm:arc},
+with cells of volume fraction exactly $1/4$ whose mean fluxes converge
+(Section~\ref{sec:lean}).
+
+\section{One inclusion with the law of the doubly coated sphere}\label{sec:inclusion}
+A ball of the coefficient $k$ that fills the fraction $\theta$ of a concentric ball, the rest
+being $q$, responds to a uniform field like a ball of the coefficient
+\begin{equation}\label{coat}
+C_n(k,q,\theta)=q+\frac{n\theta q(k-q)}{nq+(1-\theta)(k-q)} .
+\end{equation}
+Applied twice, this gives the doubly coated ball: a core of $q$, a shell of $p$ and a coating
+of $q$, with the volumes $b-f$, $f$ and $1-b$, respond like $C_n(C_n(q,p,\rho),q,b)$ with
+$\rho=1-f/b$, and this is the effective coefficient of the assemblage of such balls of all
+sizes that fills space \cite[Chapter~7]{book}. For $n=2$ these assemblages attain Milton's
+bounds \cite{milton81}, for $n=3$ the sharper arc of \cite{kmm}. Exchanging the names $p$ and $q$
+gives the other order of the materials. In this section $u$ is a potential, and the pole
+parameter of Section~\ref{sec:arc} does not return.
+
+\ifarchero\FigInclusion{t}\fi
+\begin{theorem}\label{thm:inclusion}
+Let $n\ge2$, let $\Lambda\subset\R^n$ be a lattice of covolume one, let $0<f<b<1$ and
+$\rho=1-f/b$. There are an open convex set $O\subset\R^n$ of volume $b$, whose closure is
+disjoint from its translates by $\Lambda\setminus\{0\}$, and closed convex sets
+$K_1,K_2,\ldots\subset O$ with non-empty interiors, pairwise disjoint, finitely many of them
+meeting each compact subset of $O$, with the following properties.
+\begin{enumerate}\itemsep0pt
+\item[\textup{(i)}] $U=O\setminus\bigcup_jK_j$ is open and connected, and its volume is $f$.
+\item[\textup{(ii)}] The cell with $p$ in $U+\Lambda$ and $q$ elsewhere has
+$\eps_*=C_n\bigl(C_n(q,p,\rho),q,b\bigr)I$ for every admissible pair $(p,q)$.
+\item[\textup{(iii)}] Every point of $\partial O$ is a limit of points of the cavities $K_j$,
+and $\sum_j\mathcal H^{n-1}(\partial K_j)=\infty$.
+\end{enumerate}
+\end{theorem}
+So each period holds one inclusion $U$, and the same $U$ serves every pair of materials.
+Figure~\ref{fig:inclusion} shows a numerical solution in the plane for $f=1/4$ and $b=8/17$. The
+body $O$ alone, filled with $p$, is the periodic inclusion with the law $C_n(p,q,b)$ of the
+coated sphere (Lemma~\ref{lem:outer}). Milton cites Vigdergauz's \cite{vig} and Grabovsky and
+Kohn's \cite{gk} in the plane and Liu, James and Leo's \cite{ljl} in dimensions two and three,
+and \cite{ljl2} has every dimension. Liu,
+James and Leo obtain it as the contact set of a periodic obstacle problem. From obstacles made
+of several concave quadratic caps they obtain inclusions with several components, among them
+a core inside an annulus, which they call a generalisation of multi-coated spheres
+\cite[Section~3]{ljl2}. There the field is uniform in every component, as it is in the pairs
+of Kang, Kim and Milton \cite{kkm}. In a doubly coated ball the field of the shell is not
+uniform, and the shell needs a potential of its own. The proof below gets it from a second
+obstacle problem inside the body of the first. The
+caps below have sizes proportional to their depth, which keeps the proof short and makes the
+surface infinite, as (iii) says. Whether an inclusion with this law can have a boundary of
+finite measure is left open by this paper.
+
+\textbf{The idea.} A doubly coated ball does not disturb a uniform field around it, and the field
+in its core is uniform. Two potentials reproduce this in a period. The first, $u$, has a
+constant Hessian in $O$. It gives the field of the body $O$ made of one material $k$, uniform
+inside, as for the coated sphere. The second, $w$, vanishes outside $O$ and has a constant
+Hessian in the cavities. Subtracting a multiple of $D^2w$ from the field changes nothing
+outside $O$, keeps the field uniform in the cavities, and turns the single material $k$ into
+the shell $p$ with its cavities of $q$. Both potentials come from obstacle problems. The body
+$O$ is where the first solution rests on a paraboloid. A cavity is where the second rests on
+a small concave cap, and the outside of $O$ is where it rests on zero
+(Figure~\ref{fig:potential}). The caps must keep the second solution off zero everywhere in
+$O$, up to the boundary, and this is where the infinitely many cavities come from.
+
+Throughout this section $a=(1-\rho)/n$. A \emph{supersolution with constant $c$} is a locally
+Lipschitz function $V$ on $\R^n$ with $\Delta V\le c$ in the sense of distributions. Then
+$V-c|x|^2/(2n)$ is superharmonic. So the minimum of two supersolutions is a supersolution, and
+so is the infimum of a family of them when it is locally Lipschitz.
+
+\begin{lemma}[obstacle problem]\label{lem:obstacle}
+Let $\psi$ be periodic and locally Lipschitz, with $\psi+\tfrac\alpha2|x|^2$ convex for some
+$\alpha\ge0$, and let $c>0$. Among the periodic supersolutions $v\ge\psi$ with constant $c$
+there is a least one. It has these properties.
+\begin{enumerate}\itemsep0pt
+\item[\textup{(a)}] $v+\tfrac\alpha2|x|^2$ is convex and $-\alpha I\le D^2v\le(c+(n-1)\alpha)I$
+almost everywhere. In particular $v\in C^{1,1}$.
+\item[\textup{(b)}] $\Delta v=c$ on the open set $\{v>\psi\}$.
+\item[\textup{(c)}] If $g$ is a $C^2$ function on an open set $G$ and $g\le v$ there, then
+$\nabla v=\nabla g$ on $G\cap\{v=g\}$ and $D^2v=D^2g$ almost everywhere on $G\cap\{v=g\}$.
+\item[\textup{(d)}] $v\le V$ for every supersolution $V\ge\psi$ with constant $c$, periodic or
+not, such that $V(x)\to\infty$ as $|x|\to\infty$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $Y$ be a period, $\mathcal K$ the set of periodic $v\in H^1_{\mathrm{loc}}$ with
+$v\ge\psi$, and $\mathcal J(v)=\int_Y(\tfrac12|\nabla v|^2+cv)$. On $\mathcal K$ one has
+$\int_Yv\ge\int_Y\psi$, so by Poincar\'e's inequality the convex functional $\mathcal J$ is coercive
+there and has a minimiser $v$. For smooth periodic $\zeta\ge0$, $\mathcal J(v+\zeta)\ge\mathcal J(v)$ gives
+$\Delta v\le c$. Let $V\in H^1_{\mathrm{loc}}$ be periodic with $V\ge\psi$ and $\Delta V\le c$,
+and put $\zeta=(v-V)_+$. Since $v-t\zeta\in\mathcal K$ for $0<t\le1$, we get
+$\int_Y(\nabla v\cdot\nabla\zeta+c\zeta)\le0$, while
+$\int_Y(\nabla V\cdot\nabla\zeta+c\zeta)\ge0$, which is $\Delta V\le c$ tested with the periodic
+function $\zeta\ge0$ (a periodic partition of unity reduces this to test functions of compact
+support). Subtracting, $\int_Y|\nabla\zeta|^2\le0$, so
+$\zeta$ is a constant. Were it positive, $V=v-\zeta$ would lie in $\mathcal K$ with $\mathcal J(V)<\mathcal J(v)$.
+Hence $v\le V$ almost everywhere.
+
+(a) For $h\in\R^n$ let $V_h(x)=\tfrac12\bigl(v(x+h)+v(x-h)\bigr)+\tfrac\alpha2|h|^2$. Then
+$\Delta V_h\le c$, and $V_h\ge\psi$ by the convexity of $\psi+\tfrac\alpha2|x|^2$. Hence
+$v\le V_h$ for every $h$, which says that the second differences of $v+\tfrac\alpha2|x|^2$ are
+non-negative. So this function is convex, after a change on a null set, and $D^2v+\alpha I$ is a
+non-negative matrix measure. Its trace is at most $(c+n\alpha)\,\mathrm dx$, so it has a
+density between $0$ and $(c+n\alpha)I$. Now $v$ is a locally Lipschitz supersolution, and by
+the first paragraph it is the least one above $\psi$.
+
+(b) If $\zeta$ is smooth and periodic with support in $\{v>\psi\}$, then
+$v\pm t\zeta\in\mathcal K$ for small $t>0$.
+
+(c) $v-g\ge0$ is locally $C^{1,1}$ in $G$ and vanishes on $\{v=g\}$, so its gradient vanishes
+there.
+The gradient of a Lipschitz function vanishes almost everywhere on each of its level sets.
+Applied to the components of $\nabla(v-g)$, this gives $D^2(v-g)=0$ almost everywhere on
+$G\cap\{v=g\}$.
+
+(d) $\hat V(x)=\min_{\ell\in\Lambda}V(x+\ell)$ is locally a minimum of finitely many
+supersolutions. It is periodic and $\hat V\ge\psi$, so $v\le\hat V\le V$.
+\end{proof}
+
+\begin{lemma}[the outer body]\label{lem:outer}
+There are an open convex set $O$ of volume $b$, whose closure is disjoint from its translates
+by $\Lambda\setminus\{0\}$, and a periodic $u\in C^{1,1}$ with
+\[
+\Delta u=1_{O+\Lambda}-b\quad\text{almost everywhere},\qquad
+D^2u=\tfrac{1-b}{n}\,I\quad\text{almost everywhere in }O .
+\]
+\end{lemma}
+\begin{proof}
+This is the construction of \cite{ljl,ljl2}, where $O$ is called a periodic E-inclusion. Let
+$\psi(x)=-\tfrac12\dist(x,\Lambda)^2=\max_{\ell\in\Lambda}\bigl(-\tfrac12|x-\ell|^2\bigr)$, so that
+$\psi+\tfrac12|x|^2$ is convex, and let $v$ be given by Lemma~\ref{lem:obstacle} with
+$\alpha=1$ and $c=nb/(1-b)$. The function $g_0=v+\tfrac12|x|^2$ is convex and
+$g_0\ge\psi+\tfrac12|x|^2\ge0$. So $C=\{g_0=0\}=\{x:v(x)=-\tfrac12|x|^2\}$ is closed and
+convex, and $\{v=\psi\}=C+\Lambda$. On $C$ one has $|x|=\dist(x,\Lambda)$, so $C$ is
+bounded. If $x\in C\cap(C+\ell)$, then (c) gives $\nabla v(x)=-x=-(x-\ell)$, so $\ell=0$.
+The translates of $C$ are therefore disjoint compact sets. By (b) and (c), $\Delta v=c$
+outside $C+\Lambda$ and $D^2v=-I$ almost everywhere on it. Since $\int_Y\Delta v=0$, this
+gives $-n|C|+c(1-|C|)=0$, that is $|C|=b$. A convex set of positive volume has
+interior, and its boundary is a null set. Let $O$ be the interior of $C$, so that $\cl O=C$,
+and let $u=-\tfrac{1-b}{n}v$.
+\end{proof}
+
+From now on $d(x)$ is the distance from $x$ to the complement of $O+\Lambda$. It is
+$1$-Lipschitz, positive exactly on $O+\Lambda$, and concave on $O$.
+
+\begin{lemma}[the cavities]\label{lem:cavities}
+There are closed convex sets $K_1,K_2,\ldots\subset O$ with non-empty interiors, pairwise
+disjoint, finitely many of them meeting each compact subset of $O$, and a periodic
+$w\in C^{1,1}$, such that with $K=\bigcup_jK_j$
+\[
+w=0\ \text{outside }O+\Lambda,\qquad \Delta w=\rho\ \text{in }O\setminus K,\qquad
+D^2w=-aI\ \text{almost everywhere in }K .
+\]
+Moreover $O\setminus K$ is open and connected, every point of $\partial O$ is a limit of points
+of $K$, and $\sum_j\mathcal H^{n-1}(\partial K_j)=\infty$.
+\end{lemma}
+\begin{proof}
+Fix the constants
+\[
+\vartheta=\frac\rho{12},\qquad\sigma=\frac\vartheta3,\qquad\eta=\frac{a\vartheta^2}{2},\qquad
+\kappa=\frac{1+\log(2/\rho)}{2n},\qquad\tau=\vartheta\sqrt{\frac{\rho a}{72\kappa}} .
+\]
+
+\emph{Step 1: centres.} Let $X\subset O$ be a maximal set with
+$|x-y|\ge\sigma\bigl(d(x)+d(y)\bigr)$ for all distinct $x,y\in X$. For each $\delta>0$ only
+finitely many points of $X$ have $d\ge\delta$, so $X=\{x_1,x_2,\ldots\}$ is countable. Write
+$d_j=d(x_j)$. By maximality every $x\in O$ has an $x_j$ with
+$|x-x_j|<\sigma(d(x)+d_j)\le\sigma(2d_j+|x-x_j|)$, hence
+\begin{equation}\label{cover}
+|x-x_j|<\frac{2\sigma}{1-\sigma}\,d_j<\vartheta d_j .
+\end{equation}
+The separation also holds between the points of $X+\Lambda$: if $x$ and $y$ lie in different
+translates of $O$, the segment from $x$ to $y$ leaves $O+\Lambda$, so $|x-y|\ge d(x)+d(y)$.
+We index the points of $X+\Lambda$ by $j$ as well.
+
+\emph{Step 2: caps.} For each centre put
+\[
+Q_j(x)=\eta d_j^2-\tfrac a2|x-x_j|^2 ,
+\]
+which is positive exactly in the ball $B_j=B(x_j,\vartheta d_j)$. On $B_j$ we have
+$(1-\vartheta)d_j\le d\le(1+\vartheta)d_j$. Let $\Psi=\max\bigl(0,\sup_jQ_j\bigr)$. It is periodic,
+$\Psi+\tfrac a2|x|^2$ is a supremum of convex functions, and $\Psi$ is Lipschitz, because each
+positive part $(Q_j)_+$ is, with the constant $a\vartheta d_j$, and $d$ is bounded. Let $w$ be the function of
+Lemma~\ref{lem:obstacle} for $\psi=\Psi$, $\alpha=a$ and $c=\rho$.
+
+\emph{Step 3: $w$ vanishes outside $O+\Lambda$ and is positive inside.} For a unit vector
+$\nu$ let $t_\nu(x)=\max_{y\in\cl O}\nu\cdot y-\nu\cdot x$. Since $O$ is convex, $d=\inf_\nu t_\nu$
+in $O$, and $\inf_\nu t_\nu\le0$ outside $O$. Each $\tfrac\rho2(t_\nu)_+^2$ is a supersolution
+with constant $\rho$, hence so is their infimum $\tfrac\rho2d^2\,1_O$, and so is
+$V=\tfrac\rho2d^2$, the sum of its translates: their supports are disjoint closed sets, and
+being a supersolution is a local property. On $B_j$,
+\[
+Q_j\le\eta d_j^2=\tfrac a2\vartheta^2d_j^2\le\tfrac\rho2(1-\vartheta)^2d_j^2\le V ,
+\]
+because $a\le\tfrac12$ and $\vartheta=\rho/12$. So $0\le\Psi\le V$ and therefore
+$0\le w\le V$, as $w$ is the least periodic supersolution above $\Psi$: $w$ vanishes outside
+$O+\Lambda$. By \eqref{cover} every $x\in O$ lies in some
+$B_j$, so $w(x)\ge Q_j(x)>0$.
+
+\emph{Step 4: contact sets.} Let $F_j=\{x:w(x)=Q_j(x)\}$. It is closed, and convex because
+$w-Q_j\ge0$ is $w+\tfrac a2|x|^2$ minus an affine function. On $F_j$ we have $Q_j=w\ge0$, and
+$Q_j=w=0$ is impossible, since $Q_j=0$ only on $\partial B_j\subset O+\Lambda$, where $w>0$.
+So $F_j\subset B_j$. If $x\in F_i\cap F_j$, then (c) gives $\nabla w(x)=-a(x-x_i)=-a(x-x_j)$, so
+$i=j$. Only finitely many $B_j$ meet a given compact subset of $O$. Hence the $F_j$ with
+$x_j\in X$ are compact convex subsets of $O$, pairwise disjoint and locally finite in $O$, and
+\[
+\{w=\Psi\}=\bigl(\R^n\setminus(O+\Lambda)\bigr)\cup\bigcup\nolimits_jF_j .
+\]
+By (b) and (c), $\Delta w=\rho$ in $O\setminus\bigcup_jF_j$ and $D^2w=-aI$ almost everywhere on
+each $F_j$.
+
+\emph{Step 5: each $F_i$ contains the ball $B(x_i,\tau d_i)$.} Fix $i$, put $r_0=\tau d_i$ and
+$W_i(x)=\eta d_i^2+\Phi(|x-x_i|)$, where
+\[
+\Phi(r)=-\tfrac a2r^2\quad(r\le r_0),\qquad
+\Phi(r)=-\tfrac a2r_0^2+\frac1n\int_{r_0}^r\bigl(\rho t-r_0^nt^{1-n}\bigr)\,\mathrm dt\quad(r\ge r_0).
+\]
+$W_i$ is $C^{1,1}$, with $\Delta W_i=-na=\rho-1$ inside $B(x_i,r_0)$ and $\Delta W_i=\rho$ outside.
+So it is a supersolution with constant $\rho$, and it tends to infinity at infinity. We claim
+$W_i\ge\Psi$. Then (d) gives $w\le W_i$, and on $B(x_i,r_0)$ this reads $Q_i\le w\le W_i=Q_i$.
+
+First, $\Phi(r)+\tfrac a2r^2$ vanishes for $r\le r_0$ and has the derivative
+$(r-r_0^nr^{1-n})/n\ge0$ for $r\ge r_0$, because $a+\rho/n=1/n$. So $W_i\ge Q_i$. Next, for
+$t\ge r_0$ we have $r_0^nt^{1-n}\le r_0^2/t$, and
+$\log(r/r_0)\le\tfrac\rho4(r/r_0)^2+\tfrac12\log(2/\rho)$. For $r\ge r_0$ this
+gives the bound \eqref{Phi} below. For $r<r_0$ the bound holds because
+$\bigl(\tfrac a2+\tfrac{\rho}{4n}\bigr)r^2\le\tfrac1{2n}r_0^2\le\kappa r_0^2$. So for all $r\ge0$
+\begin{equation}\label{Phi}
+\Phi(r)\ge\frac{\rho}{4n}\,r^2-\kappa r_0^2 .
+\end{equation}
+In particular $W_i\ge(\eta-\kappa\tau^2)d_i^2\ge0$. Finally let $j\ne i$ and
+$L=|x_i-x_j|\ge\sigma(d_i+d_j)$. Since $d$ is $1$-Lipschitz,
+$\eta(d_j^2-d_i^2)\le\eta L(d_i+d_j)\le(\eta/\sigma)L^2$. By \eqref{Phi}, for every $x$,
+\[
+W_i(x)-Q_j(x)\ge-\frac\eta\sigma L^2+\frac{\rho}{4n}|x-x_i|^2+\frac a2|x-x_j|^2-\kappa r_0^2
+\ge\Bigl(\frac{\rho a}{4}-\frac\eta\sigma\Bigr)L^2-\kappa r_0^2 ,
+\]
+where we minimised over $x$ and used $\rho/(2n)+a\le1/n$. Now $\eta/\sigma=\rho a/8$,
+$L\ge\sigma d_i$ and $\kappa\tau^2=\rho a\sigma^2/8$, so the right side is at least
+$\tfrac18\rho a\sigma^2d_i^2-\kappa\tau^2d_i^2=0$.
+
+\emph{Step 6: the remaining claims.} Let $K_j=F_j$ for $x_j\in X$. If $y\in\partial O$ and
+$O\ni y_k\to y$, \eqref{cover} gives centres with $|y_k-x_{j_k}|<\vartheta d_{j_k}$ and
+$d_{j_k}\le d(y_k)/(1-\vartheta)\to0$, so $x_{j_k}\to y$, and $x_{j_k}\in K_{j_k}$.
+
+$O\setminus K$ is open because the $K_j$ are closed and locally finite in $O$. Let $x,y$ be two
+of its points. The segment from $x$ to $y$ lies in $O$ and meets finitely many $K_j$. Enlarge
+each of these to $K_j^\delta=\{\dist(\cdot,K_j)\le\delta\}$, with $\delta>0$ so small that the
+$K_j^\delta$ lie in $O$, are disjoint from each other and from all other cavities, and do
+not contain $x$ or $y$. Each $K_j^\delta$ is a convex body, so its boundary is connected. It
+cuts the segment in a segment with end points on $\partial K_j^\delta$, which we replace by a
+path in $\partial K_j^\delta$. The result joins $x$ to $y$ in $O\setminus K$.
+
+For small $r>0$ let $G_r=\{x\in O:\tfrac43r\le d(x)\le\tfrac53r\}$. By \eqref{cover} each point
+of $G_r$ lies in a ball $B_j$ with $r<d_j<2r$, so the number $N_r$ of such centres satisfies
+$N_r\,|B(0,2\vartheta r)|\ge|G_r|\ge c_Or$ for a constant $c_O>0$ and all small $r$. The last
+inequality holds because along each ray from a fixed point $x_0$ of $O$ the $1$-Lipschitz
+function $d$ falls from $d(x_0)$ to $0$: the ray meets $G_r$ in a set of length at least
+$r/3$, at a distance of at least $d(x_0)-\tfrac53r$ from $x_0$. Each of these
+$K_j$ is convex and contains a ball of radius $\tau r$, so
+$\mathcal H^{n-1}(\partial K_j)\ge\mathcal H^{n-1}(\partial B(0,\tau r))$. The sum of
+$\mathcal H^{n-1}(\partial K_j)$ over $r<d_j<2r$ is therefore bounded below by a positive
+constant that does not depend on $r$, and $r=2^{-k}$ gives infinitely many disjoint groups.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.6\textwidth]{figures/potential.pdf}
+\caption{The second potential $w$ of the solution in Figure~\ref{fig:inclusion}, along a
+diagonal of the body out to its boundary point. Where it rests on a cap there is a cavity.
+Heights are square roots, which gives all caps one shape.}
+\label{fig:potential}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:inclusion}]
+Take $O$, $u$ from Lemma~\ref{lem:outer} and $K_j$, $w$ from Lemma~\ref{lem:cavities}
+(Figure~\ref{fig:potential}). By Lemma~\ref{lem:obstacle}(c), $D^2w=0$ almost everywhere
+outside $O+\Lambda$. Since $\rho+na=1$ and the boundaries of $O$ and of the $K_j$ are null sets,
+\begin{equation}\label{w}
+\Delta w=\rho\,1_{O+\Lambda}-1_{K+\Lambda}\quad\text{almost everywhere}.
+\end{equation}
+The mean of $\Delta w$ is zero, so $|K|=\rho b=b-f$ and $|U|=f$. This is (i), and (iii) is in
+Lemma~\ref{lem:cavities}.
+
+Let $(p,q)$ be admissible and put $m=(1-b)/n$,
+\[
+\lambda=\frac{p-q}{p-a(p-q)},\qquad k=p(1-\rho\lambda),\qquad
+\beta=-\frac{k-q}{q+m(k-q)},\qquad A=1+\beta m .
+\]
+Then $k=C_n(q,p,\rho)$, and
+\begin{equation}\label{k}
+k=\frac{(n-1)a}{1-a}\,p+\frac{\rho}{1-a}\Bigl(\frac{1-a}{q}+\frac ap\Bigr)^{-1},
+\end{equation}
+so $k$ lies in every open half-plane with $0$ on its edge that contains $p$ and $q$:
+inversion maps such a half-plane to its mirror image in the real axis, and both are convex
+cones. The denominators $p-a(p-q)=(1-a)p+aq$ and $q+m(k-q)=(1-m)q+mk$ are convex combinations
+of numbers of that half-plane and do not vanish. Define the matrix fields
+\[
+E=I+\beta D^2u-A\lambda D^2w,\qquad J=q\,(I+\beta D^2u)+(k-q)A\,1_{O+\Lambda}I
++Ap\lambda\bigl((\Delta w)I-D^2w\bigr).
+\]
+The columns of $E-I$ are gradients of periodic Lipschitz functions. The columns of $J$ are
+divergence free: those of $(\Delta w)I-D^2w$ are, for every $w$ with bounded second derivatives,
+and the divergence of the rest is
+$(q\beta+(k-q)A)\nabla1_{O+\Lambda}$, which vanishes since $q\beta+(k-q)(1+\beta m)=0$.
+We check $J=\eps E$ in the three regions, using Lemmas \ref{lem:outer} and \ref{lem:cavities}.
+Outside $O+\Lambda$, $D^2w=0$ and $J=qE$. In $U$, $D^2u=mI$ and $\Delta w=\rho$, so
+\[
+J=A\bigl(k+p\lambda\rho\bigr)I-Ap\lambda D^2w=pA\,(I-\lambda D^2w)=pE .
+\]
+In $K$, $D^2u=mI$, $D^2w=-aI$ and $\Delta w=-na$, so $J=A\bigl(k-(n-1)ap\lambda\bigr)I$ and
+$E=A(1+a\lambda)I$, and $k-(n-1)ap\lambda=q(1+a\lambda)$ by the definition of $\lambda$. Hence
+the columns of $E$ are the fields of the cell for the unit loads, and
+\[
+\eps_*=\mean J=\bigl(q+(k-q)Ab\bigr)I=C_n(k,q,b)\,I,
+\]
+because $A=q/(q+m(k-q))$ and the means of $D^2u$, $D^2w$ and $\Delta w$ vanish. With $w=0$,
+$\lambda=0$ and $k=p$ the same lines give $\eps_*=C_n(p,q,b)I$ for the body $O$ alone.
+\end{proof}
+The field identity $J=\eps E$ holds almost everywhere and uses no interface condition. That
+is why the accumulation of the cavities at $\partial O$ causes no difficulty.
+
+\begin{proposition}\label{prop:top}
+Let $n=2$, $p=-15+i$ and $q=1+i$. For every cell in which $p$ fills the area $1/4$, on any
+lattice, the half trace $\mu=\tfrac12\tr\eps_*$ satisfies
+\[
+\bigl|\mu-\tfrac73i\bigr|\le\tfrac53 .
+\]
+So the mean loss $\Im\mu$, and with it the smallest eigenvalue of $\Im\eps_*$, is at most $4$,
+and $\Im\mu=4$ only if $\eps_*=4iI$. All this holds for limits of such tensors as well. The
+inclusion of Theorem~\ref{thm:inclusion} with $f=1/4$ and $b=8/17$ has $\eps_*=4iI$.
+\end{proposition}
+Each material alone has the loss $1$. The circle carries one of the two arcs of Milton's
+lens \cite{milton81}, that of the doubly coated disks with $q$ in the core. The proof below
+extends this bound from isotropic composites to the half trace of any cell.
+\begin{proof}
+For loads $e,e'$ with fields $E,E'$ we have $e'\cdot\eps_*e=\mean{E'\cdot\eps E}$, because
+$E'-e'$ is a gradient and $\eps E$ is divergence free. So $\eps_*$ is a symmetric matrix, and
+the smallest eigenvalue of the real symmetric matrix $\Im\eps_*$ is at most $\Im\mu$.
+
+For $X\in\C^2$ write $X_\pm=X_1\mp iX_2$. Fix $e\in\C^2$ with fields $E$ and $J=\eps E$, and put
+$G=\tfrac12(J/q+E)$ and $H=\tfrac12(J/q-E)$. Then $H=0$ outside the material $p$, and
+$G=c_0H$ inside it, with $c_0=(p+q)/(p-q)=(7-i)/8$. At a non-zero vector $y$ of the dual
+lattice, $\hat E(y)$ is parallel to $y$ and $\hat J(y)$ is orthogonal to it, which gives
+\[
+\hat G_+(y)=-\frac{y_+}{y_-}\,\hat H_-(y),\qquad
+\hat H_+(y)=-\frac{y_+}{y_-}\,\hat G_-(y),\qquad\Bigl|\frac{y_+}{y_-}\Bigr|=1 .
+\]
+By Parseval's identity the non-zero frequencies cancel in
+$\mean{\cl{H_+}G_+}-\mean{\cl{G_-}H_-}$, and what remains is
+\[
+c_0\|H_+\|^2-\bar c_0\|H_-\|^2=\cl{\mean{H_+}}\mean{G_+}-\cl{\mean{G_-}}\mean{H_-}=:B ,
+\]
+with the norms of $L^2$ of a period. Hence $\tfrac17\Re B-\Im B=\tfrac14\|H_+\|^2$. Since $H_+$
+lives on a set of area $1/4$, the Cauchy-Schwarz inequality gives
+$|\mean{H_+}|^2\le\tfrac14\|H_+\|^2$, and so
+\begin{equation}\label{gap}
+\tfrac17\Re B-\Im B-|\mean{H_+}|^2\ge0 .
+\end{equation}
+Now take $e=(1,i)$. Then $e_+=2$, $e_-=0$, $(\eps_*e)_+=2\mu$ and $(\eps_*e)_-=2\chi$ with
+$\chi=\tfrac12(\eps_{*11}-\eps_{*22})+i\eps_{*12}$. So $\mean{G_+}=\mu/q+1$,
+$\mean{H_+}=\mu/q-1$ and $\mean{G_-}=\mean{H_-}=\chi/q$, and the left side of
+\eqref{gap} equals
+\[
+\tfrac37\Bigl(\tfrac{25}{9}-\bigl|\mu-\tfrac73i\bigr|^2-\tfrac16|\chi|^2\Bigr).
+\]
+This is the disc. If $\Im\mu=4$ then $\mu=4i$ and $\chi=0$. The mirror image of the cell in
+the axis $x_2=0$ has the same $\mu$ and the opposite $\eps_{*12}$, so
+$\tfrac12(\eps_{*11}-\eps_{*22})-i\eps_{*12}=0$ too, and $\eps_*=4iI$. The inequality is closed,
+so it holds for limits. Finally $C_2(q,p,\tfrac{15}{32})=(-1701+475i)/373$ and
+$C_2\bigl(C_2(q,p,\tfrac{15}{32}),q,\tfrac8{17}\bigr)=4i$.
+\end{proof}
+In Lean, \lname{Milton.P7.answer} is the bound $4$ for the smallest eigenvalue and, for part
+of the admissible pairs, the case $n=2$, $\Lambda=\mathbb Z^2$, $f=1/4$, $b=8/17$ of
+Theorem~\ref{thm:inclusion}\,(i) and (ii) (Section~\ref{sec:lean}).
+
+\medskip
+Are the infinitely many cavities needed? For the potential $w$, on this outer body in the
+plane, they are.
+\begin{theorem}\label{thm:forced}
+Let $n=2$, let $\Lambda$ be any lattice and $0<b<1$, let $O$ be the body constructed in the
+proof of Lemma~\ref{lem:outer}, and let $0<\rho<1$ and $a=(1-\rho)/2$. Let
+$K\subset O$ be an open set whose connected components have pairwise disjoint closures,
+finitely many of them meeting each compact subset of $O$. If a periodic $w\in C^{1,1}$
+vanishes outside $O+\Lambda$ and satisfies
+\[
+\Delta w=\rho\,1_{O+\Lambda}-1_{K+\Lambda}\quad\text{and}\quad D^2w=-aI\ \text{in }K
+\]
+almost everywhere, then $\partial O\subset\cl K$. In particular $K$ has infinitely many
+components.
+\end{theorem}
+So on this body no finite family of cavities with disjoint closures, convex or not, carries
+the second potential. Whether a cell with fields of
+another kind, or on another outer body, has the law of the doubly coated disk with finitely
+many cavities is not decided here.
+
+The proof uses a theorem of Sakai \cite[Theorem~5.2]{sakai}, in this form. \emph{Let
+$U\subset\C$ be open and let $\zeta_0\in\partial U$ be not isolated in $\partial U$. Suppose that
+on $U$ near $\zeta_0$ there is a holomorphic function that is continuous up to $\partial U$ and
+equal to $\bar z$ on $\partial U$. Then in some disc $D$ around $\zeta_0$ one of four cases holds.
+\textup{(1)} $U\cap D$ is simply connected and $\partial U\cap D$ is a regular real-analytic simple
+arc through $\zeta_0$.
+\textup{(2)} $\partial U\cap D$ lies on a regular real-analytic simple arc through $\zeta_0$, and
+$U\cap D=D\setminus\partial U$.
+\textup{(3)} $U\cap D$ consists of two simply connected pieces. Their boundaries in $D$ are
+regular real-analytic simple arcs through $\zeta_0$ that are tangent to each other there.
+\textup{(4)} $U\cap D$ is simply connected and $\partial U\cap D$ is a regular real-analytic simple
+arc except for a cusp at $\zeta_0$, which points into $U$.}
+On a real-analytic arc the function $\bar z$ is the restriction of a function that is
+holomorphic near the arc, its Schwarz function. A function that is holomorphic on one side of
+the arc, continuous up to it and equal to $\bar z$ on it therefore continues holomorphically
+across the arc, as the Schwarz function.
+\begin{proof}
+In this proof $z=x_1+ix_2$ is a point of the plane, $\partial=\tfrac12(\partial_1-i\partial_2)$
+and $\bar\partial=\tfrac12(\partial_1+i\partial_2)$, so that $\Delta=4\partial\bar\partial$.
+
+\emph{Step 1: outside the body.} Let $v$ be as in the proof of Lemma~\ref{lem:outer} and
+$\Theta=\tfrac{1-b}{2}\bigl(v+\tfrac12|z|^2\bigr)$. Then $\Theta\ge0$ is convex and $C^{1,1}$,
+it vanishes on $\cl O$, and on the connected open set $\Omega=\C\setminus(\cl O+\Lambda)$ we
+have $\Delta\Theta=1$, hence $0\le D^2\Theta\le I$. The function $S=\bar z-4\partial\Theta$
+is holomorphic in $\Omega$, continuous up to $\partial O$, and equal to $\bar z$ there. So Sakai's
+theorem applies to $U=\Omega$ at each point $y$ of $\partial O$. The complement of $\Omega$ near
+$y$ is the convex set $\cl O$, which has interior points and so contains a sector with vertex
+$y$. In case (2) the complement lies on an arc, in case (3) between two arcs that are tangent
+at $y$, and in case (4) inside a cusp, and none of these sets contains a sector. So case (1)
+holds: $\partial O$ is a regular real-analytic curve, and $S$ continues holomorphically across
+it. So $\Theta$ is smooth
+up to $\partial O$ from $\Omega$, and on $\partial O$ we have $\Theta=0$, $\nabla\Theta=0$ and
+$D^2\Theta=\nu\otimes\nu$ with $\nu$ the unit normal.
+
+For a unit vector $e$ the function $\partial_e^2\Theta\ge0$ is harmonic in $\Omega$. If it
+vanished at a point of $\Omega$ it would vanish in $\Omega$, and then
+$\partial_e^2u=\tfrac{1-b}{2}$ almost everywhere for the function $u=\tfrac{1-b}{4}|z|^2-\Theta$
+of Lemma~\ref{lem:outer}, against $\mean{\partial_e^2u}=0$. Hence $0<D^2\Theta<I$ in $\Omega$.
+The curvature $\kappa$ of $\partial O$ is positive: at $y\in\partial O$ take coordinates with
+$\partial O=\{x_2=g(x_1)\}$, $g(0)=g'(0)=0$ and $O$ below. Differentiating $\nabla\Theta=0$
+along $\partial O$ and using $\Delta\Theta=1$ gives $\partial_1\partial_2\Theta=-g'/(1+g'^2)$
+there, and one more derivative gives $\partial_2\partial_1^2\Theta(y)=-g''(0)=\kappa(y)$. This
+is positive by Hopf's lemma, since $\partial_1^2\Theta$ is positive in $\Omega$ and vanishes
+at $y$.
+
+\emph{Step 2: a map of degree two.} Since $v$ is periodic,
+$4\partial\Theta(z+\ell)=4\partial\Theta(z)+(1-b)\bar\ell$ for $\ell\in\Lambda$. So
+$\omega=-S'=4\partial^2\Theta$ is periodic. Its modulus is the difference of the eigenvalues
+of $D^2\Theta$, so $|\omega|<1$ in $\Omega$. Let $t$ be the unit tangent of $\partial O$ for the
+counterclockwise sense and $s$ the arclength in that sense, so that
+$\mathrm dt/\mathrm ds=i\kappa t$. On $\partial O$, $D^2\Theta=\nu\otimes\nu$ gives
+$\omega=-\bar t^{\,2}$, and $\mathrm d\omega/\mathrm ds=\omega't$ gives $\omega'=2i\kappa\,\bar t^{\,3}$.
+Hence
+\begin{equation}\label{bdry}
+\omega^3=-\bar t^{\,6},\qquad\omega'^2=-4\kappa^2\,\bar t^{\,6}\qquad\text{on }\partial O .
+\end{equation}
+Let $M=\Omega/\Lambda$, a torus minus a closed disc. The functions $\omega$ and $\omega'$ are
+holomorphic on $M$ and up to its boundary $\partial M$, which is $\partial O$ in the clockwise
+sense. Along $\partial M$ the tangent $t$ turns once clockwise, so $\omega$ winds twice and
+$\omega'$ three times around $0$ in the positive sense. Since $|\omega|<1$ in $M$ and
+$|\omega|=1$ on $\partial M$, the argument principle on $M$ shows that $\omega$ takes every value
+of the open unit disc twice in $M$, and that $\omega'$ has three zeros in $M$, both counted
+with multiplicity. A zero of $\omega'$
+of order $m$ is a point where $\omega$ takes its value $m+1$ times. So the zeros of $\omega'$ are
+three distinct points $c_1,c_2,c_3$, they are simple, the value $\zeta_i=\omega(c_i)$ is
+taken at $c_i$ only, and $\zeta_1,\zeta_2,\zeta_3$ are distinct points of the open unit disc.
+
+\emph{Step 3: a differential equation.} Let
+$\Pi(\zeta)=\prod_{i=1}^3(\zeta-\zeta_i)(1-\bar\zeta_i\zeta)$. The function $\Pi(\omega)/\omega'^2$
+is holomorphic and without zeros on $M$ and up to $\partial M$: numerator and denominator
+vanish exactly at the $c_i$, to the order two. For $|\zeta|=1$ we have
+$\Pi(\zeta)=\zeta^3\prod_i|1-\bar\zeta_i\zeta|^2$, so by \eqref{bdry} the function is positive on
+$\partial M$. Its imaginary part is harmonic and vanishes on $\partial M$, hence everywhere, so the
+function is a constant $c_*>0$:
+\begin{equation}\label{ode}
+\Pi(\omega)=c_*\,\omega'^2\quad\text{in }\Omega .
+\end{equation}
+
+\emph{Step 4: into the body.} Let $w$ and $K$ be as in the theorem, and put
+\[
+\Xi=w+\tfrac{1-\rho}{4}|z|^2+\rho\,\Theta,\qquad\Sigma=\frac{\bar z-4\partial\,\Xi}{\rho} .
+\]
+Then $\Delta\Xi=1-1_{K+\Lambda}$ almost everywhere, so $\Sigma$ is continuous on $\C$ and
+holomorphic outside $\cl{K+\Lambda}$. In $\Omega$ we have $w=0$ and $\Sigma=S$. In $K$ we have
+$D^2\Xi=0$, so on the closure of each component $K_j$ of $K$
+\begin{equation}\label{schwarz}
+\bar z=\rho\,\Sigma+\gamma_j
+\end{equation}
+with a constant $\gamma_j$. Let $U_0$ be the connected component of $\C\setminus\cl{K+\Lambda}$
+that contains $\Omega$, and continue $\omega$ to $U_0$ by $\omega=-\Sigma'$. Then \eqref{ode}
+holds in $U_0$.
+
+Suppose that $\partial O\not\subset\cl K$. A point of $\partial O\setminus\cl K$ has a
+neighbourhood in $U_0$, so $U_0$ meets $O$. It does not contain $O$: the mean
+of $\Delta w$ is zero, so $|K|=\rho b>0$. As $O$ is connected, $U_0$ has a boundary point $y_0\in O$. It lies in $\cl K$,
+hence in the closure of exactly one component $K_j$, and some disc $D$ around $y_0$ meets no
+other. The function $\rho\Sigma+\gamma_j$ is holomorphic in $U_0\cap D$, continuous on $D$, and
+by \eqref{schwarz} equal to $\bar z$ on $D\cap\partial U_0\subset\cl{K_j}$. The point $y_0$ is not
+isolated in $D\cap\partial U_0$, because the open set $K_j$ has points as near to $y_0$ as we
+like and none of them lies in $U_0$. So Sakai's theorem applies to $U=U_0$ at $y_0$. Case (2)
+would make the complement of $U_0$ near $y_0$ a subset of an arc, while it contains part of
+the open set $K_j$. In each of the cases (1), (3) and (4), $\partial U_0$ contains a regular
+real-analytic arc $\Gamma$ in $D$ with $U_0$ on one side, away from $y_0$ if need be. Across
+$\Gamma$ the function $\rho\Sigma+\gamma_j$ continues holomorphically, as the Schwarz function
+of $\Gamma$. So $\Sigma$ and $\omega$ continue across $\Gamma$, and \eqref{ode} holds on $\Gamma$.
+
+\emph{Step 5: the contradiction.} Differentiating \eqref{schwarz} along $\Gamma$, with unit
+tangent $t$, gives $\bar t=\rho\Sigma't$, that is $\omega=-\bar t^{\,2}/\rho$ on $\Gamma$. So
+$|\omega|=1/\rho$ there. Since $\omega$ is not constant in $U_0$, on a subarc
+$\mathrm d\omega/\mathrm ds=\omega't=i\lambda\omega$ with a real $\lambda\ne0$. By \eqref{ode},
+\[
+\Pi(\omega)=c_*\Bigl(\frac{i\lambda\omega}{t}\Bigr)^2=-c_*\lambda^2\omega^2\,\bar t^{\,2}
+=c_*\lambda^2\rho\,\omega^3 .
+\]
+So the rational function $R(\zeta)=\zeta^3/\Pi(\zeta)$ is real on an arc of the circle
+$|\zeta|=1/\rho$, hence on the whole circle. It is also real on $|\zeta|=1$. The two reflection
+identities $R(\zeta)=\cl{R(1/\bar\zeta)}$ and $R(\zeta)=\cl{R(\rho^{-2}/\bar\zeta)}$ give
+$R(\zeta)=R(\rho^{-2}\zeta)$ for all $\zeta$. The set of poles of $R$ other than $0$ is finite and
+invariant under $\zeta\mapsto\rho^{-2}\zeta$, so it is empty. But $R$ has a pole at
+$1/\bar\zeta_i$ for each $\zeta_i\ne0$, and at most one $\zeta_i$ vanishes. So
+$\partial O\subset\cl K$.
+
+If $K$ had finitely many components, the closure of one of them would contain an arc of
+$\partial O$. There $\nabla w=-a(x-x_0)$ vanishes at one point only, while $\nabla w=0$ on $\partial O$.
+\end{proof}
+
+\section{Formal statements}\label{sec:lean}
+One case of Theorem~\ref{thm:arc} and one case of Theorem~\ref{thm:inclusion}, with the
+eigenvalue bound of Proposition~\ref{prop:top}, are proved in Lean~4 with Mathlib, as the
+theorems \lname{Milton.P6.answer} and \lname{Milton.P7.answer} of the project at
+\url{https://github.com/philippbogdan/milton-composites} (statements under
+\lname{Milton/Targets} and \lname{Milton/Defs}, proofs under \lname{Milton/P6} and
+\lname{Milton/P7}). Each proves the proposition \lname{Answer} printed below, without
+comments. The statement files, with every definition they use, are ancillary files of this
+paper.
+
+In the first, a \lname{Tree} has the leaves \lname{P} and \lname{Q}, the node
+\lname{layer i r U V} for the laminate $[U,V]_{i,r}$ with the axes numbered $0,1,2$, and the
+node \lname{turn} for an exchange of two axes. \lname{six} is the tree of
+Theorem~\ref{thm:arc} at $f=1/4$, $u=1/2$. \lname{valid} says that every share lies in $(0,1)$,
+\lname{depth} counts the stages, \lname{frac} is the fraction of material~1, \lname{eval}
+applies \eqref{lam}, and \lname{Safe} says that no denominator met on the way vanishes.
+\lname{K} is $K_f(u,z)$, \lname{slit z} says $z\notin(-\infty,0]$, \lname{onArc f u} is the
+range of $u$ in \eqref{arc}, and \lname{hist} lists the seven earlier values of $u$ at $f=1/4$. \lname{T} is the unit torus, \lname{W} the square-integrable vector fields on
+it and \lname{mean} their mean. \lname{Solves s z e E J} says that $E$, $J$ are the fields of
+the cell $s$ for the load $e$, and $\mathcal N$ is the neighbourhood filter of Mathlib.
+\begin{lean}
+def Construction : Prop :=
+  valid six ∧ depth six = 6 ∧ frac six = 1/4 ∧
+    ∀ z : ℂ, slit z → Safe six z ∧ eval six z = fun _ => K (1/4) (1/2) z
+
+def Arc : Prop :=
+  onArc (1/4) (1/2) ∧
+  (∀ z : ℂ, slit z → ∀ u : ℝ, onArc (1/4) u → 1 + (u : ℂ) * (z - 1) ≠ 0) ∧
+  ∀ z : ℂ, slit z → z ≠ 1 → ∀ v ∈ hist,
+    K (1/4) (1/2) z ≠ K (1/4) v z
+
+def Ideal : Prop := Construction ∧ Arc
+
+def Realizes (t : Tree) : Prop :=
+  ∃ s : ℕ → Set T, (∀ n, MeasurableSet (s n) ∧ volume.real (s n) = frac t) ∧
+    ∀ z : ℂ, slit z → ∀ e : Fin 3 → ℂ, ∃ E J : ℕ → W,
+      (∀ n, Solves (s n) z e (E n) (J n)) ∧
+      ∀ i, Tendsto (fun n => mean (J n) i) atTop (𝓝 (eval t z i * e i))
+
+def Answer : Prop := Ideal ∧ Realizes six
+\end{lean}
+In the second, \lname{T} is the unit torus of dimension two, a \lname{Tensor} is a complex
+$2\times2$ matrix and \lname{scalar c} is $cI$. \lname{coat k q r} is $C_2(k,q,r)$ and
+\lname{coatDen} its denominator. A \lname{Reciprocal} is a real linear map applied to the
+dual lattice, which is how a general lattice enters. \lname{Effective A s p q Z} says that on
+that lattice the cell $s$ has fields for every load $e$, and that their mean flux is $Ze$.
+\lname{losses Z e} is $e\cdot(\Im Z)e$ for a real vector $e$, and \lname{projected} is the
+quotient map from the plane to the torus. The pairs that Lean calls \lname{admissible} are
+fewer than the admissible pairs of Section~\ref{sec:intro}.
+\begin{lean}
+def admissible (p q : ℂ) : Prop :=
+  (0 < p.re ∧ p.im = 0 ∧ 0 < q.re ∧ q.im = 0) ∨ (0 < p.im ∧ 0 < q.im)
+
+def disk (p q : ℂ) := coat (coat q p (15/32)) q (8/17)
+
+def DiskLaw (s : Set T) : Prop :=
+  ∀ p q, admissible p q →
+    coatDen q p (15/32) ≠ 0 ∧ coatDen (coat q p (15/32)) q (8/17) ≠ 0 ∧
+    Effective (LinearEquiv.refl ℝ _) s p q (scalar (disk p q))
+
+def metal : ℂ := -15 + Complex.I
+def host : ℂ := 1 + Complex.I
+
+def sharpBound : Prop :=
+  ∀ Z ∈ closure {Z : Tensor | ∃ (A : Reciprocal) (s : Set T),
+    MeasurableSet s ∧ volume.real s = 1/4 ∧ Effective A s metal host Z},
+    ∃ e : Fin 2 → ℝ, e ≠ 0 ∧ losses Z e ≤ 4 * (e 0 ^ 2 + e 1 ^ 2)
+
+def Inclusion (s : Set T) : Prop :=
+  ∃ (O : Set Plane) (K : ℕ → Set Plane) (U : Set Plane),
+    IsOpen O ∧ Convex ℝ O ∧ volume.real O = 8/17 ∧
+    (∀ x ∈ closure O, ∀ i, -(1/2 : ℝ) < x i ∧ x i < 1/2) ∧
+    (∀ i, IsClosed (K i) ∧ Convex ℝ (K i) ∧ (interior (K i)).Nonempty ∧ K i ⊆ O) ∧
+    (∀ i j, i ≠ j → Disjoint (K i) (K j)) ∧
+    (∀ x ∈ O, ∃ V : Set Plane, IsOpen V ∧ x ∈ V ∧ {i | ¬Disjoint V (K i)}.Finite) ∧
+    U = O \ (⋃ i, K i) ∧ IsOpen U ∧ IsPathConnected U ∧
+    s = projected '' U ∧ MeasurableSet s ∧ volume.real s = 1/4
+
+def Answer : Prop :=
+  (∃ s, Inclusion s ∧ DiskLaw s ∧
+    Effective (LinearEquiv.refl ℝ _) s metal host (scalar (4 * Complex.I))) ∧
+  sharpBound
+\end{lean}
+\textbf{What they cover.} In \lname{Milton.P6.answer}, \lname{Construction} is
+Theorem~\ref{thm:arc} at $f=1/4$, $u=1/2$. \lname{Arc} says that this $u$ lies in the range of
+\eqref{arc}, that $1+u(z-1)\ne0$ on that range for $z$ off the cut, and that $K_{1/4}(1/2,z)$
+differs from the seven earlier values for $z\ne1$. \lname{Realizes six} gives a sequence of
+measurable cells of volume exactly $1/4$ whose mean fluxes converge to $K_{1/4}(1/2,z)e$ for
+every $z$ off the cut and every load $e$. It says nothing else about those cells.
+
+In \lname{Milton.P7.answer}, \lname{Inclusion} is Theorem~\ref{thm:inclusion}\,(i) for $n=2$,
+$\Lambda=\mathbb Z^2$, $f=1/4$ and $b=8/17$, with $\cl O$ inside the open square
+$(-\tfrac12,\tfrac12)^2$. \lname{DiskLaw} is Theorem~\ref{thm:inclusion}\,(ii) for the same
+case and for the pairs that are both positive or both of positive imaginary part, and the
+value $4i$ at $p=-15+i$, $q=1+i$ is stated beside it. \lname{sharpBound} is the
+bound $4$ of Proposition~\ref{prop:top} on the smallest eigenvalue of $\Im\eps_*$, for limits
+of cells of area $1/4$ on any lattice.
+
+The rest is proved on these pages only: Theorem~\ref{thm:arc} at other $f$ and $u$,
+Lemma~\ref{lem:forms}, Theorem~\ref{thm:below}, Corollaries \ref{cor:mirror} and \ref{cor:top}, Theorem~\ref{thm:inclusion} for other $n$,
+$\Lambda$, $f$, $b$ and for the other admissible pairs, its part (iii), the disc and the case
+of equality in Proposition~\ref{prop:top}, and Theorem~\ref{thm:forced}. A script in the
+repository recomputes the printed numbers and identities.
+
+\par\smallskip
+\textbf{Use of generative AI.} Generative AI tools were used to develop and check mathematical
+arguments, write the Lean proofs and the computational checks, and draft the manuscript.
+
+\begin{thebibliography}{99}\footnotesize\itemsep0pt\parsep0pt
+\bibitem{bergman} D. J. Bergman, Exactly solvable microscopic geometries and rigorous bounds for
+the complex dielectric constant of a two-component composite material, Phys. Rev. Lett. 44
+(1980), 1285 to 1287.
+\bibitem{milton80} G. W. Milton, Bounds on the complex dielectric constant of a composite
+material, Appl. Phys. Lett. 37 (1980), 300 to 302.
+\bibitem{milton81} G. W. Milton, Bounds on the complex permittivity of a two-component
+composite material, J. Appl. Phys. 52 (1981), 5286 to 5293.
+\bibitem{kmm} C. Kern, O. D. Miller and G. W. Milton, Tight bounds on the effective complex
+permittivity of isotropic composites and related problems, Phys. Rev. Applied 14 (2020),
+054068. Equation numbers follow arXiv:2006.03830v2.
+\bibitem{milton} G. W. Milton, Some open problems in the theory of composites, Philos. Trans.
+R. Soc. A 379 (2021), 20200115. The wording of the problems follows arXiv:2008.03394v1.
+\bibitem{E} P. Bogdan, On fourteen problems in the theory of composites,
+arXiv:2611.29402 (2026).
+\bibitem{vig} S. B. Vigdergauz, Two-dimensional grained composites of extreme rigidity,
+J. Appl. Mech. 61 (1994), 390 to 394.
+\bibitem{gk} Y. Grabovsky and R. V. Kohn, Microstructures minimizing the energy of a two phase
+elastic composite in two space dimensions. II. The Vigdergauz microstructure, J. Mech. Phys.
+Solids 43 (1995), 949 to 972.
+\bibitem{ljl} L. Liu, R. D. James and P. H. Leo, Periodic inclusion-matrix microstructures with
+constant field inclusions, Metall. Mater. Trans. A 38 (2007), 781 to 787.
+\bibitem{hs} Z. Hashin and S. Shtrikman, A variational approach to the theory of the
+effective magnetic permeability of multiphase materials, J. Appl. Phys. 33 (1962), 3125 to
+3131.
+\bibitem{dm} K. J. Deshmukh and G. W. Milton, Bounds on the uniaxial effective complex
+permittivity tensor of two-phase composites and optimal or near optimal microstructures, J. Mech.
+Phys. Solids 208 (2026), 106429. The quotation is from the conclusions of arXiv:2507.09398v1.
+\bibitem{book} G. W. Milton, The Theory of Composites, Cambridge University Press, 2002.
+\bibitem{schulgasser} K. Schulgasser, Bounds on the conductivity of statistically isotropic
+polycrystals, J. Phys. C: Solid State Phys. 10 (1977), 407 to 417.
+\bibitem{ljl2} L. Liu, R. D. James and P. H. Leo, New extremal inclusions and their
+applications to two-phase composites, arXiv:2107.04088 (2021).
+\bibitem{kkm} H. Kang, E. Kim and G. W. Milton, Inclusion pairs satisfying Eshelby's uniformity
+property, SIAM J. Appl. Math. 69 (2008), 577 to 595.
+\bibitem{sakai} M. Sakai, Regularity of a boundary having a Schwarz function, Acta Math. 166
+(1991), 263 to 297.
+\end{thebibliography}
+\end{document}

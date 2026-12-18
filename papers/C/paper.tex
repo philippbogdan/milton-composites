@@ -1,0 +1,48 @@
+\input{face}
+\input{questions}
+\hypersetup{pdfauthor={Philipp Bogdan},pdftitle={Zero bulk modulus at almost full shear modulus: the complete G-closure of an elastic solid with voids or rigid inclusions},pdfdisplaydoctitle=true}
+\usepackage{enumitem}
+\usepackage{fancyvrb}
+\font\leanfont="[DejaVuSansMono.ttf]" at 7.6pt
+{\catcode"1D4DD=\active \catcode"27EA=\active \catcode"27EB=\active
+ \gdef\LeanActive{\def𝓝{{\normalfont\small$\mathcal N$}}\def⟪{{\normalfont\small$\langle\!\langle$}}\def⟫{{\normalfont\small$\rangle\!\rangle$}}}}
+\setlist{nosep,leftmargin=1.6em}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=4pt}
+\numberwithin{equation}{section}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\dev}{\operatorname{dev}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\q}[1]{\textquotedblleft #1\textquotedblright}
+\newcommand{\step}[1]{\par\smallskip\noindent\textit{#1}\enspace}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\begin{document}
+\Face{Zero bulk modulus at almost full shear modulus: the complete $G$-closure of an elastic solid with voids or rigid inclusions}{December 2026}
+
+\input{sec0-abstract}
+\input{sec1-results}
+\input{sec2-setting}
+\input{sec3-bound}
+\input{sec4-frame}
+\input{sec5-rigid}
+\input{sec6-closure}
+\input{sec7-onecell}
+\input{sec8-moduli}
+\input{sec9-formal}
+\input{refs}
+\end{document}

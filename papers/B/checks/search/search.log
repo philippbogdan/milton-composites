@@ -1,0 +1,40 @@
+phase 1: search from every seed
+  b=0.01 t=0.45: L=0.035000  C7(i) B=0.034667  smallest B=0.026121  (L-B)/b=0.8879  from 'C7(i) tilted 1 restart'  [99 runs, 1384162 CMA evaluations]
+  b=0.001 t=0.4: L=0.040000  C7(i) B=0.039964  smallest B=0.037739  (L-B)/b=2.2613  from 'C7(i) oblique normals 0 restart'  [97 runs, 1344472 CMA evaluations]
+  b=0.01 t=0.36: L=0.022400  C7(i) B=0.022209  smallest B=0.017847  (L-B)/b=0.4553  from 'C7(i) oblique normals 0 restart'  [100 runs, 1406284 CMA evaluations]
+  b=0.001 t=0.36: L=0.022400  C7(i) B=0.022381  smallest B=0.021206  (L-B)/b=1.1942  from 'C7(i) oblique normals 0 restart'  [95 runs, 1307272 CMA evaluations]
+  b=0.01 t=0.4: L=0.040000  C7(i) B=0.039641  smallest B=0.032545  (L-B)/b=0.7455  from 'C7(i) tilted 1 restart'  [99 runs, 1384060 CMA evaluations]
+  b=0.001 t=0.45: L=0.035000  C7(i) B=0.034967  smallest B=0.032239  (L-B)/b=2.7607  from 'C7(i) oblique normals 2 restart'  [113 runs, 1666810 CMA evaluations]
+  b=0.0001 t=0.36: L=0.022400  C7(i) B=0.022398  smallest B=0.022057  (L-B)/b=3.4342  from 'mixed states 2 random 2 restart'  [105 runs, 1509592 CMA evaluations]
+  b=0.0001 t=0.45: L=0.035000  C7(i) B=0.034997  smallest B=0.034140  (L-B)/b=8.5967  from 'C7(i) oblique normals 1 restart'  [111 runs, 1629732 CMA evaluations]
+  b=0.0001 t=0.4: L=0.040000  C7(i) B=0.039996  smallest B=0.039302  (L-B)/b=6.9783  from 'C7(i) oblique normals 1 restart'  [110 runs, 1609716 CMA evaluations]
+phase 2: the best trees of every b moved to the other b and optimised again
+  b=0.01 t=0.45: smallest B=0.026121
+  b=0.01 t=0.4: smallest B=0.032545
+  b=0.001 t=0.4: smallest B=0.037739
+  b=0.01 t=0.36: smallest B=0.017847
+  b=0.001 t=0.36: smallest B=0.021206
+  b=0.001 t=0.45: smallest B=0.032239
+  b=0.0001 t=0.36: smallest B=0.022057
+  b=0.0001 t=0.4: smallest B=0.039302
+  b=0.0001 t=0.45: smallest B=0.034140
+phase 3: deeper trees grown from the best ones
+  b=0.01 t=0.36: 15 tries, smallest B by number of forks {7:0.017847, 9:0.017853, 11:0.017848, 14:0.018776, 15:0.017847, 23:0.016790, 27:0.016790, 28:0.016790, 29:0.016810, 31:0.019609, 32:0.016790, 36:0.016790, 37:0.016953, 38:0.016790}
+  b=0.01 t=0.45: 17 tries, smallest B by number of forks {7:0.026121, 9:0.026121, 11:0.026121, 13:0.026121, 14:0.026172, 15:0.026121, 16:0.026121, 18:0.026401, 19:0.026121, 21:0.026121, 24:0.025961, 26:0.025959, 28:0.025959, 29:0.028572, 30:0.025961, 33:0.026549, 35:0.023824, 38:0.023824}
+  b=0.01 t=0.4: 22 tries, smallest B by number of forks {7:0.032545, 9:0.032545, 10:0.032545, 11:0.032545, 13:0.031193, 16:0.030287, 17:0.032613, 18:0.030339, 19:0.030287, 20:0.037875, 21:0.030287, 22:0.030287, 23:0.030287, 26:0.030287}
+  b=0.001 t=0.36: 17 tries, smallest B by number of forks {7:0.021206, 9:0.021206, 14:0.021206, 15:0.021299, 18:0.021206, 21:0.021197, 24:0.021188, 25:0.022209, 26:0.021209, 27:0.021184, 29:0.022225, 30:0.021182, 35:0.021014, 38:0.021014, 41:0.021240}
+  b=0.001 t=0.4: 28 tries, smallest B by number of forks {7:0.037739, 10:0.037739, 11:0.037739, 12:0.037739, 13:0.037739, 14:0.037739, 16:0.038291, 17:0.037739, 18:0.038079, 19:0.037893, 20:0.038366, 22:0.037704}
+  b=0.001 t=0.45: 26 tries, smallest B by number of forks {7:0.032239, 9:0.032239, 12:0.032239, 13:0.033121, 14:0.032239, 15:0.032239, 16:0.032239, 17:0.033080, 19:0.032239, 20:0.034428, 21:0.032239, 22:0.032274, 25:0.032239}
+  b=0.0001 t=0.45: 35 tries, smallest B by number of forks {7:0.034140, 9:0.034304, 10:0.034140, 11:0.034547, 12:0.035017, 13:0.034980, 14:0.034163, 15:0.034602, 17:0.034600, 18:0.035111, 20:0.034828, 21:0.034832, 22:0.192358}
+  b=0.0001 t=0.36: 36 tries, smallest B by number of forks {7:0.022057, 8:0.022057, 9:0.022057, 10:0.022057, 11:0.022057, 12:0.022057, 13:0.022221, 14:0.022358, 15:0.022253, 16:0.022367, 17:0.022251, 18:0.022309, 19:0.022221}
+  b=0.0001 t=0.4: 34 tries, smallest B by number of forks {7:0.039302, 9:0.039302, 10:0.039402, 11:0.039302, 12:0.039302, 13:0.039302, 14:0.039358, 15:0.039497, 16:0.039302, 17:0.039955, 18:0.040199, 19:0.039364, 20:0.040101}
+result: smallest B found, against L (B below L by (L-B); an O(b) trend shows as (L-B)/b steady)
+  t=0.36 b=0.01: L=0.022400  C7(i) exact B=0.022209  smallest B=0.016790  L-B=+5.610e-03  (L-B)/b=0.5610  from 'deepened C7(i) oblique normals 0 restart'
+  t=0.36 b=0.001: L=0.022400  C7(i) exact B=0.022381  smallest B=0.021014  L-B=+1.386e-03  (L-B)/b=1.3862  from 'deepened from b=0.0001: mixed states 2 random 2 restart'
+  t=0.36 b=0.0001: L=0.022400  C7(i) exact B=0.022398  smallest B=0.022057  L-B=+3.434e-04  (L-B)/b=3.4342  from 'mixed states 2 random 2 restart'
+  t=0.4 b=0.01: L=0.040000  C7(i) exact B=0.039641  smallest B=0.030287  L-B=+9.713e-03  (L-B)/b=0.9713  from 'deepened from b=0.0001: C7(i) oblique normals 1 restart'
+  t=0.4 b=0.001: L=0.040000  C7(i) exact B=0.039964  smallest B=0.037704  L-B=+2.296e-03  (L-B)/b=2.2961  from 'deepened C7(i) oblique normals 0 restart'
+  t=0.4 b=0.0001: L=0.040000  C7(i) exact B=0.039996  smallest B=0.039302  L-B=+6.978e-04  (L-B)/b=6.9783  from 'C7(i) oblique normals 1 restart'
+  t=0.45 b=0.01: L=0.035000  C7(i) exact B=0.034667  smallest B=0.023824  L-B=+1.118e-02  (L-B)/b=1.1176  from 'deepened from b=0.001: C7(i) oblique normals 2 restart'
+  t=0.45 b=0.001: L=0.035000  C7(i) exact B=0.034967  smallest B=0.032239  L-B=+2.761e-03  (L-B)/b=2.7607  from 'from b=0.01: C7(i) tilted 1 restart'
+  t=0.45 b=0.0001: L=0.035000  C7(i) exact B=0.034997  smallest B=0.034140  L-B=+8.597e-04  (L-B)/b=8.5968  from 'from b=0.01: C7(i) tilted 1 restart'

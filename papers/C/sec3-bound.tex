@@ -1,0 +1,130 @@
+\section{The bound and the laminates that attain it}\label{sec:bound}
+
+\subsection{One moment for all loads}
+
+\begin{lemma}[The bound]\label{lem:moment}
+Let $\eta=1-\chi$ be the indicator of the void or rigid phase of a cell with $0<f<1$. Then
+\[
+ 0\preceq T\preceq B_f(\Pi)\qquad\text{with}\qquad
+ \Pi=\frac1{f(1-f)}\sum_{k\in\Lambda^*\setminus\{0\}}|\widehat\eta(k)|^2\,\Pi_{k/|k|}\ \in\cM .
+\]
+\end{lemma}
+\begin{proof}
+Write $\phi=1-f$ and $Z=D^{1/2}F$. Let $\mathcal F$ be the closed space of the fields $g=D^{1/2}z$ with $z$ a mean-zero primal field. For $g\in\mathcal F$ and a constant $p\in V$, expanding $\avg{\eta|Z+g+p|^2}$ gives
+\[
+ \avg{(1-\eta)|Z+g|^2}
+ =|Z|^2+\|g\|_2^2+2\phi\,p:Z+\phi|p|^2+2\avg{\eta\,p:g}-\avg{\eta\,|Z+g+p|^2}.
+\]
+Drop the last term, which is nonpositive, and minimise over $g$: the minimum of $\|g\|^2+2\avg{\eta p:g}$ is $-\|P_{\mathcal F}(\eta p)\|^2$, where $P_{\mathcal F}$ is the orthogonal projection onto $\mathcal F$. At the frequency $k$ this projection acts as $\Id-\Pi_{k/|k|}$, the projection onto $D^{1/2}L_{k/|k|}$. By Parseval
+\[
+ \|P_{\mathcal F}(\eta p)\|_2^2=\sum_{k\ne0}|\widehat\eta(k)|^2\,p:(\Id-\Pi_{k/|k|})p=f\phi\ p:(\Id-\Pi)p ,
+\]
+because $\sum_{k\ne0}|\widehat\eta(k)|^2=\avg{\eta^2}-\avg\eta^2=f\phi$. The weights sum to one. The set $\cM$ is the convex hull of the compact set $\{\Pi_n\}$ in a space of finite dimension, so it is compact and contains this infinite convex combination. Altogether
+\[
+ F:TF\le|Z|^2+2\phi\,p:Z+\phi\,p:(\phi\,\Id+f\,\Pi)p\qquad(p\in V).
+\]
+The right side is least at $p=-(\phi\Id+f\Pi)^{-1}Z$, with value $Z:[\Id-\phi(\phi\Id+f\Pi)^{-1}]Z=F:B_f(\Pi)F$.
+\end{proof}
+
+\begin{lemma}[The test set]\label{lem:testset}
+For $0<f<1$ let $\mathcal K_f$ be the set of pairs $(T,\Pi)$ with $\Pi\in\cM$ and $0\preceq T\preceq B_f(\Pi)$.
+\begin{enumerate}
+\item[\textup{(i)}] For $\Pi\in\cM$, $(T,\Pi)\in\mathcal K_f$ if and only if $T\succeq0$ and
+\begin{equation}\label{eq:lmi}
+ \begin{pmatrix}\Id-D^{-1/2}TD^{-1/2}&\sqrt{1-f}\,\Id\\[2pt] \sqrt{1-f}\,\Id&(1-f)\Id+f\,\Pi\end{pmatrix}\succeq0 .
+\end{equation}
+So $\mathcal K_f$ is compact and convex, and so is its projection $\{T\}$.
+\item[\textup{(ii)}] $B_f(\Pi)\preceq fD$, and $B_f(\Pi)\succ0$ exactly when $\Pi\succ0$.
+\item[\textup{(iii)}] The average $\Pi_0$ of $\Pi_n$ over the unit sphere is positive definite.
+\item[\textup{(iv)}] If cells of fractions $f_j\to f$ have responses $T_j\to T$, then $(T,\Pi)\in\mathcal K_f$ for some $\Pi$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The lower right block of \eqref{eq:lmi} is positive definite, and its Schur complement is $\Id-D^{-1/2}TD^{-1/2}-(1-f)((1-f)\Id+f\Pi)^{-1}$. This is (i), because \eqref{eq:lmi} is affine in $(T,\Pi)$. For (ii) write $D^{-1/2}B_f(\Pi)D^{-1/2}=\Pi(\Pi+q\Id)^{-1}$ and use $0\preceq\Pi\preceq\Id$. For (iii), if $v:\Pi_0v=0$ then $v:\Pi_nv=0$ for every $n$, because $n\mapsto\Pi_n$ is continuous, so $D^{-1/2}v$ lies in $L_n$ for every $n$. An element $E$ of every $J_n$ has $x\cdot Ex=0$ for every $x$, since each $x$ is orthogonal to some $n$, and an element of every $N_n$ kills every $n$. Both are zero. Part (iv) follows from Lemma~\ref{lem:moment}, compactness of $\cM$ and continuity of $B_f(\Pi)$ in $(f,\Pi)$.
+\end{proof}
+
+The block \eqref{eq:lmi} alone would admit $T=-D$. The condition $T\succeq0$ is a separate one.
+
+\subsection{The moments in coordinates}
+For the isotropic solid the set $\cM$ is explicit. Note that $\kappa+b=\lambda+2\mu$ in terms of the Lam\'e modulus $\lambda=\kappa-2\mu/d$.
+
+\begin{proposition}[Fourth moments]\label{prop:moments}
+Let $\mathcal W$ be the set of fully symmetric fourth-order tensors $W$ on $\R^d$ with $\sum_{i,j}W_{iijj}=1$ and $Z:WZ=\sum W_{ijkl}Z_{ij}Z_{kl}\ge0$ for every $Z\in V$. For $W\in\mathcal W$ put $N_{ij}=\sum_kW_{ijkk}$ and define $P(W)$ by
+\[
+ G:P(W)G=\frac{\tr(Z^2N)}{\mu}-\Bigl(\frac1\mu-\frac1{\kappa+b}\Bigr)Z:WZ,\qquad Z=C^{1/2}G .
+\]
+Then $\cM=\{\Id-P(W):W\in\mathcal W\}$ with void and $\cM=\{P(W):W\in\mathcal W\}$ with a rigid phase.
+\end{proposition}
+\begin{proof}
+Fix $n$ and let $\ell a=a\odot n$. Then $\ell^{T}Z=Zn$ and $\ell^{T}C\ell=\mu I+(\kappa+b-\mu)\,nn^{T}$, the acoustic tensor. The orthogonal projection onto $C^{1/2}J_n$ is $C^{1/2}\ell(\ell^{T}C\ell)^{-1}\ell^{T}C^{1/2}$, and inverting the acoustic tensor gives the displayed form with $W=n^{\otimes4}$. With void $\Pi_n$ is the complementary projection. With a rigid phase $(C^{-1/2}N_n)^\perp=C^{1/2}J_n$, so $\Pi_n=P(n^{\otimes4})$. As $P$ is linear in $W$ it remains to see that $\mathcal W=\conv\{n^{\otimes4}:|n|=1\}$. Each $n^{\otimes4}$ lies in $\mathcal W$, and $\mathcal W$ is convex. For the converse, a linear functional on fully symmetric tensors is a quartic form, and it is nonnegative on all $n^{\otimes4}$ when the form is nonnegative. A nonnegative quartic form in two or three variables is a sum of squares of quadratic forms, by Hilbert's theorem \cite{p8quartic}, and the square of $x\cdot Zx$ pairs with $W$ to $Z:WZ\ge0$. So no functional separates a $W\in\mathcal W$ from the cone spanned by the fourth powers. This cone is closed, and its part of double trace one is $\conv\{n^{\otimes4}\}$, because the fourth powers form a compact set on which the double trace is one. This is the moment theorem of Francfort, Murat and Tartar \cite[Thm.~2.1]{fmt95}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=92mm]{figures/mislead.pdf}
+\caption{Example~\ref{ex:mislead}. Each point of the square passes all tests with one load. The closure is the stippled part.}
+\label{fig:mislead}
+\end{figure}
+
+\begin{example}[Separate loads mislead]\label{ex:mislead}
+Take a porous sheet with $C=\Id$, so $\kappa=\mu=1/2$, at $f=1/2$, and the orthonormal basis $h=I/\sqrt2$, $d_1=\operatorname{diag}(1,-1)/\sqrt2$, $d_2=\sqrt2\,e_1\odot e_2$ of $V$. Here $\Pi_n$ is the projection onto $t\otimes t$ for the unit tangent $t\perp n$, with coordinates $(1,\cos2\alpha,\sin2\alpha)/\sqrt2$ at the angle $\alpha$ of $t$, and $B_{1/2}(\Pi)=\Pi(\Id+\Pi)^{-1}$. Every moment has the entry $1/2$ on $h$ and the trace $1/2$ on the two shears. For $T=\operatorname{diag}(1/3,x,y)$ with $0\le x,y\le1/3$ the test \eqref{eq:test} reads $\Pi\succeq T(\Id-T)^{-1}$, which holds for some moment exactly when
+\[
+ \frac{x}{1-x}+\frac{y}{1-y}\le\frac12 .
+\]
+Indeed the trace gives necessity, and tangents at $0^\circ,90^\circ$ with the weight $w_1/2$ each, $w_1\ge2x/(1-x)$, and at $\pm45^\circ$ with the weight $w_2/2$ each, $w_2\ge2y/(1-y)$, $w_1+w_2=1$, give $\Pi=\operatorname{diag}(1/2,w_1/2,w_2/2)$. So $\operatorname{diag}(1/3,1/4,1/7)$ is on the boundary of $\cG_{1/2}$ and $\operatorname{diag}(1/3,1/4,1/5)$ is outside (Figure~\ref{fig:mislead}). Yet for each single strain $E$ some tensor of $\cG_{1/2}$ has the energy $E:\operatorname{diag}(1/3,1/4,1/5)E$: the two principal tangents of $E$, equally weighted, give $B$ with $E:BE=|E|^2/3$, which is at least as large, and every multiple $cB$ with $0\le c\le1$ is in $\cG_{1/2}$. The same holds for every $T$ of the square.
+\end{example}
+
+\subsection{Inserting a cube and laminating}
+Constructions pass through limits in which the fraction varies. Let $\cP$ be the closure of the set of pairs $(g,A)$, where $g$ is the solid fraction and $A$ the response of a cell, on any lattice, whose solid has a boundary of measure zero. Write $A\in\cP_g$ for $(g,A)\in\cP$. By Lemma~\ref{lem:testset}(iv), $\cP_f$ is contained in the set \eqref{eq:test} for $0<f<1$.
+
+\begin{lemma}[Inserting a cube]\label{lem:cube}
+Let $A$ be the response of a cell of fraction $g$ whose solid has a null boundary, or let $A\succ0$ belong to $\cP_g$. Let $\epsilon>0$ and let $Q$ be a unit cube of any orientation. Then $Q$ can be filled with solid and finitely many disjoint closed cubes of the other phase, leaving a solid neighbourhood of $\partial Q$, with solid fraction within $\epsilon$ of $g$, so that there are a primal field $z_F$ for each $F\in V$ and a dual field $y_H$ for each $H\in\ran A$, linear in $F$ and $H$, with
+\[
+ \frac1{|Q|}\int_{Q\cap\text{solid}}z_F:Dz_F\le F:AF+\epsilon|F|^2,\qquad
+ \frac1{|Q|}\int_Q y_H:D^{-1}y_H\le H:A^\dagger H+\epsilon|H|^2 .
+\]
+Near $\partial Q$ the fields are the constants $F$ and $H$, the displacement of a strain field is affine there, and the means over $Q$ are $F$ and $H$.
+\end{lemma}
+\begin{proof}
+Start from a cell. Choose mean-zero primal fields that come within a small error of $p_F-F$ on $S$, in the notation of Lemma~\ref{lem:dual}, for $F$ in a basis, and extend linearly. Take the dual fields $y_{A^\dagger H}$ of that lemma. All these fields have finite $L^2$ norms on the whole torus. Write the strains as $F+e(w)$ and the stresses as $H+\cL\Psi$ by Lemma~\ref{lem:potential}.
+
+Let $Q'\subset Q$ be a concentric closed cube and $\zeta$ a smooth cutoff, equal to $1$ on $Q'$ and to $0$ near $\partial Q$. Copy the phases of the cell at scale $\ell$ into $Q'$ and fill $Q\setminus Q'$ with solid. In $Q$ use
+\[
+ F+e\bigl(\ell\,\zeta\,w(x/\ell)\bigr)\qquad\text{and}\qquad H+\cL\bigl(\ell^2\zeta\,\Psi(x/\ell)\bigr)
+\]
+for the strains and the stresses, whichever of them is primal. Both corrections have zero integral over $Q$. On $Q'$ the fields are the fields of the cell at scale $\ell$, and the dual field vanishes on the copied second phase. As $\ell\to0$ the terms with derivatives of $\zeta$ tend to zero in $L^2$, and periodic averaging gives the cell costs on $Q'$ and at most $|Q\setminus Q'|$ times the whole-torus squared norms on the rest. So choose $|Q\setminus Q'|$ small first and then $\ell$ small.
+
+The copied second phase has a null boundary. Keep finitely many disjoint closed cubes inside it that exhaust it up to a small volume, and fill the remainder with solid. The dual fields still vanish on the cubes and their cost is unchanged. The primal fields are fixed, so the energy added on the new solid is small by absolute continuity. The fraction changes little.
+
+For $A\succ0$ in $\cP_g$ apply this to a cell whose fraction, response and inverse response are close to $g$, $A$ and $A^{-1}$.
+\end{proof}
+
+For $A,B\succeq0$, $0<t<1$ and a unit vector $n$ with $\ker A\cap\ker B\cap L_n=\{0\}$ define the tensor $U=\mathsf L_n^t(A,B)$ by
+\begin{equation}\label{eq:layer}
+ F:UF=\min_{j\in L_n}\Bigl\{t\,(F+(1-t)j):A(F+(1-t)j)+(1-t)\,(F-tj):B(F-tj)\Bigr\}.
+\end{equation}
+The quadratic part in $j$ is $t(1-t)\,j:((1-t)A+tB)j$, positive definite on $L_n$. So the minimum exists and $U$ depends continuously on $(A,B)$. If $A$ and $B$ are both positive definite on $L_n$, then $U$ is also continuous in $t$ on $[0,1]$, with the values $B$ at $t=0$ and $A$ at $t=1$.
+
+\begin{lemma}[A layer at infinite contrast]\label{lem:layer}
+If $A\in\cP_a$, $B\in\cP_b$, $0<t<1$ and $\ker A\cap\ker B\cap L_n=\{0\}$, then $\mathsf L_n^t(A,B)\in\cP_{ta+(1-t)b}$.
+\end{lemma}
+\begin{proof}
+By continuity and closedness we may take $A$ and $B$ to be responses of cells with null boundaries. Let $j$ be the minimiser for a given $F$ and put $z_1=F+(1-t)j$, $z_2=F-tj$, $y_1=Az_1$, $y_2=Bz_2$. In a period cube with one axis along $n$ take two slabs perpendicular to $n$ of thickness $t$ and $1-t$. The field equal to $z_1$ and $z_2$ on the slabs has the jump $j\in L_n$, so it is a primal field of mean $F$. Stationarity in $j$ says that $y_1-y_2$ is orthogonal to $L_n$, so the field equal to $y_1$ and $y_2$ is of the dual type. The derivative of \eqref{eq:layer} in $F$ at the minimiser is $2(ty_1+(1-t)y_2)$, so the mean of this field is $UF$, and $\avg{z:y}=tz_1:Az_1+(1-t)z_2:Bz_2=F:UF$.
+
+Tile each slab, up to a small volume, by small cubes and fill them by Lemma~\ref{lem:cube}, for $A$ in the first slab and for $B$ in the second. The rest is solid. In the cubes use the primal fields of means $z_1$, $z_2$ and the dual fields of means $y_1$, $y_2$, which lie in $\ran A$, $\ran B$. Elsewhere use the constants. The fields match across the faces of the cubes. Since $y_1:A^\dagger y_1=z_1:Az_1$ and likewise for $B$, both costs are at most $F:UF$ plus a small error. The primal estimate and \eqref{eq:dualtest} with $H=UF$ squeeze the energy of the new cell at $F$ to $F:UF$. A basis of $V$ and polarisation give the convergence of the responses, and the fractions tend to $ta+(1-t)b$.
+\end{proof}
+
+\begin{lemma}[The upper responses]\label{lem:upper}
+$B_f(\Pi)\in\cP_f$ for every $\Pi\in\cM$ and $0<f<1$.
+\end{lemma}
+\begin{proof}
+By Carath\'eodory's theorem $\Pi=\sum_{i=1}^mw_i\Pi_{n_i}$ with positive weights of sum one. Work in the coordinates $X\mapsto D^{-1/2}XD^{-1/2}$, in which the solid is $\Id$ and the jump space is the range of $P_i=\Id-\Pi_{n_i}$. Start from the pure second phase, $X_0=0\in\cP_0$. At step $i$ laminate the previous material $X=X_{i-1}$ in proportion $t$ with the solid in proportion $1-t$, with normal $n_i$. Write $H=\Id-X$ and $P=P_i$. At every step $X\succeq0$, as a minimum of nonnegative forms, and $H\succ0$, by induction from $X_0=0$ and the first identity below. In \eqref{eq:layer} the minimiser is $j=K^{-1}PHF$ with $K=P(t\,\Id+(1-t)X)P$ on $\ran P$, positive definite, and the new material $X'$ has
+\[
+ \Id-X'=t\bigl[H+(1-t)HPK^{-1}PH\bigr],\qquad\text{so}\qquad t\,(\Id-X')^{-1}=H^{-1}-(1-t)P ,
+\]
+as one checks by multiplying out, using $K=P-(1-t)PHP$. Let $v_0=1$, $v_i=1-f\sum_{j\le i}w_j$ and $t_i=v_i/v_{i-1}$. Multiplying the last identity at step $i$ by $v_{i-1}$ and summing,
+\[
+ (1-f)\,(\Id-X_m)^{-1}=\Id-f\sum_iw_iP_i=(1-f)\Id+f\,\Pi .
+\]
+Hence $X_m=\Id-q(\Pi+q\Id)^{-1}$. The second phase has the final proportion $\prod t_i=1-f$. By Lemma~\ref{lem:layer}, applied $m$ times, $D^{1/2}X_mD^{1/2}=B_f(\Pi)$ lies in $\cP_f$.
+\end{proof}

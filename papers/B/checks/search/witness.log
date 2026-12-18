@@ -1,0 +1,6 @@
+witness b=0.001 t=0.36: exact B = 0.0207984720, L - B = 1.6015e-03
+witness b=0.001 t=0.4: exact B = 0.0368249408, L - B = 3.1751e-03
+witness b=0.001 t=0.45: exact B = 0.0312473785, L - B = 3.7526e-03
+witness b=0.0001 t=0.36: exact B = 0.0219763317, L - B = 4.2367e-04
+witness b=0.0001 t=0.4: exact B = 0.0393021733, L - B = 6.9783e-04
+witness b=0.0001 t=0.45: exact B = 0.0341403239, L - B = 8.5968e-04

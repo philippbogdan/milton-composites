@@ -1,0 +1,608 @@
+\input{face}
+\input{questions}
+\hypersetup{pdfauthor={Philipp Bogdan},pdftitle={On fourteen problems in the theory of composites},pdfdisplaydoctitle=true}
+\setcounter{secnumdepth}{-1}
+\usepackage{enumitem}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=5pt}
+\newcommand{\q}[1]{\textquotedblleft #1\textquotedblright}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Reg}{\mathcal R}
+\newcommand{\av}[1]{\langle #1\rangle}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\dev}{dev}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\dive}{div}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+% One page per problem. The heading names the problem, so the question below it carries no label.
+\renewcommand{\Milton}[1]{\par\smallskip\begingroup\leftskip=1em\rightskip=.6em\itshape
+\hypertarget{milton-problem-#1}{}\csname question#1\endcsname\par\endgroup\smallskip}
+\newcommand{\Problem}[2]{\clearpage\phantomsection\label{problem-#1}\section{\raggedright Problem #1. #2}\Milton{#1}}
+\newcommand{\Status}[1]{\textbf{Status.} #1\par}
+\newcommand{\pA}{\hyperlink{ref-A}{A}}
+\newcommand{\pB}{\hyperlink{ref-B}{B}}
+\newcommand{\pC}{\hyperlink{ref-C}{C}}
+\newcommand{\pD}{\hyperlink{ref-D}{D}}
+% Companion papers: titles and identifiers, set once here.
+\newcommand{\TITLEA}{Four rectangles that no laminate reproduces: negative answers to Milton's Problems 5, 2 and 1}
+\newcommand{\TITLEB}{A periodic composite whose conductivity function no laminate approaches}
+\newcommand{\TITLEC}{Zero bulk modulus at almost full shear modulus: the complete $G$-closure of an elastic solid with voids or rigid inclusions}
+\newcommand{\TITLED}{A stretch of the Bergman-Milton arc attained by laminates, and the doubly coated sphere as one periodic inclusion}
+% Where each companion can be read. An arXiv identifier, as arXiv:NNNN.NNNNN, takes the place of each once it exists.
+\newcommand{\IDA}{December 2026, in \cite{repo}}
+\newcommand{\IDB}{December 2026, in \cite{repo}}
+\newcommand{\IDC}{December 2026, in \cite{repo}}
+\newcommand{\IDD}{December 2026, in \cite{repo}}
+\begin{document}
+\Face{On fourteen problems in the theory of composites}{December 2026}
+\textbf{Abstract.}
+Of the fourteen open problems in the theory of composites that Milton posed in 2020, nine are now answered, two are answered in part and three are open.
+Four of the answers say the same thing: laminates are not enough.
+No laminate approaches the conductivity law of a cell of four rectangles in the plane (Problem 5), nor the conductivity function of an isotropic cubic cell in space (Problem 4).
+With two coupled potentials, where Cao used sixteen, the lamination closure differs from the $G_f$-closure at one volume fraction, and the closures over all volume fractions differ too (Problem 2). Rank-one convexity differs from quasiconvexity for two quadratic forms on the gradients of maps from the plane to $\R^4$, where Cao used $\R^{32}$ (Problem 1).
+In elasticity, one matrix inequality describes the closure of the effective tensors of a solid with voids or rigid inclusions at each volume fraction (Problem 8), every pair of moduli $0\le\kappa_*<\kappa$, $0<\mu_*<\mu$ is attained by one isotropic porous cell (Problems 9 and 10), and at zero bulk modulus the shear modulus of a perforated incompressible sheet has supremum $\mu$, not $4\mu/5$, which Chen was the first to pass (Problem 11).
+Laminates attain a stretch of the one-pole arc that bounds the complex permittivity, at every volume fraction (Problem 6).
+Problems 3, 12 and 13, and Problem 14 for two finite phases, are open, and what we prove on them is not offered as an answer.
+For every problem we state the result, who was first, and where the proof is: the answers are proved in four companion papers.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\linewidth]{fig/hero.pdf}
+\caption{Nine of the fourteen problems are answered, two in part, and three are open. Cao and Chen were first on Problems 1, 2 and 11.}\label{fig:hero}
+\end{figure}
+
+\section{Where each problem stands}
+Figure~\ref{fig:hero} is the count and the table is the detail. Where someone else was first the line says so: Cao \cite{cao} on Problems 1 and 2, Chen \cite{chen} on Problem 11. The last column gives the proof: a letter is one of the four companion papers \cite{A,B,C,D}, a page is in this paper. Problem $n$ is on page $n+2$. Figure~\ref{fig:geom} shows the geometries behind the answers.
+
+\begingroup\small
+\newcommand{\row}[3]{\hyperref[problem-#1]{\textbf{#1}} & #2 & #3\\[1.6pt]}
+\begin{tabular}{@{}p{1.4em}@{\hspace{.4em}}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-6.3em\relax}@{\hspace{.6em}}>{\raggedright\arraybackslash}p{3.9em}@{}}
+\row{1}{\textbf{No:} $QW<RW$ for two quadratic forms on $\R^{2\times4}$. Cao was first, on $\R^{2\times32}$.}{\pA}
+\row{2}{\textbf{No} for $n\ge2$ potentials (at $f=11/25$), \textbf{yes} for $n=1$. Cao was first, for $n\ge16$.}{\pA}
+\row{3}{\textbf{Open.} We have a test equivalent to realisability, which names no constraint.}{p.~\pageref{sec:proofs}}
+\row{4}{\textbf{No.} One isotropic cubic cell has a conductivity function that no laminate approaches.}{\pB}
+\row{5}{\textbf{No.} The cell of four rectangles has a conductivity law that no laminate approaches.}{\pA}
+\row{6}{\textbf{Yes.} Laminates of rank at most nine fill an interval of the arc at every volume fraction.}{\pD}
+\row{7}{\textbf{In part.} One connected inclusion per cell. It has infinitely many cavities.}{\pD}
+\row{8}{\textbf{Yes.} One matrix inequality gives the closure at each volume fraction, void or rigid.}{\pC}
+\row{9}{\textbf{Answered.} Every pair $0\le\kappa_*<\kappa$, $0<\mu_*<\mu$ is attained by one isotropic porous cell.}{\pC}
+\row{10}{\textbf{Answered,} as a corollary of 9: $\sup(\mu_*-c\kappa_*)=\mu$ for every $c>0$, never attained.}{\pC}
+\row{11}{\textbf{No.} The supremum is $\mu$. One sheet with $\kappa_*=0$ has $\mu_*=9\mu/10$. Chen was first past $4\mu/5$.}{\pC}
+\row{12}{\textbf{Open.} We have one sharp bound, for two constructed pairs of materials.}{p.~\pageref{sec:proof12}}
+\row{13}{\textbf{Open.} We have the shear interval only as support numbers of the unknown set.}{p.~\pageref{sec:proof13}}
+\row{14}{\textbf{In part.} A void or rigid phase: answered, a rectangle. Two finite phases: open.}{\pC, p.~\pageref{sec:proof13}}
+\end{tabular}
+\endgroup
+
+\clearpage
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig/hero-geometries.pdf}
+\caption{Five geometries behind the answers, each over its problems. The cell of Problem~4 is not explicit, and the drawing shows only its cubic symmetry. Problem~14 is there twice: with voids the frame answers it, and for two finite phases it is open. What settles the problems under the question mark is not known.}\label{fig:geom}
+\end{figure}
+\section{Conventions and the companion papers}\label{sec:conv}
+\textbf{Quotations.} Problem, equation, remark and quoted reference numbers are Milton's \cite{milton}.
+
+\textbf{Cells.} A cell is a measurable set $S\subset\T^d=\R^d/\Z^d$ with indicator $\chi$. Phase 1 fills $S$, phase 2 the rest, $\av{\cdot}$ is the mean over $\T^d$ and $f=\av\chi$ is the volume fraction. On the pages of Problems 8 to 11 and 14, as in \cite{C}, and wherever a page says \q{on any lattice}, a cell may have any period lattice, and $\T^d$ is then its torus. The \emph{four-rectangle cell} $S_4$, with $|S_4|=\tfrac{11}{25}$, is the set of $x\in\T^2$ for which exactly one of $x_1<2/5$ and $x_2<1/5$ holds.
+
+\textbf{Conductivity.} For $n\ge1$ coupled potentials the field is $E=(E_1,\dots,E_n)$ with $E_i=e_i+\nabla v_i$, $e_i\in\R^d$ and $v_i$ periodic. The current is $J=L(x)E$ with $\dive J_i=0$, where $L=\chi L_1+(1-\chi)L_2$ and $L_1,L_2$ are symmetric positive definite matrices on $\R^{dn}$. The effective tensor $L_*$ is defined by $\av J=L_*\av E$. For $n=1$ we write $\sigma$ for $L$. The \emph{law} of a cell is the map $(L_1,L_2)\mapsto L_*$: one geometry, all pairs of phases. Complex phases are admitted where a page says so, and $\Omega=\C\setminus(-\infty,0]$.
+
+\textbf{Laminates.} Each phase is a laminate. If $T_1$ and $T_2$ are laminates, $n$ is a unit vector and $0<\theta<1$, then layering $T_1$ and $T_2$ in proportions $\theta$ and $1-\theta$ in slabs normal to $n$ gives a laminate, whose effective tensor is that of the layered medium with the effective tensors of $T_1$ and $T_2$ as its layers. Its rank is the largest number of nested layerings in it, which is finite. Rank, normals and proportions are free. These are Milton's multiple-rank laminates with infinitely separated scales. A laminate has a volume fraction and a law, also in elasticity.
+
+\textbf{Closures.} $G_f(L_1,L_2)$ is the closure of the effective tensors of all cells of volume fraction $f$, and $GL_f(L_1,L_2)$ that of all laminates of volume fraction $f$. For laws the closure is pointwise.
+
+\textbf{Elasticity.} $V=\Sym(d)$ carries $A:B=\tr(AB)$. The solid has stiffness $CE=\kappa(\tr E)I+2\mu\dev E$ with $\kappa,\mu>0$, where $\dev E=E-(\tr E)I/d$. For a cell whose solid part is $S$ and whose complement is void, the effective stiffness $C_*$ is given by
+$E:C_*E=\inf\bigl\{\av{\chi\,e(u):Ce(u)}:\ u-Ex\in H^1(\T^d;\R^d)\bigr\}$, where $e(u)=\tfrac12(\nabla u+\nabla u^T)$. With perfectly rigid inclusions in place of voids the response is measured by the effective compliance, an infimum of $\av{\chi\,\tau:C^{-1}\tau}$ over periodic symmetric stress fields $\tau$ with zero divergence and prescribed mean. An isotropic effective tensor has moduli $\kappa_*,\mu_*$, so that $E:C_*E=\kappa_*(\tr E)^2+2\mu_*|\dev E|^2$.
+
+\textbf{Where the proofs are.} Four companion papers carry the proofs of the answers: \cite{A} for Problems 1, 2 and 5, \cite{B} for Problem 4, \cite{C} for Problems 8 to 11 and for Problem 14 with a void or rigid phase, and \cite{D} for Problems 6 and 7. All four can be read in the repository \cite{repo}. Each page below states the main result, never more than its companion proves, says why it holds and gives the number of the theorem there, which is not its number here. For Problems 3, 12 and 13, and for Problem 14 with two finite phases, no other paper is involved: the propositions stated there are proved in the appendix, on pages~\pageref{sec:proofs} to~\pageref{sec:lean}.
+
+\textbf{Numbers and formal statements.} The script \texttt{checks/run.sh} in the ancillary files recomputes every printed number that can be recomputed from this paper alone. One statement per problem is proved in Lean~4, and page~\pageref{sec:lean} says how it differs from the printed one.
+\Problem{1}{Two quadratic wells}
+Milton's wells are $W_j(F)=(F-F_j)\cdot L_j(F-F_j)+k_j$ on real $2\times m$ matrices, with $L_j$ positive definite, and $W=\min\{W_1,W_2\}$ \cite[(2.2), (2.3)]{milton}. The quasiconvex envelope is $QW(F)=\inf_u\av{W(F+\nabla u)}$ over periodic $u:\T^2\to\R^m$, and $RW$ is the largest rank-one convex function below $W$. He asks whether $QW=RW$ for every $m$ and all wells.
+
+\Status{Answered: no. Cao \cite{cao} was first, with two positive definite quadratic forms on $\R^{2\times32}$, verified in Lean. Four columns are enough.}
+
+\begin{theorem}\label{thm:p1}
+There are two positive definite quadratic forms $Q_0,Q_1$ on $\R^{2\times4}$ and a matrix $F$ such that $W=\min\{Q_0,Q_1\}$ has
+\[
+QW(F)<RW(F).
+\]
+\end{theorem}
+
+\textbf{An explicit pair.} The theorem follows from two wells with an offset that can be written down. With $F_{ij}=\partial_iu_j$, $M=10^{20}$ and $t=10^{-8}$ let
+\begin{gather*}
+W_0(F)=F_{11}^2+F_{22}^2+M\,(F_{21}^2+F_{12}^2)+F_{23}^2+F_{14}^2+\frac{F_{13}^2+F_{24}^2}{M},\\
+W_1(F)=W_0(F)+2t\,F_{11}F_{22}+\frac{t^2\,(F_{23}^2+F_{14}^2)+2t\,F_{23}F_{14}}{1-t^2}+k .
+\end{gather*}
+For an explicit constant $k$ and an explicit matrix $\bar F$, both given in \cite{A}, $W=\min\{W_0,W_1\}$ has
+\[
+RW(\bar F)-QW(\bar F)>4.8\cdot10^{-31}.
+\]
+The constant $k$ is allowed by Milton's (2.3). In \cite{A} it is removed, which gives the theorem. The numbers $M$, $t$ and $4.8\cdot10^{-31}$ are what the estimates of \cite{A} certify, and they are not optimised. They show that the gap is positive. They do not say how large it is for moderate $M$ and $t$.
+
+\textbf{Why it holds.} The first two columns carry the two electric fields of Problem~2. The last two carry currents of the same phases, turned through a right angle so that they are gradients, at the price of the complementary energy. One geometry is thus tested in a primal and in a dual experiment with the same phase labels, and the test that separates the cell of four rectangles from all laminates in Problem~2 becomes, up to a constant and a square, the sum of the two energies with the offset $k$. Every laminate of gradients, with the cheaper well as the label of each of its pieces, pays the laminate price of Problem~2 at its own volume fraction, and the periodic gradient built on $S_4$ pays less. Two competing wells made in this way, from an energy and a complementary energy, are Cao's construction \cite[Section~6]{cao}.
+
+\textbf{What was known.} In the calculus of variations a gradient has one row for each component, and these matrices are written $\R^{4\times2}$. On $\R^{m\times2}$ with $m\ge3$ rank-one convexity was known not to imply quasiconvexity, by \v{S}ver\'ak's quartic polynomial \cite{sverak}. Grabovsky found functions with this property that are homogeneous of degree two, the smallest on $\R^{8\times2}$ \cite{grab18}, \cite[Section~1.2]{cassese}. For maps into the plane see \cite{cassese,abgp}. Problem~1 asks for an example among the minima of two quadratic wells.
+
+\textbf{The limits.} The example has four columns. It does not decide $m=2$, the two-well problem on $\R^{2\times2}$, or $m=3$. For $m=1$ rank-one convexity is convexity and the two envelopes agree.
+
+\textbf{Proof.} \cite[Corollary~10]{A}. The explicit pair is Theorem~9 there.
+\Problem{2}{The lamination closure for coupled potentials}
+\Status{Answered: no for every $n\ge2$, shown at the volume fraction $f=11/25$, and yes for $n=1$. Cao \cite{cao} was first, for every $n\ge16$ and every volume fraction $0<f<1$.}
+
+\begin{theorem}\label{thm:p2}
+\begin{enumerate}[nosep,label=\textup{(\alph*)},leftmargin=2em]
+\item Let $n=2$, order the field as $(\partial_1u_1,\partial_2u_1,\partial_1u_2,\partial_2u_2)$ and put, with $M=10^{20}$ and $t=10^{-8}$,
+\[
+L_0=\operatorname{diag}(1,M,M,1),\qquad L_1=L_0+t\,(e_1\otimes e_4+e_4\otimes e_1).
+\]
+Let $L_*$ be the effective tensor of the cell of four rectangles $S_4$ with $L_1$ on $S_4$ and $L_0$ off it. Every laminate of $L_0$ and $L_1$ with volume fraction $11/25$ of $L_1$ has an effective tensor at distance at least $5\cdot10^{-31}$ from $L_*$, in the operator norm. So $L_*\in G_{11/25}(L_1,L_0)\setminus GL_{11/25}(L_1,L_0)$. With $M\ge10^{40}$ and $L_1+e_2\otimes e_2+e_3\otimes e_3$ in place of $L_1$ throughout, the bound holds for the laminates of every volume fraction. Both statements hold for $n>2$, with $n-2$ further uncoupled potentials of unit conductivity.
+\item Let $n=1$ and $0<f<1$. For all symmetric positive definite $\sigma_1,\sigma_2\in\R^{2\times2}$, every cell of volume fraction $f$ has the effective tensor of a laminate of rank at most two with the same volume fraction. So $G_f(\sigma_1,\sigma_2)=GL_f(\sigma_1,\sigma_2)$.
+\end{enumerate}
+\end{theorem}
+
+\textbf{The numbers in (a).} After division by $t^3$ the test of \cite{A} gives at least $5.5\cdot10^{-7}$ for every laminate, of any fraction, and at most $4.1\cdot10^{-8}$ for the cell. The bound is certified, not sharp.
+
+\textbf{What was known of (b).} Milton's Remark~2.1 records the case $n=1$ as established by Nesi and Grabovsky \cite{nesi,grab} \q{subject to certain assumptions} and adds: \q{The $n=1$ case where $L_1$ and $L_2$ do not commute, and $L_1-L_2$ is neither positive nor negative semidefinite, is unresolved to my knowledge}. Grabovsky treats ordered pairs and reports Nesi's result for pairs that are diagonal together and not ordered. A linear change of variables makes any pair diagonal, at the price of another lattice, so those results, taken over all lattices and completed by a limit where $\sigma_1-\sigma_2$ is singular, would give the equality for every pair. We have not found this conclusion drawn in the literature, and we do not claim that (b) is new beyond it. What \cite{A} gives is one proof for all pairs, with the laminate explicit. With (a), and (b) at every $f$, two is the least number of potentials at which $G_f$ and $GL_f$ differ for some positive definite pair and some $f$, and the least at which the closures over all volume fractions differ for such a pair. His Remark~2.3 asks for the latter number and admits semidefinite phases, for which $n=1$ is not decided here.
+
+\textbf{Why (a) holds.} In $L_0$ a gradient of the first potential across the second axis costs $M$, and a gradient of the second potential across the first axis costs $M$. So the first potential feels the column averages of $\chi$ and the second its row averages, and the coupling $t$ makes one entry of the effective tensor record their product at order $t^3$. For $S_4$ the two averages are tied by the two linear relations of Problem~5, and no laminate can tie them as well. The test needs the volume fraction, and with the second pair the tensor carries it: its entry at $e_2$ is $M+f$ up to $1/M$.
+
+\textbf{Why (b) holds.} For one potential and one fixed pair of phases, the effective tensor of a cell that is not layered in a single direction is a function of one symmetric positive definite $2\times2$ matrix, Milton's $Y$-tensor of the geometry at that pair \cite[Chapter~19]{book}. Planar duality confines its determinant between $\det\sigma_1$ and $\det\sigma_2$, and an explicit laminate of rank two has any prescribed $Y$-tensor so confined. The laminate depends on the pair, unlike the one that Problem~5 asks for.
+
+\textbf{Against Cao.} His theorem has a cell at every volume fraction, against laminates of all fractions. In (a) the cell has the fraction $11/25$ and no other. The gain is in the number of potentials.
+
+\textbf{Proof.} \cite[Theorems~5 and~5$'$]{A} for (a) and \cite[Theorem~12]{A} for (b).
+\Problem{3}{The conductivity functions of isotropic composites in space}
+The function $\sigma_*(\sigma)$ is analytic off the negative real axis and satisfies Milton's conditions: a nonnegative imaginary part in the upper half-plane (3.8), the value $1$ and the derivative $f$ at $\sigma=1$ with positivity on the positive axis (3.9), the second derivative $-2f(1-f)/3$ at $\sigma=1$ (3.11), and the phase interchange inequality (3.12). He adds: \q{The question is whether there exist additional constraints satisfied by $\sigma_*(\sigma)$, and, if so, to identify them.}
+
+\Status{Open. What follows is a test, not an answer.}
+
+A further constraint was already known in 2020: for complex $\sigma$ the bound of Kern, Miller and Milton \cite{kmm} confines $\sigma_*$ to one side of the arc of the doubly coated spheres. The four conditions above do not imply it. At $f=1/2$ the mean of the two coated-sphere laws satisfies all four and takes the value $8(1+i)/13$ at $\sigma=i$, which lies inside the disk of centre $-(1+i)/2$ and radius $\sqrt{5/2}$ that the bound excludes. Both statements are direct computations: with the second phase of conductivity $1$ the two laws are $(4\sigma+2)/(\sigma+5)$ and $2\sigma(\sigma+2)/(5\sigma+1)$. The mean, its value at $i$ and the disk are in the release \cite{eve}, as an example against an inequality that is stated there for $|\sigma|=1$. Reading it against Milton's four conditions and the bound of \cite{kmm} is ours.
+
+\textbf{The setting.} Fix $0\le f\le1$. For a cell $S\subset\T^3$, $z\in\Omega$ and $e\in\C^3$, let $E=e+\nabla v$ and $J=a_zE$ solve $\dive J=0$, where $a_z=1+(z-1)\chi$, and write $\av J=A_S(z)e$. A function $s:\Omega\to\C$ is \emph{realisable} at fraction $f$ if there are cells $S_n$ with $|S_n|=f$ and $A_{S_n}(z)\to s(z)I$ locally uniformly on $\Omega$. This is the closure: the cells need not be isotropic, only their limit. It \emph{passes the test} if for every finite set $D\subset\Omega\times\C^3$ and every $\epsilon>0$ there are a real trigonometric polynomial $p$ with $0\le p\le1$ and $\av p=f$ and, for each $(z,e)\in D$, vector trigonometric polynomials $E=e+\nabla v$ and $J$ with $\dive J=0$ and $|\av J-s(z)e|<\epsilon$, such that
+\begin{equation}\label{eq:p3cost}
+\sum_{(z,e)\in D}\av{(1-p)\,|J-E|^2+p\,|J-zE|^2}<\epsilon .
+\end{equation}
+
+\begin{proposition}\label{prop:p3}
+A function $s:\Omega\to\C$ is realisable at fraction $f$ if and only if it is holomorphic and passes the test.
+\end{proposition}
+
+The right-hand side is realisability again, with the indicator relaxed to a density and the fields cut off in Fourier space. It puts no bound on the degree of the polynomials, so it decides no given $s$, and it names no inequality that $s$ must satisfy. An equivalent infinite hierarchy for the same closure, with rounding to the exact volume fraction, is in the release \cite[Theorem~1.1]{eve} of 13 September 2026, which is unrefereed and earlier than our work.
+
+\textbf{Proof.} Page~\pageref{sec:proofs}.
+\Problem{4}{Laminates and isotropic composites in space}
+\Status{Answered: no. The second question, on orthogonal directions, falls with the first.}
+
+For a laminate $T$ of the phases $zI$ and $I$ in space, with effective tensor $\sigma^T_*(z)$, write $s_T(z)=\frac13\tr\sigma^T_*(z)$. This is the conductivity of $T$ when $T$ is isotropic.
+
+\begin{theorem}\label{thm:p4}
+There are a cell $S\subset\T^3$ with $0<|S|<1$, invariant under the $48$ symmetries of the cube, three contrasts $z_0,z_1,z_2>1$ and an $\epsilon>0$ with the following property. Let $s(z)I$ be the effective conductivity of the cell with $zI$ on $S$ and $I$ off $S$. Then every laminate $T$ of the two phases has
+\[
+\max_{i=0,1,2}\ \bigl|s_T(z_i)-s(z_i)\bigr|\ge\epsilon .
+\]
+\end{theorem}
+
+So $s$ is not a pointwise limit on $(0,\infty)$ of conductivity functions of laminates. The theorem excludes more than Milton asks: the laminates may be anisotropic, of any rank, with any normals and any volume fractions, and three real contrasts suffice. With $b=1-|S|$ one may take $z_1=1+1/b$ and $z_2=1+2/b$, and $z_0$ close to $1$, which fixes the volume fraction up to a small error. Such cells exist for arbitrarily small $b$. They are not explicit: the geometry comes from a solution of a nonlinear equation given by the theorem of Cauchy and Kowalevski, and the proof gives no numerical value of $\epsilon$.
+
+\textbf{Why it holds.} Collect the fields of the three coordinate loads as the columns of a matrix $E$. Across a layer of a laminate the tangential field is continuous, so $\det E\ne0$ in every layer, at every contrast off the negative axis. For positive contrast this is the positivity of the determinant in laminates of Briane and Nesi \cite{bn04}. Now let the unit phase be dilute, of volume fraction $b$, at the contrast $1+\xi/b$. The test is one affine combination $B$ of the conductivities at $\xi=1$ and $\xi=2$, and only laminates with $B\le1$ need an argument. In the conducting phase of such a laminate $E$ is close in mean square, up to a scalar factor, to $I+\xi Y$ for one real matrix field $Y$ that does not depend on $\xi$. Let $e_2(Y)$ be the sum of the principal $2\times2$ minors of $Y$, three signed areas. A real matrix with $e_2(Y)<0$ has an eigenvalue with negative real part, so $I+\xi Y$ is singular for some $\xi$ in the right half-plane, which the determinant forbids. Hence the mean of the negative part of $e_2(Y)$ over the conducting phase tends to zero with $b$, uniformly over such laminates, and $B$ is at least a positive constant plus twice the mean of $e_2(Y)$, up to an error that vanishes with $b$. The hard step is that a laminate may carry very large fields on very rare layers, where $I+\xi Y$ no longer describes $E$. In \cite{B} it is shown, uniformly in rank, normals and proportions, that signed area cannot concentrate there. In a periodic cell the fields are not tied to interfaces. The cell of the theorem approximates a periodic field of laminates of bounded rank, and in the conducting phase of some of them the matrix that plays the part of $Y$ is, to leading order, diagonal with entries $g_1<0<g_2$ and $0$. It turns a square of two applied fields over, and $B$ falls below that constant, so below what any laminate of the same volume fraction can reach.
+
+\textbf{What was known.} Milton thought it quite likely that in space the $G$-closure and its lamination closure differ for two phases, with conductivity in a small magnetic field as a candidate (his Remark~2.4). He recalls that determinant and the periodic cells of interlinked rings in which it changes sign \cite{bmn}, and asks whether the trace of the cofactor matrix of $E$, to which the sign of the effective Hall coefficient is related, can change sign in a laminate of two phases: \q{If it cannot, then the path is clear}. Kern has since found, numerically, laminates of two phases with a reversed Hall coefficient \cite{kern}, so that sign alone does not separate laminates from cells. What does is the determinant itself, used at complex contrast and in the dilute limit.
+
+\textbf{Proof.} \cite[Theorem~1]{B}.
+\Problem{5}{Laminates and anisotropic conductivity functions in the plane}
+\Status{Answered: no.}
+
+\begin{theorem}\label{thm:p5}
+Let $\sigma_*(\sigma_1,\sigma_2)$ be the effective tensor of the cell of four rectangles $S_4$ with $\sigma_1$ on $S_4$ and $\sigma_2$ off it, and $\sigma^T_*(\sigma_1,\sigma_2)$ that of a laminate $T$. The law of the cell is not in the closure of the convex hull of the laws of all laminates. Hence there are finitely many pairs $(\sigma_1^i,\sigma_2^i)$ of real symmetric positive definite $2\times2$ matrices, vectors $e_i$, real numbers $c_i$ and a $\delta>0$ such that every laminate $T$ satisfies
+\[
+\sum_ic_i\,e_i\cdot\sigma^T_*(\sigma_1^i,\sigma_2^i)\,e_i\ \ge\ \delta+\sum_ic_i\,e_i\cdot\sigma_*(\sigma_1^i,\sigma_2^i)\,e_i .
+\]
+\end{theorem}
+
+The laminate may have any rank, any normals, any proportions and any volume fraction. It is one geometry for all pairs. So no sequence of laminates, and no sequence of mixtures of their laws, converges to the law of the cell: finitely many measurements with a fixed margin tell the cell from every laminate at once.
+
+\textbf{Why it holds.} In the cell let $Y$ and $Z$ be $25$ times the deviations from $f=11/25$ of the averages of $\chi$ over the column and over the row through a point. They take the values $9$ or $-6$ and $-1$ or $4$, and
+\[
+Y+3Z-6=0\ \text{ on } S_4,\qquad Y-3Z+3=0\ \text{ off } S_4 .
+\]
+A laminate has no rows and columns, but it has their analogue. Put each of its layerings into one of three classes, in any way. Each layering that contains a given point changes the mean of $\chi$ there, from the mean over the whole layering to the mean over that one of its two parts which holds the point. Let $Y$ and $Z$ be $25$ times the sums of these changes over the layerings of the first and of the second class, and $X$ the same sum for the third. Then the mean of $\chi\,(Y+3Z-6)^2+(1-\chi)(Y-3Z+3)^2$ is at least $1/225$, for every laminate and every choice of classes. The proof is Jensen's inequality down the tree, for functions of $(X,Y,Z)$ that are convex along the three coordinate axes, since one layering moves one coordinate. The inequality passes from classes to weights: put a layering of normal $n$ into the first class with probability $p(n)$ and into the second with probability $r(n)$, where $p,r\ge0$ and $p+r\le1$, and take the mean over these choices.
+
+\textbf{From rows and columns to conductivities.} A conductivity does not see rows and columns. Take $\sigma_2=\bigl(\begin{smallmatrix}1&s\\s&1\end{smallmatrix}\bigr)$ and $\sigma_1=\sigma_2+\varepsilon\,vv^T$. The coefficients of $\varepsilon^2$ and $\varepsilon^3$ in the effective tensor are moments of the geometry in which a layering of normal $n$, or a Fourier mode of the cell in the direction $n$, has the weight $(v\cdot n)^2/(1+2sn_1n_2)$. These moments are holomorphic in $s$ for $|\Re s|<1$ and bounded on compact parts of that strip, uniformly over all geometries. So if laws of laminates, or of mixtures of them, converged to the law of the cell at real $s$, the moments would converge at $s=i\Lambda$ as well. There, for suitable large $\Lambda$ and up to errors that are controlled in \cite{A}, they give the mean above with the weights
+\[
+p(n)=\frac{n_1^2}{1+4\Lambda^2n_1^2n_2^2},\qquad r(n)=\frac{n_2^2}{1+4\Lambda^2n_1^2n_2^2},
+\]
+so that $p=1$ on the normal $e_1$, $r=1$ on the normal $e_2$, and both tend to zero on every oblique normal as $\Lambda\to\infty$. For the cell they select its columns and rows as $\Lambda\to\infty$, where the mean is $0$. For laminates the mean stays at least $1/225$, whatever their oblique layerings do.
+
+\textbf{Against Problem 2.} For each single pair $(\sigma_1,\sigma_2)$ Theorem~\ref{thm:p2}(b) gives a laminate with the effective tensor of the cell. That laminate depends on the pair. Theorem~\ref{thm:p5} says that no laminate serves all pairs, even approximately.
+
+\textbf{Proof.} \cite[Theorem~1]{A}.
+\Problem{6}{Geometries on the one-pole arc}
+For isotropic composites in space of two isotropic materials with complex permittivities $\varepsilon_1,\varepsilon_2$ in fixed proportions, Bergman and Milton confined the effective permittivity to a lens bounded by two circular arcs \cite{bergman80,milton80,milton81}, and Kern, Miller and Milton sharpened one of the arcs \cite{kmm}. The other arc consists of the functions with a single pole. With $z=\varepsilon_1/\varepsilon_2$, $s=z-1$ and $f$ the volume fraction of material 1 it is
+\[
+\varepsilon_*/\varepsilon_2=K_f(u,z)=1+fs-\frac{f(1-f)\,s^2}{3(1+us)},\qquad \frac{1-f}{3}\le u\le1-\frac f3 .
+\]
+Geometries were known on it at eight values of $u$ \cite{hs62,milton81,kmm}, namely $\frac{1-f}3$, $\frac{1-f}2$, $\frac{2-f}4$, $\frac{2-f}3$, $1-f$, $\frac{3-f}4$, $1-\frac f2$ and $1-\frac f3$, the third only for $f\le2/3$ and the sixth only for $f\ge1/3$.
+
+\Status{Answered: yes. Laminates attain an interval of the arc at every volume fraction.}
+
+\begin{theorem}\label{thm:p6}
+Let $0<f<2/3$ and $\frac{2-f}4<u<\min\bigl\{\frac{2-f}3,\,1-f\bigr\}$. Write $P=zI$, $Q=I$ and $[U,V]_{j,\theta}$ for layers normal to the axis $j$ with $U$ in proportion $\theta$. Put $h=f+3u-1$ and
+\[
+A=[P,Q]_{3,\,h},\quad B=[Q,A]_{1,\,u/h},\quad C=[B,A]_{2,\,(1-f-u)/u},\quad D=[C,Q]_{3,\,f/(2(h-u))},
+\]
+\[
+E=[D^{(1)},D^{(2)}]_{3,\,1/3},\qquad F=[E,E']_{1,\,1/2},
+\]
+where $D^{(j)}$ is $D$ with the axes $3$ and $j$ exchanged and $E'$ is $E$ with the axes $2$ and $3$ exchanged. Then $F$ is a laminate of rank six in which material 1 has volume fraction $f$, and its effective tensor is $K_f(u,z)\,I$ for every $z\in\Omega$. For $1/3<f<1$ and $\max\bigl\{\frac{2-f}3,\,1-f\bigr\}<u<\frac{3-f}4$ the same holds for the laminate of the fraction $1-f$ and the parameter $1-u$ with the two materials exchanged.
+\end{theorem}
+
+At $f=1/4$ this stretch is $7/16<u<7/12$. The blocks $A$, $B$ and $C$ carry a second pole, the step to $D$ removes it, and the last two steps are Schulgasser's \cite{schul}. A second theorem of \cite{D} continues the stretch below by a laminate of rank at most nine, not printed here. With the points known before, the two theorems and their mirror images under exchange of the materials give the following, where $r_0(f)=\bigl(23-9f-\sqrt{9f^2+18f+25}\bigr)/36$. For every $f<(5+\sqrt5)/10$, laminates of rank at most nine attain every point of the arc with $r_0(f)\le u\le\min\bigl\{\frac{2-f}3,\,1-f\bigr\}$, and for every $f>(5-\sqrt5)/10$ every point with $\max\bigl\{\frac{2-f}3,\,1-f\bigr\}\le u\le1-r_0(1-f)$. At $f=1/4$ this is $r_0(1/4)\le u\le7/12$, where $r_0(1/4)=(83-\sqrt{481})/144\approx0.42409$.
+
+\textbf{How much it gains.} Take $\varepsilon_1=-1+i$, $\varepsilon_2=1+i$ and $f=1/4$, so that $z=i$ and both materials absorb at rate $1$. Along the arc $\Im\varepsilon_*=1+1/(8[(1-u)^2+u^2])$, which is largest at $u=1/2$, inside the stretch. There the laminate has
+$K_{1/4}(\tfrac12,z)=(z^2+10z+5)/(8(z+1))$ and $\varepsilon_*=\frac12+\frac54i$. No isotropic composite of these two materials in these proportions in space absorbs more. The best of the points of the arc known before, at $u=7/16$, has $\Im\varepsilon_*=81/65$, which is $0.3\%$ less. A laminate of two of the earlier geometries, of a kind that Kern, Miller and Milton studied numerically, comes nearer, to about $1.24648$ \cite{D}.
+
+\textbf{The limits.} Outside these intervals we have only the points known before. At $f=1/4$ that leaves the gaps between $u=1/4$, $3/8$ and $r_0(1/4)$ and between $7/12$, $3/4$, $7/8$ and $11/12$, and whether any geometry lies in them is not settled here.
+
+\textbf{Proof.} \cite[Theorem~1 and Corollary~4]{D}. The longer intervals are Theorem~3 with the same corollary, and the maximum of absorption is Corollary~5.
+\Problem{7}{Simpler geometries with maximum absorption}
+Milton continues: \q{In particular, can the assemblages of doubly coated disks or coated spheres be replaced by periodic ones with only one inclusion per unit cell?}
+
+\Status{Answered in part. One connected inclusion per cell has the law of the doubly coated spheres, in every dimension $n\ge2$. It has infinitely many cavities, so that it is simpler is not shown.}
+
+In dimension $n$ a ball of coefficient $k$ filling the share $\theta$ of a concentric ball of coefficient $q$ responds to a uniform field like a ball of coefficient
+\[
+\mathcal C_n(k,q,\theta)=q+\frac{n\theta q\,(k-q)}{nq+(1-\theta)(k-q)} .
+\]
+The assemblage of doubly coated balls with a core of $q$, a shell of $p$ of volume $f$ and a coating of $q$ of volume $1-b$ has the effective coefficient $\mathcal C_n\bigl(\mathcal C_n(q,p,\rho),q,b\bigr)$ with $\rho=1-f/b$. A pair $(p,q)$ of nonzero complex numbers is admissible if $p/q\notin(-\infty,0]$.
+
+\begin{theorem}\label{thm:p7}
+Let $n\ge2$, let $\Lambda\subset\R^n$ be a lattice of covolume one, $0<f<b<1$ and $\rho=1-f/b$. There are an open convex set $O$ of volume $b$, whose closure is disjoint from its translates by $\Lambda\setminus\{0\}$, and pairwise disjoint closed convex sets $K_1,K_2,\ldots\subset O$ with nonempty interiors, finitely many of them meeting each compact subset of $O$, such that:
+\begin{enumerate}[nosep,label=\textup{(\roman*)}]
+\item $U=O\setminus\bigcup_jK_j$ is open and connected and has volume $f$.
+\item The cell with $p$ on $U+\Lambda$ and $q$ elsewhere has the effective tensor $\mathcal C_n\bigl(\mathcal C_n(q,p,\rho),q,b\bigr)I$, for every admissible pair $(p,q)$.
+\item Every point of the boundary of $O$ is a limit of points of the cavities $K_j$, and the total surface measure of the cavities is infinite.
+\end{enumerate}
+\end{theorem}
+
+One fixed inclusion thus has the whole law of the doubly coated ball, for all pairs of materials at once. In the plane, with $p=-15+i$, $q=1+i$, $f=1/4$ and $b=8/17$, its tensor is $4i\,I$, and it is at a maximum of absorption: every cell with $p$ on a quarter of the area, on any lattice, has $\Im\frac12\tr\varepsilon_*\le4$, and so has every limit of such cells \cite{D}. Each material alone absorbs at rate $1$.
+
+\textbf{The limits.} The inclusion is one connected region, and inside its outer body the other material has infinitely many components, down to every scale. It is one inclusion in place of infinitely many, and it is not simpler in any sense that we can prove. This construction cannot avoid the cavities: in the plane, with the outer body $O$ of the theorem, every family of cavities with pairwise disjoint closures, finitely many of them meeting each compact subset of $O$, that carries the second potential of the proof accumulates at each point of the boundary of $O$, and so is infinite. Whether fields of another kind, or another outer body, give the law of the doubly coated disk with finitely many cavities is not decided, and nor is whether an inclusion with this law can have a boundary of finite measure.
+
+\textbf{Why it holds.} In a coated ball the field is uniform in the core. Periodic inclusions with a uniform field inside are known from Vigdergauz, Grabovsky and Kohn, and Liu, James and Leo \cite{vig,gk,ljl,ljl2}. Liu, James and Leo obtain theirs as the contact set of a periodic obstacle problem, and the convex body $O$ is their construction. From obstacles with several caps they also obtain inclusions of several components, a core inside an annulus among them, with a uniform field in each \cite[Section~3]{ljl2}. In a doubly coated ball the field of the shell is not uniform. Here a second obstacle problem inside $O$ supplies it, with the cavities as its contact set.
+
+\textbf{Proof.} \cite[Theorem~6]{D}, with Proposition~10 there for the bound $4$ and Theorem~11 for the cavities.
+\Problem{8}{The $G$-closure for a void or rigid phase}
+\Status{Answered, at each volume fraction, for voids and for rigid inclusions, in two and three dimensions.}
+
+Let $d\in\{2,3\}$, let $V$ be the space of real symmetric $d\times d$ matrices, let $C$ be the isotropic solid and $0<f<1$ its volume fraction. With voids the response $T$ of a cell is its effective stiffness and we put $D=C$. With rigid inclusions $T$ is the effective compliance and $D=C^{-1}$. For a unit vector $n$ let
+\[
+L_n=\{a\otimes n+n\otimes a:\ a\in\R^d\}\ \text{(voids)},\qquad L_n=\{H\in V:\ Hn=0\}\ \text{(rigid inclusions)},
+\]
+the jumps that the field may have across a plane of normal $n$. Put $R=D^{1/2}$, let $M_n$ be the orthogonal projection of $V$ onto $(RL_n)^\perp$, and $q=(1-f)/f$.
+
+\begin{theorem}\label{thm:p8}
+A self-adjoint $T$ on $V$ lies in the closure of the responses of all cells with solid fraction $f$, on any lattice, if and only if there is a convex combination $M$ of the projections $M_n$ with
+\[
+0\preceq T\preceq R\,\bigl[I-q\,(M+qI)^{-1}\bigr]R .
+\]
+This set is compact and convex, and it is the same if the lattice is prescribed. At the ends, which the inequality does not cover, the only response is $0$ for $f=0$ and $D$ for $f=1$.
+\end{theorem}
+
+The matrix $M$, a moment of a measure on directions, is chosen once, for all loads: a tensor can pass the test with one load at a time and still lie outside the set. Membership is a semidefinite feasibility problem in the fourth moments of a measure on directions, $5$ numbers in the plane and $15$ in space. Below a strict bound no limit is needed: if $0\preceq T\prec R[I-q(M+qI)^{-1}]R$ and $T$ has at most one zero mode, then $T$ is the response of one cell of solid fraction exactly $f$.
+
+\textbf{What was known.} For two well-ordered isotropic phases the bound with one moment for all loads, and the sequential laminates that attain it, are Avellaneda's \cite{ave87}, after Francfort and Murat \cite{fm86}. The upper bound of the theorem is its limit for a void or rigid phase. Milton, Briane and Harutyunyan \cite{mbh} and Milton, Harutyunyan and Briane \cite{mhb} describe the closure through minima of sums of energies and complementary energies and reach these minima in many cases, for an almost void and an almost rigid phase. Such a phase leads, in the limit, to the same set as a void or rigid one \cite{C}. The pairs of one average stress and one average strain are characterised for porous sheets by Milton, Serkov and Movchan \cite{msm03}, but for a case of negative determinant that their text leaves uncertain, and in space by Milton and Camar-Eddine \cite{mce}. What was missing is the release of an arbitrary load, a dilation being the simplest case that the earlier work leaves out, and with it the whole set.
+
+\textbf{Why it holds.} Necessity is a Fourier calculation: the indicator of the solid has one spectrum, and it fixes one moment $M$ for all loads. For sufficiency, sequential laminates attain the upper bound, and up to a limit every other member of the set comes from them by one operation, repeated: lower the response of a material to one chosen load $e$ and keep the complementary energy of every dual load orthogonal to $e$. The operation is performed in the closure, by cells whose solid fraction tends to that of the material. With voids the material fills a block that takes up all of the period but a margin of width at most $1/N$, and in the margin bundles of thin inclined rods join the block to its neighbours. When the blocks move by the strain $e$ the rods only bend, and the energy is of order $1/N$. For a stress orthogonal to $e$ the rods carry axial forces, and there is an equilibrated stress that vanishes in the pores and differs from the uniform one by order $1/\sqrt N$ in the $L^2$ norm. So the loss of volume and the excess of complementary energy for these stresses both vanish as $N\to\infty$. With a rigid phase a thin framework of rigid pieces that touch at points plays the same part. We take the rods from Chen \cite[Section~2.3]{chen}, as the page of Problem~9 says.
+
+\textbf{Proof.} \cite[Theorem~1]{C}. The single cell is Theorem~2 there.
+\Problem{9}{Zero bulk modulus at full shear modulus}
+\Status{Answered: the inequality cannot be improved for any $c$, because the second alternative holds.}
+
+\begin{theorem}\label{thm:p9}
+Let $d\in\{2,3\}$, let the solid have moduli $\kappa,\mu>0$ and let the other phase be void. For every pair $(K,M)$ with $0\le K<\kappa$ and $0<M<\mu$ there is one periodic cell whose effective stiffness is isotropic with
+\[
+\kappa_*=K,\qquad \mu_*=M .
+\]
+\end{theorem}
+
+For $K>0$ the pores of the cell are finitely many disjoint closed cubes per period, squares in the plane. For $K=0$ the cell built in \cite{C} is only a measurable periodic set: its rods are divided into fibres on every scale, and the solid has no interior points there. So composites come arbitrarily close to $(0,\mu)$, and the bulk modulus can be exactly zero while the shear modulus is as near to that of the solid as one pleases. The solid fraction of such a cell is near one, since the affine trial field gives $\mu_*\le f\mu$ for every cell of solid fraction $f$. Its Poisson ratio is $-1$ at $K=0$. Milton calls the microstructures with the largest $\mu_*$ at $\kappa_*$ close to zero the ultimate auxetic material \cite[Section~4]{milton}. The largest value, $\mu$, is not attained (Corollary~\ref{cor:p10}), and by the theorem every smaller one is, at $\kappa_*=0$ exactly. Of composites with Poisson ratio close to $-1$ he observes that \q{it is generally the case that both $\kappa_*$ and $\mu_*$ are very small, not just $\kappa_*$}.
+
+\textbf{Why it holds.} The pair $(K,M)$ lies inside the rectangle of Theorem~\ref{thm:p14} for some solid fraction $f<1$, and the single cell of Problem~8 then has these moduli. Behind both is the operation of Problem~8 with the dilation as the released load. Blocks of solid nearly fill the cell. Across each narrow gap they are joined by thin rods that meet at an angle. When the blocks move apart under a dilation the rods only bend, which costs little energy when the rods are thin. Under any shear the rods carry the load along their length, and a stress field that is carried by the blocks and the rods, vanishes in the rest of the gaps and is close to the uniform stress of the solid, shows that the shear energy is nearly that of the solid. For $K=0$ the solid cannot be an open set with a Lipschitz boundary: for such a set, if the energy of a dilation is zero, the whole effective stiffness is zero \cite{C}.
+
+\textbf{The rods.} Bundles of thin rods that bend easily and still carry axial force are a device that we take from Chen \cite[Section~2.3]{chen}. In his honeycomb of an incompressible sheet a strip of thin inclined plates between two hexagonal blocks makes an interface that slides in one direction, a common rotation of the blocks then frees the dilation, and in the closure more than $0.8528$ of the shear modulus is kept. Here and in Problem~8 the released load is arbitrary, the solid is compressible, in two and three dimensions, and every stress orthogonal to the released strain is carried in full in the limit.
+
+\textbf{The limits.} The theorem is for dimensions two and three. The cells with $K=0$ answer a question of linear elasticity and are not designs \cite{C}.
+
+\textbf{Proof.} \cite[Theorem~4(b)]{C}. The statement on Lipschitz boundaries is Proposition~6 there.
+\Problem{10}{The largest value of \texorpdfstring{$\mu_*-c\kappa_*$}{mu* - c kappa*}}
+\Status{Answered, as a corollary of Problem~9: the supremum is $\mu$, cells with $\kappa_*=0$ approach it, and no cell attains it.}
+
+\begin{corollary}\label{cor:p10}
+Let $d\in\{2,3\}$ and $c>0$. Over all cells with isotropic effective stiffness,
+\[
+\sup\,(\mu_*-c\kappa_*)=\mu .
+\]
+The supremum is not attained. The cells of Theorem~\ref{thm:p9} with $\kappa_*=0$ and $\mu_*\to\mu$ approach it for every $c$ at once.
+\end{corollary}
+
+\begin{proof}
+For a cell of solid fraction $f$ the trial field $u=Ex$ gives $E:C_*E\le f\,E:CE$, so $\mu_*\le f\mu$. As $\kappa_*\ge0$, $\mu_*-c\kappa_*\le\mu$. Equality would force $\kappa_*=0$ and $\mu_*=\mu$, hence $f=1$, and a cell without void has $\kappa_*=\kappa>0$. Along cells with $\kappa_*=0$ and $\mu_*\to\mu$ the value is $\mu_*\to\mu$.
+\end{proof}
+
+In \cite{C} the corollary is Theorem~4(a) and (c).
+
+\textbf{At a fixed solid fraction.} The supremum above is approached only as the void disappears, since $\mu_*\le f\mu$. For a prescribed solid fraction $0<f<1$, Theorem~\ref{thm:p14} gives the answer in the closure: the largest value of $\mu_*-c\kappa_*$ is $\mu_{\max}(f)$, taken at $(\kappa_*,\mu_*)=(0,\mu_{\max}(f))$, for every $c>0$.
+\Problem{11}{The shear modulus at zero bulk modulus in the plane}
+Here the solid is incompressible, $1/\kappa=0$, with shear modulus $\mu$, and the sheet is solid and void. Milton reaches $\kappa_*=0$ and $\mu_*=4\mu/5$ in a limit of laminates \cite[(4.2) to (4.5)]{milton}.
+
+\Status{Answered: no. The supremum is $\mu$. Chen \cite{chen} was the first past $4\mu/5$: his honeycomb of hexagonal blocks with sliding interfaces gives more than $0.8528\mu$ in the closure.}
+
+For a cell with solid part $S$ of area $f$ the energy at mean strain $E$ is
+\[
+Q_\infty(E)=\inf\bigl\{2\mu\av{\chi\,|e(u)|^2}:\ u-Ex\in H^1(\T^2;\R^2),\ \dive u=0\ \text{almost everywhere on } S\bigr\},
+\]
+and the sheet is isotropic with moduli $(\kappa_*,\mu_*)$ when $Q_\infty(E)=\kappa_*(\tr E)^2+2\mu_*|\dev E|^2$.
+
+\begin{theorem}\label{thm:p11}
+Let $0<f<1$.
+\begin{enumerate}[nosep,label=\textup{(\alph*)}]
+\item The isotropic forms that are limits of $Q_\infty$ over cells of solid fraction $f$ are exactly those with
+\[
+0\le\kappa_*\le\frac{f\mu}{1-f},\qquad 0\le\mu_*\le\frac{f\mu}{2-f}.
+\]
+\item For $0\le K<f\mu/(1-f)$ and $0<M<f\mu/(2-f)$ one periodic sheet of solid fraction $f$ has $\kappa_*=K$ and $\mu_*=M$ exactly. In particular one sheet of solid fraction $19/20$ has $\kappa_*=0$ and $\mu_*=9\mu/10$.
+\item Over all sheets with $\kappa_*=0$, of all solid fractions $f<1$, the supremum of $\mu_*$ is $\mu$. No sheet attains it.
+\end{enumerate}
+\end{theorem}
+
+The bound $f\mu/(2-f)$ passes $4\mu/5$ at $f=8/9$ and Chen's $0.8528\mu$ at $f\approx0.9206$, and it tends to $\mu$ as $f\to1$.
+
+\textbf{The limits.} The sheets built in \cite{C} for part (b) with $K=0$ carry fibres on every scale, and the solid part of a sheet with $K=0$ and $M>0$ cannot be an open set with a Lipschitz boundary: for such a set $Q_\infty(I)=0$ implies $Q_\infty=0$ \cite[Section~8]{C}.
+
+\textbf{Why it holds.} In the plane the mean of the determinant of an equilibrated stress is the determinant of its mean. Adding a multiple of the determinant to the complementary energy turns the incompressible solid into a compressible one with $\kappa'=\mu'=2\mu$ in the same geometry, and the moduli of the two sheets determine each other by increasing formulas. This is the translation of Lurie and Cherkaev \cite{lc84} and of Cherkaev, Lurie and Milton \cite{clm92}, which Milton recalls before the problem. It carries the rectangle of Theorem~\ref{thm:p14} for the compressible solid to the rectangle of part (a), and the cells that fill the one to the sheets that fill the other.
+
+\textbf{Proof.} \cite[Theorem~5]{C}.
+\Problem{12}{Compression and shear at finite strain}
+\Status{Open. What follows is one example: a sharp bound for two constructed pairs of materials.}
+
+\textbf{The setting.} The reference configuration is the plane with period $\Z^2$. A layout is a measurable set $S\subset\T^2$ of area $1/2$, and $c(x)=0$ on $S$ and $c(x)=1/2$ off it. For an area ratio $0<J\le1$ and a shear $\gamma\in\R$ let
+\[
+M=\sqrt J\begin{pmatrix}1&\gamma\\0&1\end{pmatrix}.
+\]
+A deformation is an injective Lipschitz map $y:\R^2\to\R^2$ with $y(x)-Mx$ periodic and $j=\det\nabla y>0$ almost everywhere. Write $F=\nabla y$ and $Q(F)=(F_{11}-F_{22},\,F_{12}+F_{21})$. The stored energy at a point with parameter $c$ is
+\[
+W_c(F)=h(j)+\frac{|Q(F)|^2}{2\,(c+g(j))},\qquad h(j)=\tfrac29\bigl(j+j^{-1}-2\bigr),
+\]
+where $g$ is one of $g_1(j)=(1+j)/2$ and $g_2(j)=\sqrt j$, the same in both phases. Since $|Q(F)|^2=|F|^2-2\det F$, these energies are isotropic and frame indifferent. The mean energy of a deformation may be $+\infty$, and the bound below then holds trivially.
+
+\begin{proposition}\label{prop:p12}
+For $g=g_1$ and for $g=g_2$, every layout and every deformation satisfy
+\[
+\av{W_c(\nabla y)}\ \ge\ B_g(J,\gamma)=h(J)+\frac{J\gamma^2}{2\,(\frac14+g(J))},
+\]
+and equality holds for the layered layout $S=\{0\le x_2<\frac12\}$ with a piecewise affine deformation.
+\end{proposition}
+
+So for these materials a compression $J$ and a shear $\gamma$ can be reached with mean energy at most $w$ exactly when $B_g(J,\gamma)\le w$. The two choices of $g$ cannot be told apart by compression alone, where both give $h(J)$, nor by shear alone, where both give $2\gamma^2/5$ at $J=1$. Under both loads together they differ: at $J=1/4$ and $\gamma=1$ the minimal energies are $9/14$ for $g_1$ and $2/3$ for $g_2$.
+
+\textbf{Why this is not an answer.} Milton asks for bounds that correlate compression and shear in composites of given materials. Here the two energies were chosen so that the estimate closes: $h$ is convex, $g$ is concave and the determinant is a null Lagrangian, which is the mechanism of polyconvexity \cite{ball}. Nothing follows for other energies, for other proportions, or for a loading path.
+
+\textbf{Proof.} Page~\pageref{sec:proof12}.
+\Problem{13}{Isotropic polycrystals}
+\Status{Open. Nothing here bounds $\mu_*$ by a number. What follows is the shape of the set of pairs, in a form known for $G$-closures.}
+
+\textbf{The setting.} Let $C$ be a self-adjoint positive definite map of $V=\Sym(3)$. A texture is a measurable field of rotations, periodic for some lattice, and the crystal at $x$ is $C$ turned by the rotation there, $C_x$. Its effective tensor $C_*$ is given by $E:C_*E=\inf\av{e(u):C_xe(u)}$ over $u$ with $u-Ex$ periodic. Let $\G$ be the closure of the effective tensors of all textures. Put $e=I/\sqrt3$, let $\Pi_e$ project $V$ onto the multiples of $I$ and $\Pi_0=1-\Pi_e$ onto the trace-free matrices, of dimension $q=5$. An isotropic tensor is $a\Pi_e+b\Pi_0$ with $a=3\kappa_*$ and $b=2\mu_*$. Let
+\[
+\Reg=\{(a,b):\ a\Pi_e+b\Pi_0\in\G\}.
+\]
+Hill's bounds \cite{hill52} are $(e:C^{-1}e)^{-1}\le a\le e:Ce$, and both are attained \cite{am89}.
+
+\begin{proposition}\label{prop:p13}
+Let $d\in\{2,3\}$ and let $\G$ be a nonempty compact set of positive definite self-adjoint maps of $\Sym(d)$ that is invariant under rotations and contains every laminate of two of its members, in all proportions and with all normals. Define $e=I/\sqrt d$, $\Pi_e$, $\Pi_0$, $q=d(d+1)/2-1$ and $\Reg$ as above. For signs $\epsilon,\eta\in\{1,-1\}$ and $r\ge0$ put
+\[
+H_{\epsilon\eta}(r)=\min_{A\in\G}\Bigl(r\,e:A^{\epsilon}e+\tfrac1q\Tr(\Pi_0A^{\eta})\Bigr),\qquad
+L_\eta(a)=\sup_{\epsilon=\pm1,\ r\ge0}\bigl(H_{\epsilon\eta}(r)-r\,a^{\epsilon}\bigr).
+\]
+Then $\Reg$ is not empty, its first coordinates fill a closed interval $[a_{\min},a_{\max}]$, and
+\[
+\Reg=\bigl\{(a,b):\ a_{\min}\le a\le a_{\max},\ \ L_+(a)\le b\le 1/L_-(a)\bigr\}.
+\]
+\end{proposition}
+
+For polycrystals $\G$ is such a set: it lies between the smallest and the largest eigenvalue of $C$, turning a texture turns its effective tensor, and a laminate of two periodic textures is a limit of periodic textures \cite[\S30.2]{book}. So the bulk moduli fill Hill's interval, and at each of them the shear moduli fill a closed interval,
+\[
+\tfrac12L_+(3\kappa_*)\ \le\ \mu_*\ \le\ \frac1{2L_-(3\kappa_*)} .
+\]
+By the energy and the complementary energy principle, the minimum that defines $H_{\epsilon\eta}(r)$ is
+\[
+H_{\epsilon\eta}(r)=\inf\ \Bigl\langle r\,X_0:C_x^{\epsilon}X_0+\tfrac15\sum_{i=1}^5X_i:C_x^{\eta}X_i\Bigr\rangle ,
+\]
+where the infimum is over all textures and all fields $X_0,\dots,X_5$ whose means are $e$ and an orthonormal basis of the trace-free matrices, a field being a compatible strain where its sign is $+1$ and a symmetric stress with zero divergence where it is $-1$. One texture serves all six fields.
+
+\textbf{Why this is not an answer.} $H_{\epsilon\eta}(r)$ is a support number of the unknown set: to evaluate it one has to minimise over all textures, which is the problem. The proposition gives no value and no estimate of $\mu_*$ for any crystal, so the improved bounds that Milton asks for are still lacking. What it does give is structure: the bulk moduli fill an interval, at each of them the shear moduli fill an interval, and four families of support numbers recover the set. Characterising a $G$-closure by minima of sums of energies and complementary energies is due to Francfort and Milton and to Milton \cite{fm94,milton94}, \cite[\S30.3]{book}. Proposition~\ref{prop:p13} is that characterisation cut down to the isotropic tensors.
+
+\textbf{Proof.} Page~\pageref{sec:proof13}.
+\Problem{14}{Two isotropic elastic phases}
+Milton's text before the question allows one phase to be \q{possibly rigid or void}.
+
+\Status{Answered when one phase is void or rigid: the optimal bounds are a rectangle. Open for two finite phases.}
+
+\textbf{A void or rigid phase.} Let $d\in\{2,3\}$, let the solid have moduli $\kappa,\mu$ and volume fraction $0<f<1$, and put
+\[
+\beta=\frac{2(d-1)}d,\qquad
+s=\frac{\kappa\mu}{\kappa+2\mu}\ \ (d=2),\qquad s=\frac{\mu\,(9\kappa+8\mu)}{6\,(\kappa+2\mu)}\ \ (d=3).
+\]
+
+\begin{theorem}\label{thm:p14}
+With voids, an isotropic tensor of moduli $(\kappa_*,\mu_*)$ lies in the closure of Theorem~\ref{thm:p8} if and only if
+\[
+0\le\kappa_*\le\kappa_{\max}(f)=\frac{f\kappa\,\beta\mu}{\beta\mu+(1-f)\kappa},\qquad
+0\le\mu_*\le\mu_{\max}(f)=\frac{f\mu\,s}{s+(1-f)\mu}.
+\]
+With rigid inclusions, where the closure is that of the compliances and a modulus may be infinite, the condition is
+\[
+\kappa_*\ge\frac{\kappa+(1-f)\,\beta\mu}{f},\qquad \mu_*\ge\frac{\mu+(1-f)\,s}{f}.
+\]
+\end{theorem}
+
+The four finite ends are the bounds of Hashin and Shtrikman in space \cite{hs63} and of Hill \cite{hill64} and Hashin \cite{hashin65} in the plane, taken at a void or rigid second phase. Known were, for two finite phases in space, the corner where both bounds are attained \cite{fm86}, with voids in space the edge $\kappa_*=\kappa_{\max}$ \cite{mce}, and in both dimensions its end at zero shear \cite{mbh}. The corner that was missing is $(0,\mu_{\max})$: the shear modulus stays at its upper bound while the bulk modulus is zero. So with a void or rigid phase no inequality couples the two moduli. With voids every pair with $0\le\kappa_*<\kappa_{\max}$ and $0<\mu_*<\mu_{\max}$ is attained by one cell of solid fraction $f$. In space $\kappa=1/3$, $\mu=1/2$ and $f=1/2$ give $\kappa_{\max}=2/15$ and $\mu_{\max}=7/44$. The theorem follows from Theorem~\ref{thm:p8} by averaging $M$ over rotations.
+
+\textbf{Proof.} \cite[Theorem~3]{C}.
+
+\textbf{Two finite phases.} Let $d\in\{2,3\}$ and let the phases be isotropic with moduli $(\kappa_1,\mu_1)$ and $(\kappa_2,\mu_2)$, all positive and finite. A cell with phase 1 on $S$ has the effective stiffness $E:C_*E=\inf\av{e(u):C(x)e(u)}$ over $u$ with $u-Ex$ periodic, and $\G_f$ is the closure of the effective tensors of all cells of volume fraction $f$, on any period lattice. The bulk moduli of its isotropic members obey the bounds named above, in the form of \cite[(2.2)]{gt95},
+\[
+\mathcal H(\beta m_-)\le\kappa_*\le\mathcal H(\beta m_+),\qquad\mathcal H(t)=\Bigl(\frac f{\kappa_1+t}+\frac{1-f}{\kappa_2+t}\Bigr)^{-1}-t,
+\]
+where $m_-$ and $m_+$ are the smaller and the larger of $\mu_1,\mu_2$. $\G_f$ is compact, its members are positive definite because they lie between the harmonic and the arithmetic mean of the two phases, it is invariant under rotations because the lattice is free, and it contains the laminates of its members \cite[\S30.2]{book}. So Proposition~\ref{prop:p13} applies to it: the bulk moduli that occur fill a closed interval, and at each of them the shear moduli fill the closed interval from $L_+(d\kappa_*)/2$ to $1/(2L_-(d\kappa_*))$.
+
+As in Problem~13 this is not an answer. The ends of the interval are support numbers of the unknown set $\G_f$, and no number follows for any pair of phases. The bounds that Milton names as the tightest known, those of Cherkaev and Gibiansky \cite{cg93} in the plane and of Berryman and Milton \cite{bm88} in space, are not improved here.
+\clearpage
+\section{Appendix. Proofs of Propositions~\ref{prop:p3}, \ref{prop:p12} and~\ref{prop:p13}}\label{sec:proofs}
+None of the three answers its problem. The proofs are here because no other paper carries them.
+
+\begin{proof}[Proof of Proposition~\ref{prop:p3}]
+For $z\in\Omega$ put $\theta=\arg z\in(-\pi,\pi)$ and
+\[
+m_z=\max(1,|z|),\qquad\delta_z=\min(1,|z|)\cos(\theta/2)>0 .
+\]
+Then $\Re(e^{-i\theta/2}a_z)\ge\delta_z$ pointwise, so $\Re\bigl(e^{-i\theta/2}\av{\overline G\cdot a_zG}\bigr)\ge\delta_z\|G\|_2^2$ for every square integrable field $G$. By the lemma of Lax and Milgram the cell problem has a unique solution. The operator of the cell problem on gradients is affine in $z$ and boundedly invertible, so its inverse, and with it $A_S$, is holomorphic on $\Omega$. Testing with $v$ gives $\|\nabla v\|_2\le m_z|e|/\delta_z$, hence $|A_S(z)|\le m_z(1+m_z/\delta_z)$ for every cell.
+
+\emph{Stability.} Let $E'=e+\nabla v'$ and $J'$ with $\dive J'=0$ be square integrable and $\rho=J'-a_zE'$. With $G=E'-E$ the field $J'-J=a_zG+\rho$ is divergence free and $G$ is a gradient, so $\av{\overline G\cdot a_zG}=-\av{\overline G\cdot\rho}$ and $\|G\|_2\le\|\rho\|_2/\delta_z$. Therefore
+\begin{equation}\label{eq:p3stab}
+|\av{J'}-A_S(z)e|=|\av{a_zG+\rho}|\le(1+m_z/\delta_z)\|\rho\|_2 .
+\end{equation}
+
+\emph{Realisable implies the test.} A locally uniform limit of holomorphic functions is holomorphic. Given $D$ and $\epsilon$, take $n$ with $|A_{S_n}(z)e-s(z)e|<\epsilon$ on $D$. Cut the Fourier series of the exact fields of $S_n$ at $|k|_\infty\le N$. The cut fields are trigonometric polynomials of the required form with the same means, and they converge in $L^2$, so with $p=\chi$ the left side of \eqref{eq:p3cost}, which is then $\sum\|J-a_zE\|_2^2$, tends to $0$. Fix $N$ with value below $\epsilon/2$. The left side of \eqref{eq:p3cost} is affine in $p$ with bounded coefficients, and the means of $\chi$ against the product Fej\'er kernels are trigonometric polynomials with values in $[0,1]$ and mean $f$ that converge to $\chi$ in $L^1$. One of them is the required $p$.
+
+\emph{The test implies realisable.} Let $p,E,J$ pass for $(D,\epsilon)$ and let $d$ be the sum over $D$ of $|J-zE|^2-|J-E|^2$. Choose $\tau$ and a set $S$ with $\{d<\tau\}\subset S\subset\{d\le\tau\}$ and $|S|=f$, which exists because the torus has no atoms (if $f$ is $0$ or $1$ then $p$ is already an indicator). Then $(\chi_S-p)(d-\tau)\le0$ pointwise and $\av{\chi_S-p}=0$, so replacing $p$ by $\chi_S$ does not raise \eqref{eq:p3cost}. Hence $\sum\|J-a_zE\|_2^2<\epsilon$ for the cell $S$, and by \eqref{eq:p3stab} $|A_S(z)e-s(z)e|<\epsilon+(1+m_z/\delta_z)\sqrt\epsilon$ on $D$. Apply this to the first $n$ points of a countable dense subset of $\Omega$ with the three basis loads and with $\epsilon=\epsilon_n$ so small that the last bound is below $1/n$. The cells $S_n$ so obtained have $A_{S_n}\to sI$ on a dense set. The $A_{S_n}$ are holomorphic and locally uniformly bounded, so every subsequence has a locally uniformly convergent subsequence, whose limit is holomorphic and equals $sI$ on a dense set, hence everywhere. So the whole sequence $A_{S_n}$ converges to $sI$ locally uniformly.
+\end{proof}
+
+\phantomsection\label{sec:proof12}
+\begin{proof}[Proof of Proposition~\ref{prop:p12}]
+Let $y(x)=Mx+w(x)$ with $w$ periodic and Lipschitz. Then $\av{\nabla w}=0$, and $\av{\det\nabla w}=0$: for smooth $w$ because $\det\nabla w=\partial_1(w_1\partial_2w_2)-\partial_2(w_1\partial_1w_2)$, and in general because $w\mapsto\av{\det\nabla w}$ is continuous on $H^1$, where smooth maps are dense. Since $\det(M+\nabla w)$ is $\det M$ plus a term linear in $\nabla w$ plus $\det\nabla w$, we get $\av F=M$ and $\av j=J$.
+
+Put $a=\frac14+g(J)$ and $\lambda=\sqrt J\gamma/a$. For every real $x$ and $D>0$, $x^2/(2D)\ge\lambda x-\lambda^2D/2$. With $x=F_{12}+F_{21}$, for which $|Q(F)|^2\ge x^2$, and $D=c+g(j)$ this gives, where $j>0$,
+\[
+W_c(F)\ \ge\ h(j)+\lambda\,(F_{12}+F_{21})-\tfrac12\lambda^2\,(c+g(j)) .
+\]
+Take means. Jensen's inequality gives $\av{h(j)}\ge h(J)$ and $\av{g(j)}\le g(J)$, while $\av{F_{12}+F_{21}}=\sqrt J\gamma$ and $\av c=\frac14$. Hence
+\[
+\av{W_c(F)}\ \ge\ h(J)+\lambda\sqrt J\gamma-\tfrac12\lambda^2a=h(J)+\frac{J\gamma^2}{2a}=B_g(J,\gamma).
+\]
+For equality let $c_1=0$ and $c_2=\frac12$ be the values of $c$ in the two layers and $\gamma_i=\gamma\,(c_i+g(J))/a$, so that $\frac12(\gamma_1+\gamma_2)=\gamma$. Let $\Gamma$ be the continuous function with $\Gamma(0)=0$ and slope $\gamma_i$ on the layers with parameter $c_i$, and $y(x)=\sqrt J\,(x_1+\Gamma(x_2),\,x_2)$. Then $y(x)-Mx=\sqrt J\,(\Gamma(x_2)-\gamma x_2,\,0)$ is periodic, $y$ is Lipschitz, and it is injective because $y_2$ determines $x_2$ and then $y_1$ determines $x_1$. Its gradient on the layer $i$ is $\sqrt J\bigl(\begin{smallmatrix}1&\gamma_i\\0&1\end{smallmatrix}\bigr)$, with determinant $J$ and $Q=(0,\sqrt J\gamma_i)$. Its mean energy is therefore
+\[
+h(J)+\frac J2\cdot\frac12\sum_{i=1,2}\frac{\gamma_i^2}{c_i+g(J)}=h(J)+\frac{J\gamma^2}{2a^2}\cdot\frac12\sum_{i=1,2}\bigl(c_i+g(J)\bigr)=B_g(J,\gamma).\qedhere
+\]
+\end{proof}
+
+\phantomsection\label{sec:proof13}
+\begin{proof}[Proof of Proposition~\ref{prop:p13}]
+For a rotation $Q$ let $A_Q$ be $A$ turned by $Q$ and $\Pi A$ the mean of $A_Q$ over the rotation group. $\Pi$ is linear, preserves order and the trace $\Tr$ of maps of $V$, and fixes the isotropic tensors. Since $e$ is invariant and $\Pi_0$ commutes with rotations,
+\begin{equation}\label{eq:pi}
+\Pi A=(e:Ae)\,\Pi_e+\tfrac1q\Tr(\Pi_0A)\,\Pi_0 .
+\end{equation}
+A laminate of finitely many members of $\G$ is a member, and constant strain and constant stress trials show that a laminate $A'$ of $A_1,\dots,A_m$ in total proportions $p_i$ satisfies
+\begin{equation}\label{eq:vr}
+\Bigl(\sum p_iA_i^{-1}\Bigr)^{-1}\preceq A'\preceq\sum p_iA_i .
+\end{equation}
+
+\emph{Step 1. Every $A\in\G$ has an isotropic $B\in\G$ with $(\Pi(A^{-1}))^{-1}\preceq B\preceq\Pi A$.} The pairs $(A_Q,A_Q^{-1})$ form a compact set, so its convex hull is compact and contains the mean $(\Pi A,\Pi(A^{-1}))$, which by Carath\'eodory's theorem is a finite convex combination of such pairs. Laminating the corresponding $A_Q$ in those proportions gives, by \eqref{eq:vr}, a member $A'$ with $(\Pi(A^{-1}))^{-1}\preceq A'\preceq\Pi A$. Let $A_0=A$ and $A_{j+1}=(A_j)'$, and put $\overline A_j=\Pi A_j$ and $\underline A_j=(\Pi(A_j^{-1}))^{-1}$, so that $\underline A_j\preceq A_{j+1}\preceq\overline A_j$. Applying $\Pi$ gives $\overline A_{j+1}\preceq\overline A_j$, and inverting first gives $\underline A_{j+1}\succeq\underline A_j$. Both sequences are monotone, and bounded because $\underline A_0\preceq\underline A_j\preceq\overline A_j\preceq\overline A_0$, so they converge, to $\overline A$ and $\underline A$. By compactness a subsequence of $A_{j+1}$ converges to some $B\in\G$, and then $\underline A\preceq B\preceq\overline A$ and $\Pi B=\overline A$. So $\overline A-B\succeq0$ has $\Tr(\overline A-B)=\Tr\Pi(\overline A-B)=0$, hence $B=\overline A$ is isotropic, and $\underline A_0\preceq B\preceq\overline A_0$.
+
+By \eqref{eq:pi}, if $B=a\Pi_e+b\Pi_0$ then for both signs
+\begin{equation}\label{eq:bracket}
+a^{\epsilon}\le e:A^{\epsilon}e,\qquad b^{\eta}\le\tfrac1q\Tr(\Pi_0A^{\eta}).
+\end{equation}
+So $\Reg$ is not empty, and the minimum defining $H_{\epsilon\eta}(r)$ is attained on isotropic members: $H_{\epsilon\eta}(r)=\min_{(\alpha,\beta)\in\Reg}(r\alpha^{\epsilon}+\beta^{\eta})$.
+
+\emph{Step 2. Mixing.} Let $(a_1,b_1),(a_2,b_2)\in\Reg$. Laminate the two isotropic members in equal proportions and apply Step~1 to the result. By \eqref{eq:vr} and the order properties of $\Pi$ this gives $(a,b)\in\Reg$ with $a$ between the harmonic and the arithmetic mean of $a_1,a_2$, and $b$ between those of $b_1,b_2$. In particular $a$ is strictly between $a_1$ and $a_2$ unless they are equal, and the same holds for $b$.
+
+\emph{Step 3. Four convex sets.} For a sign pair let $\mathcal U_{\epsilon\eta}$ be the set of points $(\alpha^{\epsilon}+x,\beta^{\eta}+y)$ with $(\alpha,\beta)\in\Reg$ and $x,y\ge0$. It is closed because $\Reg$ is compact. By Step~2 the midpoint of two of its points dominates a point of it in both coordinates, so it is convex: where the sign is $+1$ this is the arithmetic side of Step~2, and where it is $-1$ it is the harmonic side, by which the reciprocal of the mixed coordinate is at most the mean of the two reciprocals. A closed convex set that contains $u+[0,\infty)^2$ with each of its points $u$ is the intersection of the half-planes $\{sx_1+tx_2\ge m\}$ with $s,t\ge0$ that contain it. Therefore $(a^{\epsilon},b^{\eta})\in\mathcal U_{\epsilon\eta}$ if and only if $sa^{\epsilon}+tb^{\eta}\ge\min_{\Reg}(s\alpha^{\epsilon}+t\beta^{\eta})$ for all $s,t\ge0$. With $(s,t)=(1,0)$ and $(s,t)=(r,1)$ this reads $a^{\epsilon}\ge\min_{\Reg}\alpha^{\epsilon}$ and $b^{\eta}\ge H_{\epsilon\eta}(r)-ra^{\epsilon}$ for all $r\ge0$. Over the four sign pairs these conditions say exactly that
+\begin{equation}\label{eq:adm}
+a_{\min}\le a\le a_{\max},\qquad b\ge L_+(a),\qquad 1/b\ge L_-(a),
+\end{equation}
+where $a_{\min}$ and $a_{\max}$ are the least and largest first coordinates in $\Reg$. Every point of $\Reg$ satisfies \eqref{eq:adm}.
+
+\emph{Step 4. A point with \eqref{eq:adm} is in $\Reg$.} By Step~3 there is for each sign pair a point $(\alpha,\beta)\in\Reg$ with $\alpha^{\epsilon}\le a^{\epsilon}$ and $\beta^{\eta}\le b^{\eta}$. Take $\eta=1$. The compact set $\Reg_-=\{(\alpha,\beta)\in\Reg:\beta\le b\}$ then has a point with $\alpha\le a$ and a point with $\alpha\ge a$. If it had none with $\alpha=a$, take its points with first coordinates nearest to $a$ on either side. Step~2 gives a point of $\Reg$ whose first coordinate is strictly between theirs and whose second is at most $b$. It lies in $\Reg_-$, and its first coordinate is $a$ or is nearer to $a$ than one of the two, a contradiction either way. So $(a,\beta_1)\in\Reg$ for some $\beta_1\le b$, and in the same way, with $\eta=-1$, $(a,\beta_2)\in\Reg$ for some $\beta_2\ge b$. The set of $\beta$ with $(a,\beta)\in\Reg$ is compact, and by Step~2 it has no gap, since mixing two of its points keeps the first coordinate $a$ and gives a second coordinate strictly between theirs. Hence it contains $b$. The same argument without the constraint shows that the first coordinates of $\Reg$ fill $[a_{\min},a_{\max}]$.
+\end{proof}
+\section{The formal statements}\label{sec:lean}
+For each problem one statement, \texttt{Milton.P$n$.Answer}, has been formalised in Lean~4 with Mathlib and proved as the theorem \texttt{Milton.P$n$.answer}, with no axiom beyond the three standard ones of Lean (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The fourteen proofs, and those of the further statements named below, compile with Lean 4.36.0 and pass a fresh replay in its kernel. The fourteen statements and the definitions they rest on accompany this paper as ancillary files. The repository \cite{repo} holds the whole Lean project: the statements under \texttt{Milton/Targets} and \texttt{Milton/Defs}, the proofs in the other folders of \texttt{Milton/}, the further theorems of items 1, 2, 9, 10, 11 and 14 in \texttt{Milton/Further}, and the checks of each paper. The companion papers print the statements for their problems, except the part of \texttt{Milton.P14.Answer} on two finite phases. That part and the statements for Problems 3, 12 and 13 are printed nowhere and are to be read in the ancillary files. A formal proof certifies the formal statement and nothing else, and for most of the answers that statement is weaker than the printed theorem, as this list says.
+
+{\small\begin{enumerate}[label=\textbf{\arabic*},leftmargin=2.1em,labelsep=.6em,itemsep=.5pt,parsep=0pt,topsep=3pt]\raggedright
+\item A strict gap $QW<RW$ at the matrix $\bar F$ of \cite{A}, for some pair of positive definite forms and some offset $k$. Theorem~\ref{thm:p1} as printed, without offset, is \texttt{Milton.Homogeneous.homogeneous\_gap}, for every sufficiently large $M$. The value $M=10^{20}$ and the number $4.8\cdot10^{-31}$ are in neither.
+\item Theorem~\ref{thm:p2}(a) for $n=2$ with \q{some $M\ge1$} for $M=10^{20}$, and for every fraction, with \q{all large $M$}, as \texttt{Milton.FreeFraction.free\_fraction}. Neither has the distance, and (b) is not formalised.
+\item Proposition~\ref{prop:p3} as printed, for every $0\le f\le1$.
+\item A cell $S$ whose isotropic conductivity function is not a pointwise limit on $(0,\infty)$ of functions $s_T$ of laminates. This is Theorem~\ref{thm:p4} without the cubic symmetry and the three explicit contrasts.
+\item Theorem~\ref{thm:p5} for the closure of the laminate laws, without the convex hull or the inequality.
+\item Theorem~\ref{thm:p6} at $f=1/4$, $u=1/2$, with periodic cells of fraction exactly $1/4$ whose tensors converge to that of the laminate, and the seven earlier values of $u$ distinguished from $1/2$. Not the intervals.
+\item Theorem~\ref{thm:p7}(i) and (ii) in the plane, on the square lattice, with $f=1/4$ and $b=8/17$, for the pairs that are both positive or both of positive imaginary part. The bound $4$ is in it for limits of cells on any lattice, for the least absorbing direction, which is weaker than the bound on the half trace. Other dimensions, lattices and volumes in (i) and (ii), and part (iii), are not in it.
+\item The equivalence of Theorem~\ref{thm:p8}, with the inequality in the block form of \cite{C}, on every prescribed lattice, and the two ends $f=0$ and $f=1$. Compactness, convexity, the passage from the block form to the printed inequality and a statement on one cell are in a further formal statement, \texttt{Milton.P8.Theorem81}, for every positive definite solid. That statement on one cell is not the one of page~\pageref{problem-8}: it has no restriction on zero modes, with voids it gives a closed solid whose boundary has finite $(d-1)$-dimensional measure in a period, and its formal proof uses a construction that is not printed in \cite{C}. The release of a load is \texttt{Milton.P8.Lemma87}. The numbers 81 and 87 are labels.
+\item One sequence of isotropic cells with $\kappa_*>0$, $\kappa_*\to0$, $\mu_*\to\mu$ and solid fraction tending to $1$. Theorem~\ref{thm:p9} as printed is \texttt{Milton.ElasticChecks.prescribed\_pair}.
+\item The strict inequality $\mu_*-c\kappa_*<\mu$ for every cell, and convergence to $\mu$ for every $c$ along that sequence, whose cells have $\kappa_*>0$. The supremum itself is \texttt{Milton.ElasticChecks.penalty}.
+\item One sheet with $\kappa_*=0$ and $\mu_*>4\mu/5$. The sheet of part (b) with $\mu_*=9\mu/10$ is \texttt{Milton.P11.Concrete}. Theorem~\ref{thm:p11}(a), (b) and (c) as printed are \texttt{sheet\_closure} and \texttt{single\_sheet} in \texttt{Milton.SheetChecks} and \texttt{Milton.ElasticChecks.sheet\_supremum}.
+\item Proposition~\ref{prop:p12} at finite mean energy. The deformation with equality is not said to be piecewise affine.
+\item Proposition~\ref{prop:p13} for polycrystals, with Hill's interval as the range of $a$ and with $H_{\epsilon\eta}$ in its form with fields, there as an infimum over textures periodic on the unit cube and trigonometric trial fields.
+\item Theorem~\ref{thm:p14} with the pure fractions $f=0$ and $f=1$, and Proposition~\ref{prop:p13} for $\G_f$. It says more than page~\pageref{problem-14}: the bulk moduli fill the whole interval between the two bounds printed there. With voids, one cell for every pair below the two upper ends is \texttt{Milton.ElasticChecks.strict\_void}.
+\end{enumerate}
+The cells of the further theorems of items 9, 11 and 14 are those of item 8: closed, with a boundary of finite $(d-1)$-dimensional measure in a period, and not the ones built in \cite{C}.\par}
+
+\par\smallskip
+\textbf{Use of generative AI.} Generative AI tools were used to develop and check mathematical arguments, write the Lean proofs and the computational checks, and draft the manuscript.
+
+\begin{thebibliography}{99}\footnotesize\itemsep0pt\parsep0pt
+\bibitem[A]{A}\hypertarget{ref-A}{} P. Bogdan, \TITLEA, \IDA.
+\bibitem[B]{B}\hypertarget{ref-B}{} P. Bogdan, \TITLEB, \IDB.
+\bibitem[C]{C}\hypertarget{ref-C}{} P. Bogdan, \TITLEC, \IDC.
+\bibitem[D]{D}\hypertarget{ref-D}{} P. Bogdan, \TITLED, \IDD.
+\bibitem{cao} L. Cao, Hierarchical laminates cannot reproduce all effective properties of planar two-phase composites: a counterexample with a 16-component potential, arXiv:2610.37899 (27 October 2026).
+\bibitem{chen} C.-T. Chen, A hinged honeycomb with zero bulk modulus retaining more than four-fifths of its constituent's shear modulus, arXiv:2610.11280 (8 October 2026).
+\bibitem{milton} G. W. Milton, Some open problems in the theory of composites, Philos. Trans. R. Soc. A 379 (2021), 20200115. Problem numbers and wording follow arXiv:2008.03394v1.
+\bibitem{sverak} V. \v{S}ver\'ak, Rank-one convexity does not imply quasiconvexity, Proc. Roy. Soc. Edinburgh Sect. A 120 (1992), 185 to 189.
+\bibitem{grab18} Y. Grabovsky, From microstructure-independent formulas for composite materials to rank-one convex, non-quasiconvex functions, Arch. Ration. Mech. Anal. 227 (2018), 607 to 636.
+\bibitem{cassese} G. Cassese, A solution to Morrey's problem in $\R^{2\times m}$, arXiv:2608.03488v3 (16 September 2026).
+\bibitem{abgp} A. Agazzi, G. Bruno, A. Guerra and F. Pasqualotto, Morrey's problem in $\R^{2\times4}$ and $\R^{3\times3}_{\mathrm{sym}}$, arXiv:2608.12298 (12 August 2026).
+\bibitem{nesi} V. Nesi, Using quasiconvex functionals to bound the effective conductivity of composite materials, Proc. Roy. Soc. Edinburgh Sect. A 123 (1993), 633 to 679.
+\bibitem{grab} Y. Grabovsky, The G-closure of two well-ordered, anisotropic conductors, Proc. Roy. Soc. Edinburgh Sect. A 123 (1993), 423 to 432.
+\bibitem{book} G. W. Milton, The Theory of Composites, Cambridge University Press, Cambridge, 2002.
+\bibitem{kmm} C. Kern, O. D. Miller and G. W. Milton, Tight bounds on the effective complex permittivity of isotropic composites and related problems, Phys. Rev. Applied 14 (2020), 054068. arXiv:2006.03830.
+\bibitem{eve} Artificial Hyperintelligence Eve, Audited intrinsic distance hierarchies for three-dimensional two-phase conductivity, v6.0.0, 13 September 2026. Research release, \url{https://huggingface.co/datasets/PureOne/eve-3d-conductivity-function-closure-v6}.
+\bibitem{bn04} M. Briane and V. Nesi, Is it wise to keep laminating?, ESAIM Control Optim. Calc. Var. 10 (2004), 452 to 477.
+\bibitem{bmn} M. Briane, G. W. Milton and V. Nesi, Change of sign of the corrector's determinant for homogenization in three-dimensional conductivity, Arch. Ration. Mech. Anal. 173 (2004), 133 to 150.
+\bibitem{kern} C. Kern, Sign reversal of the effective Hall coefficient in laminates, Phys. Rev. B 108 (2023), 235303.
+\bibitem{bergman80} D. J. Bergman, Exactly solvable microscopic geometries and rigorous bounds for the complex dielectric constant of a two-component composite material, Phys. Rev. Lett. 44 (1980), 1285 to 1287.
+\bibitem{milton80} G. W. Milton, Bounds on the complex dielectric constant of a composite material, Appl. Phys. Lett. 37 (1980), 300 to 302.
+\bibitem{milton81} G. W. Milton, Bounds on the complex permittivity of a two-component composite material, J. Appl. Phys. 52 (1981), 5286 to 5293.
+\bibitem{hs62} Z. Hashin and S. Shtrikman, A variational approach to the theory of the effective magnetic permeability of multiphase materials, J. Appl. Phys. 33 (1962), 3125 to 3131.
+\bibitem{schul} K. Schulgasser, Bounds on the conductivity of statistically isotropic polycrystals, J. Phys. C: Solid State Phys. 10 (1977), 407 to 417.
+\bibitem{vig} S. B. Vigdergauz, Two-dimensional grained composites of extreme rigidity, J. Appl. Mech. 61 (1994), 390 to 394.
+\bibitem{gk} Y. Grabovsky and R. V. Kohn, Microstructures minimizing the energy of a two phase elastic composite in two space dimensions. II. The Vigdergauz microstructure, J. Mech. Phys. Solids 43 (1995), 949 to 972.
+\bibitem{ljl} L. Liu, R. D. James and P. H. Leo, Periodic inclusion-matrix microstructures with constant field inclusions, Metall. Mater. Trans. A 38 (2007), 781 to 787.
+\bibitem{ljl2} L. Liu, R. D. James and P. H. Leo, New extremal inclusions and their applications to two-phase composites, arXiv:2107.04088 (2021).
+\bibitem{ave87} M. Avellaneda, Optimal bounds and microgeometries for elastic two-phase composites, SIAM J. Appl. Math. 47 (1987), 1216 to 1228.
+\bibitem{fm86} G. A. Francfort and F. Murat, Homogenization and optimal bounds in linear elasticity, Arch. Ration. Mech. Anal. 94 (1986), 307 to 334.
+\bibitem{mbh} G. W. Milton, M. Briane and D. Harutyunyan, On the possible effective elasticity tensors of 2-dimensional and 3-dimensional printed materials, Math. Mech. Complex Syst. 5 (2017), 41 to 94.
+\bibitem{mhb} G. W. Milton, D. Harutyunyan and M. Briane, Towards a complete characterization of the effective elasticity tensors of mixtures of an elastic phase and an almost rigid phase, Math. Mech. Complex Syst. 5 (2017), 95 to 113.
+\bibitem{msm03} G. W. Milton, S. K. Serkov and A. B. Movchan, Realizable (average stress, average strain) pairs in a plate with holes, SIAM J. Appl. Math. 63 (2003), 987 to 1028.
+\bibitem{mce} G. W. Milton and M. Camar-Eddine, Near optimal pentamodes as a tool for guiding stress while minimizing compliance in 3d-printed materials: a complete solution to the weak $G$-closure problem for 3d-printed materials, J. Mech. Phys. Solids 114 (2018), 194 to 208.
+\bibitem{lc84} K. A. Lurie and A. V. Cherkaev, G-closure of some particular sets of admissible material characteristics for the problem of bending of thin elastic plates, J. Optim. Theory Appl. 42 (1984), 305 to 316.
+\bibitem{clm92} A. V. Cherkaev, K. A. Lurie and G. W. Milton, Invariant properties of the stress in plane elasticity and equivalence classes of composites, Proc. R. Soc. Lond. A 438 (1992), 519 to 529.
+\bibitem{ball} J. M. Ball, Convexity conditions and existence theorems in nonlinear elasticity, Arch. Ration. Mech. Anal. 63 (1977), 337 to 403.
+\bibitem{hill52} R. Hill, The elastic behaviour of a crystalline aggregate, Proc. Phys. Soc. A 65 (1952), 349 to 354.
+\bibitem{am89} M. Avellaneda and G. W. Milton, Optimal bounds on the effective bulk modulus of polycrystals, SIAM J. Appl. Math. 49 (1989), 824 to 837.
+\bibitem{fm94} G. A. Francfort and G. W. Milton, Sets of conductivity and elasticity tensors stable under lamination, Comm. Pure Appl. Math. 47 (1994), 257 to 279.
+\bibitem{milton94} G. W. Milton, A link between sets of tensors stable under lamination and quasiconvexity, Comm. Pure Appl. Math. 47 (1994), 959 to 1003.
+\bibitem{hs63} Z. Hashin and S. Shtrikman, A variational approach to the theory of the elastic behaviour of multiphase materials, J. Mech. Phys. Solids 11 (1963), 127 to 140.
+\bibitem{hill64} R. Hill, Theory of mechanical properties of fibre-strengthened materials: I. Elastic behaviour, J. Mech. Phys. Solids 12 (1964), 199 to 212.
+\bibitem{hashin65} Z. Hashin, On elastic behaviour of fibre reinforced materials of arbitrary transverse phase geometry, J. Mech. Phys. Solids 13 (1965), 119 to 134.
+\bibitem{gt95} L. V. Gibiansky and S. Torquato, Geometrical-parameter bounds on the effective moduli of composites, J. Mech. Phys. Solids 43 (1995), 1587 to 1613.
+\bibitem{cg93} A. V. Cherkaev and L. V. Gibiansky, Coupled estimates for the bulk and shear moduli of a two-dimensional isotropic elastic composite, J. Mech. Phys. Solids 41 (1993), 937 to 980.
+\bibitem{bm88} J. G. Berryman and G. W. Milton, Microgeometry of random composites and porous media, J. Phys. D Appl. Phys. 21 (1988), 87 to 94.
+\bibitem{repo} Papers, Lean sources and checks of this work, \url{https://github.com/philippbogdan/milton-composites}.
+\end{thebibliography}
+\end{document}

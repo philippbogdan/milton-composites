@@ -1,0 +1,167 @@
+\section{Formal statements}\label{sec:formal}
+
+The answers to the five problems are stated in Lean 4 with Mathlib as the propositions printed or described below, and each has a proof there, \lean{Milton.P8.answer} to \lean{Milton.P11.answer} and \lean{Milton.P14.answer}, with no added axiom. Three further statements of the same project follow them: the release of one load, the single cell and the sheet with $9\mu/10$. They are proved there, also with no added axiom, as \lean{Milton.P8.lemma87}, inside \lean{Milton.P8.theorem81} and as \lean{Milton.P11.concrete}. Six more, which are described and not printed, state for a void phase the theorems on single cells, on suprema and on the closure of sheets. The sources are in the repository of this work, \url{https://github.com/philippbogdan/milton-composites}: the definitions in \lean{Milton/Defs}, the statements in \lean{Milton/Targets} and the proofs in \lean{Milton/P8} to \lean{Milton/P11} and \lean{Milton/P14}, with the files of the project that these import. The repository also holds the script that recomputes the numbers and identities printed in this paper. The Lean text is printed without its comments.
+
+\subsection{The setting}
+The statements rest on the following definitions, from the namespaces \lean{Milton.Elastic}, \lean{Milton.P8} and \lean{Milton.Porous}, and on further ones that are described in words after the statements. Here \lean{X d} is $\R^d$, \lean{Lattice d} is the group of its linear automorphisms, \lean{V d} is $\Sym(d)$ with the product $A:B$, \lean{Tensor d} is the space of linear maps of \lean{V d}, \lean{Field d} is the space of maps from \lean{X d} to \lean{V d}, and \lean{quad D F} is $F:DF$. Further, \lean{isotropic D} followed by $\kappa$ and $\mu$ says that \lean{D} is self-adjoint with $F:DF=2\mu|F|^2+(\kappa-2\mu/d)(\tr F)^2$, \lean{dimOK d} that $d$ is $2$ or $3$, and \lean{material p C} is $C$ with void and $C^{-1}$ with a rigid phase. A cell is a lattice and a periodic set that is measurable up to a null set. A periodic displacement in $H^1$ is a pair of periodic functions in $L^2$, a displacement \lean{w} and its weak gradient \lean{G}. A strain is $F+e(w)$ for such a pair, and a stress is a field in $L^2$ orthogonal to all $e(w)$. The response is the infimum \eqref{eq:response}, as a greatest lower bound that need not be attained, with the same tensor for every load. So the Lean \lean{response} is the response of this paper, for every measurable solid.
+
+{\small
+\begin{Verbatim}[formatcom=\leanfont,baselinestretch=0.92,codes={\catcode"1D4DD=\active\catcode"27EA=\active\catcode"27EB=\active},defineactive=\LeanActive]
+def periodic (L : Lattice d) {α : Type*} (z : X d → α) : Prop :=
+  ∀ (n : Fin d → ℤ) (x : X d), z (x + L (fun i => ↑(n i))) = z x
+
+def periodMeasure (L : Lattice d) : Measure (X d) :=
+  Measure.map L (volume.restrict (Icc (0 : X d) (fun _ => (1 : ℝ))))
+
+structure Cell (d : ℕ) where
+  lattice : Lattice d
+  solid : Set (X d)
+  measurable : NullMeasurableSet solid (periodMeasure lattice)
+  repeats : periodic lattice (fun x => x ∈ solid)
+
+def Cell.avg (c : Cell d) := periodMeasure c.lattice
+def Cell.frac (c : Cell d) : ℝ := c.avg.real c.solid
+
+def weakGradient (c : Cell d) (w : X d → X d) (G : X d → Array₂ d) : Prop :=
+  periodic c.lattice w ∧ periodic c.lattice G ∧
+  MemLp w 2 c.avg ∧ MemLp G 2 c.avg ∧
+  ∀ (φ : X d → ℝ), ContDiff ℝ ∞ φ → periodic c.lattice φ →
+    ∀ i j, (∫ x, G x i j * φ x ∂c.avg) =
+      -(∫ x, w x i * fderiv ℝ φ x (Pi.single j 1) ∂c.avg)
+
+def atMean (c : Cell d) (F : V d) (z : Field d) : Prop :=
+  periodic c.lattice z ∧ MemLp z 2 c.avg ∧ (∫ x, z x ∂c.avg) = F
+
+def strain (c : Cell d) (F : V d) (z : Field d) : Prop :=
+  atMean c F z ∧ ∃ w G, weakGradient c w G ∧
+    ∀ᵐ x ∂c.avg, z x = F + sym (G x)
+
+def stress (c : Cell d) (H : V d) (y : Field d) : Prop :=
+  atMean c H y ∧ ∀ w G, weakGradient c w G →
+    (∫ x, ⟪sym (G x), y x⟫_ℝ ∂c.avg) = 0
+
+def primal (c : Cell d) (p : Phase) (F : V d) (z : Field d) : Prop :=
+  match p with
+  | .void => strain c F z
+  | .rigid => stress c F z
+
+def energy (c : Cell d) (D : Tensor d) (z : Field d) : ℝ :=
+  ∫ x in c.solid, quad D (z x) ∂c.avg
+
+def response (c : Cell d) (p : Phase) (D T : Tensor d) : Prop :=
+  selfAdj T ∧ ∀ F, IsGLB {r | ∃ z, primal c p F z ∧ r = energy c D z} (quad T F)
+
+def cellTensors (p : Phase) (D : Tensor d) (f : ℝ) : Set (Tensor d) :=
+  {T | ∃ c : Cell d, c.frac = f ∧ response c p D T}
+
+def exactClosure (p : Phase) (D : Tensor d) (f : ℝ) : Set (Tensor d) :=
+  closure (cellTensors p D f)
+
+def fixedClosure (p : Phase) (D : Tensor d) (f : ℝ) (L : Lattice d) : Set (Tensor d) :=
+  closure {T | ∃ c : Cell d, c.lattice = L ∧ c.frac = f ∧ response c p D T}
+
+def pair (c : Cell d) (D : Tensor d) (K M : ℝ) : Prop :=
+  ∃ T, response c .void D T ∧ isotropic T K M
+
+def incompressible (c : Cell 2) (μ K M : ℝ) : Prop :=
+  ∃ T : Tensor 2, isotropic T K M ∧
+    ∀ F, IsGLB {r : ℝ | ∃ z : Field 2, strain c F z ∧
+      (∀ᵐ x ∂c.avg, x ∈ c.solid → trace (z x) = 0) ∧
+      r = ∫ x in c.solid, 2 * μ * ⟪z x, z x⟫_ℝ ∂c.avg} (quad T F)
+\end{Verbatim}
+}
+
+\subsection{The statements}
+The named statements carry their namespace in the name. The auxiliary \lean{tensorTest}, \lean{endpoints}, \lean{short} and \lean{strictConclusion} belong to \lean{Milton.P8} and \lean{corner} to \lean{Milton.Porous}.
+
+{\small
+\begin{Verbatim}[formatcom=\leanfont,baselinestretch=0.92,codes={\catcode"1D4DD=\active\catcode"27EA=\active\catcode"27EB=\active},defineactive=\LeanActive]
+def tensorTest (p : Phase) (D : Tensor d) (f : ℝ) : Prop :=
+  (∀ T, T ∈ exactClosure p D f ↔ test p D f T) ∧
+  (∀ L, fixedClosure p D f L = exactClosure p D f)
+
+def endpoints (p : Phase) (D : Tensor d) : Prop :=
+  cellTensors p D 0 = {0} ∧ cellTensors p D 1 = {D} ∧
+  ∀ L, fixedClosure p D 0 L = {0} ∧ fixedClosure p D 1 L = {D}
+
+def Milton.P8.Answer : Prop :=
+  ∀ d : ℕ, dimOK d → ∀ (κ μ : ℝ), 0 < κ → 0 < μ →
+    ∀ C : Tensor d, isotropic C κ μ → ∀ p : Phase,
+      let D := material p C
+      endpoints p D ∧ ∀ f : ℝ, 0 < f → f < 1 → tensorTest p D f
+
+def corner (D : Tensor d) (μ : ℝ) (c : ℕ → Cell d) (K M : ℕ → ℝ) : Prop :=
+  (∀ n, 0 < (c n).frac ∧ (c n).frac < 1 ∧
+    pair (c n) D (K n) (M n) ∧ 0 < K n ∧ 0 < M n ∧ M n < μ) ∧
+  Tendsto (fun n => (c n).frac) atTop (𝓝 1) ∧
+  Tendsto K atTop (𝓝 0) ∧ Tendsto M atTop (𝓝 μ)
+
+def Milton.P9.Answer : Prop :=
+  ∀ d : ℕ, (d = 2 ∨ d = 3) → ∀ κ μ : ℝ, 0 < κ → 0 < μ →
+    ∃ D : Tensor d, pd D ∧ isotropic D κ μ ∧
+      ∃ c K M, corner D μ c K M
+
+def Milton.P10.Answer : Prop :=
+  ∀ d : ℕ, (d = 2 ∨ d = 3) → ∀ κ μ : ℝ, 0 < κ → 0 < μ →
+    (∀ D : Tensor d, pd D → isotropic D κ μ →
+      ∀ (s : Cell d) (k m : ℝ), pair s D k m →
+        ∀ p : ℝ, 0 < p → m - p * k < μ) ∧
+    (∃ D : Tensor d, pd D ∧ isotropic D κ μ ∧
+      ∃ c K M, corner D μ c K M ∧ ∀ p : ℝ, 0 < p →
+        Tendsto (fun n => M n - p * K n) atTop (𝓝 μ))
+
+def Milton.P11.Answer : Prop :=
+  ∀ μ : ℝ, 0 < μ →
+    ∃ (c : Cell 2) (M : ℝ), 0 < c.frac ∧ c.frac < 1 ∧
+      4 * μ / 5 < M ∧ incompressible c μ 0 M
+
+def Milton.P14.Extreme : Prop :=
+  ∀ d : ℕ, (d = 2 ∨ d = 3) → ∀ κ μ : ℝ, 0 < κ → 0 < μ →
+    ∃ C S : Tensor d, inverses C S ∧ isotropic C κ μ ∧
+    (∀ x y, singularPair .void C 0 x y ↔ x = 0 ∧ y = 0) ∧
+    (∀ x y, singularPair .rigid S 0 x y ↔ x = 0 ∧ y = 0) ∧
+    (∀ x y, singularPair .void C 1 x y ↔ x = d * κ ∧ y = 2 * μ) ∧
+    (∀ x y, singularPair .rigid S 1 x y ↔ x = (d * κ)⁻¹ ∧ y = (2 * μ)⁻¹) ∧
+    ∀ f ∈ Ioo (0 : ℝ) 1,
+      let b := bulkShift d μ
+      let s := shearShift d κ μ
+      (∀ x y, singularPair .void C f x y ↔
+        x ∈ Icc 0 (d * f * κ * b / (b + (1 - f) * κ)) ∧
+        y ∈ Icc 0 (2 * f * μ * s / (s + (1 - f) * μ))) ∧
+      (∀ x y, singularPair .rigid S f x y ↔
+        x ∈ Icc 0 (f / (d * (κ + (1 - f) * b))) ∧
+        y ∈ Icc 0 (f / (2 * (μ + (1 - f) * s))))
+
+def short (A : Tensor d) (e : V d) : Tensor d :=
+  A - (1 / quad A e) • InnerProductSpace.rankOne ℝ (A e) (A e)
+
+def Milton.P8.Lemma87 : Prop :=
+  ∀ d : ℕ, dimOK d → ∀ C : Tensor d, pd C → ∀ p : Phase,
+    let D := material p C
+    ∀ (f : ℝ) (A : Tensor d), pd A → A ∈ joint p D f →
+      ∀ e : V d, ‖e‖ = 1 → short A e ∈ joint p D f
+
+def strictConclusion (p : Phase) (D : Tensor d) (f : ℝ) : Prop :=
+  ∀ T, strictBound p D f T → ∃ c : Cell d,
+    c.frac = f ∧ response c p D T ∧ (p = .void → finiteInterface c)
+
+def Milton.P11.Concrete : Prop :=
+  ∀ μ : ℝ, 0 < μ →
+    (4 * μ / 5 < 9 * μ / 10) ∧
+    ∃ c : Cell 2, c.frac = 19 / 20 ∧ incompressible c μ 0 (9 * μ / 10)
+\end{Verbatim}
+}
+
+What they cover, against the theorems of this paper:
+\begin{itemize}
+\item \lean{Milton.P8.Answer} is Theorem~\ref{thm:closure} for both phases in the plane and in space: the closure at the exact fraction equals the test, on every prescribed lattice, and the pure fractions. Here \lean{test} is \eqref{eq:lmi} together with $T\succeq0$. Compactness and convexity, the restriction to cubical inclusions and Theorem~\ref{thm:onecell} are not in this statement.
+\item \lean{Milton.P14.Extreme} is the closure part of Theorem~\ref{thm:rect}, with the pure fractions of Theorem~\ref{thm:closure}, in the eigenvalues $x=d\kappa_*$, $y=2\mu_*$ of the stiffness with void and of their reciprocals with a rigid phase. Here \lean{inverses C S} says that $C$ and $S$ are positive definite and inverse to each other, \lean{singularPair p D f x y} that some tensor of \lean{exactClosure p D f} is isotropic with the eigenvalues $x$ on $I$ and $y$ on trace-free matrices, and \lean{bulkShift} and \lean{shearShift} are $b$ and $s$. Of these, \lean{singularPair} is defined in \lean{Milton.P14} and the other three in \lean{Milton.Bounds}. The statement \lean{Milton.P14.Answer} is \lean{Extreme} together with a statement on two finite phases. That statement gives the interval of the bulk modulus explicitly and describes the shear moduli at each bulk modulus by variational problems, without explicit bounds. It is not a subject of this paper.
+\item \lean{Milton.P9.Answer} and \lean{Milton.P10.Answer} give one sequence of isotropic cells with positive bulk moduli tending to zero, shear moduli tending to $\mu$ and fractions tending to one, the strict inequality for every cell and the convergence of $\mu_*-c\kappa_*$ along that sequence for every $c$. Theorem~\ref{thm:p9} contains this. Its cells with $\kappa_*=0$ and its prescribed pairs are not in these statements. They are in those of the last item.
+\item \lean{Milton.P11.Answer} gives one sheet with $\kappa_*=0$ and $\mu_*>4\mu/5$ for the energy \eqref{eq:Qinf}, which is \lean{incompressible}. Theorem~\ref{thm:p11} contains this. \lean{Milton.P11.Concrete} is the sheet of Theorem~\ref{thm:p11}(b) with $f=19/20$, $\kappa_*=0$ and $\mu_*=9\mu/10$. The interval and the supremum are in neither statement. They are in those of the last item.
+\item \lean{Milton.P8.Lemma87} is Lemma~\ref{lem:release}, for every positive definite solid. Here \lean{joint} is $\cP_f$ and \lean{short A e} is $A_e$.
+\item \lean{strictConclusion} is one part of \lean{Milton.P8.Theorem81}, which states it for every positive definite solid, both phases and every $0<f<1$, together with the test, compactness, convexity and the laminates of Lemma~\ref{lem:upper}. Here \lean{strictBound} is $T\succeq0$ with $T\prec B_f(\Pi)$ for some $\Pi\in\cM$. This is Theorem~\ref{thm:onecell} without the restriction to one zero mode. With void it adds that the solid is closed and that its boundary has finite $(d-1)$-dimensional measure in a period. For a tensor with zero modes this cannot be the cell of Section~\ref{sec:onecell}, in which a bundle of fibres has a boundary of positive volume. The formal proof builds such cells in another way, with bars whose joints are made of infinitely many pieces of finite total boundary, and that construction is not in this paper. The prescribed lattice and the cubes of Theorem~\ref{thm:onecell} are not in the statement.
+\item Six further theorems of the project, in the file \lean{Milton/Further/ElasticChecks.lean}, state for a void phase what this paper prints, and are proved with no added axiom. In the namespace \lean{Milton.ElasticChecks}, \lean{strict\_void} is the sentence of Theorem~\ref{thm:rect} on one cell with void, \lean{prescribed\_pair} and \lean{penalty} are the first sentences of Theorem~\ref{thm:p9}(b) and (c), and \lean{sheet\_supremum} is Theorem~\ref{thm:p11}(c). In \lean{Milton.SheetChecks}, \lean{sheet\_closure} is Theorem~\ref{thm:p11}(a), with limits for pointwise convergence of $Q_\infty$ on $\Sym(2)$, and \lean{single\_sheet} is Theorem~\ref{thm:p11}(b). The sheet of fraction $19/20$ is the case $f=19/20$, $K=0$, $M=9\mu/10$ of \lean{single\_sheet}, and is also stated on its own as \lean{Milton.P11.Concrete}. The three statements on one cell admit $\mu_*=0$ as well, prescribe no lattice, and add that the solid is closed and that its boundary has finite $(d-1)$-dimensional measure in a period, also when $\kappa_*=0$. Their cells are those of the formal construction of the previous item, not the cells with fibres of this paper, and by Proposition~\ref{prop:lip}, for the sheets by its proof, they cannot be Lipschitz when $\kappa_*=0$ and $\mu_*>0$. The cubes of Theorem~\ref{thm:p9}(b) and the rigid phase are not in these statements.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Use of generative AI.} Generative AI tools were used to develop and check mathematical arguments, write the Lean proofs and the computational checks, and draft the manuscript.

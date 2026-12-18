@@ -1,0 +1,1507 @@
+\input{face}
+\input{questions}
+\usepackage{newunicodechar}
+\usepackage{upquote}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\hypersetup{pdfauthor={Philipp Bogdan},pdftitle={A periodic composite whose conductivity function no laminate approaches},pdfdisplaydoctitle=true}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\cof}{cof}
+\DeclareMathOperator{\skw}{skew}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dv}{div}
+\DeclareMathOperator{\spn}{span}
+\renewcommand{\Re}{\operatorname{Re}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tt}{\mathbb T^3}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\avx}[1]{\langle #1\rangle_{\chi}}
+\newcommand{\avv}[2]{\langle #1\rangle_{#2}}
+\newcommand{\avs}[1]{\langle\!\langle #1\rangle\!\rangle}
+\newcommand{\Bs}{\mathcal B}
+\newcommand{\Gs}{\mathcal G}
+\newcommand{\Ks}{\mathcal K}
+\newcommand{\Ls}{\mathcal L}
+\newcommand{\Hs}{\mathcal H}
+\newcommand{\Tc}{\mathcal T}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\step}[1]{\par\smallskip\noindent\textit{#1}\enspace}
+\newunicodechar{ℕ}{\ensuremath{\mathbb N}}
+\newunicodechar{ℝ}{\ensuremath{\mathbb R}}
+\newunicodechar{ℂ}{\ensuremath{\mathbb C}}
+\newunicodechar{ℤ}{\ensuremath{\mathbb Z}}
+\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{θ}{\ensuremath{\theta}}
+\newunicodechar{∑}{\ensuremath{\Sigma}}
+\newunicodechar{∧}{\ensuremath{\land}}
+\newunicodechar{∃}{\ensuremath{\exists}}
+\newunicodechar{∀}{\ensuremath{\forall}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{∉}{\ensuremath{\notin}}
+\newunicodechar{∫}{\ensuremath{\smallint}}
+\newunicodechar{•}{\ensuremath{\bullet}}
+\newunicodechar{ᗮ}{\ensuremath{^{\perp}}}
+\newunicodechar{ᵐ}{\ensuremath{^{\mathrm m}}}
+\begin{document}
+\Face{A periodic composite whose conductivity function no laminate approaches}{December 2026}
+\textbf{Abstract.}
+Milton asked whether every conductivity function $\sigma_*(\sigma)$ of a three-dimensional isotropic
+composite of two isotropic phases is achieved by multiple-rank laminates, and if so whether laminates
+in mutually orthogonal directions suffice. They do not. There is a periodic cell with cubic
+symmetry, isotropic at every contrast, and there are three contrasts such that every laminate of the
+two phases, of any rank, any layering directions and any volume fractions, isotropic or not, misses
+the conductivity of the cell at one or more of the three by a fixed positive amount, measured in one
+third of the trace. In the cell the phase of conductivity $1$
+has a small volume fraction $b$. Against laminates with the same volume fractions the two contrasts
+$1+1/b$ and $1+2/b$ are enough. The reason is that the three electric fields in a layer of a
+laminate never become linearly dependent, at any contrast off the negative axis. As $b\to0$ the two
+conductivities measure a signed area of the field. In a laminate the negative part of this area
+vanishes in the limit, unless the two conductivities separate the laminate from the cell outright,
+and the cell keeps a negative area.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{figures/hero-lens/fig.pdf}
+\caption{The conductivities at the two contrasts of the composites in which the phase of conductivity
+$1$ has volume fraction $b$. All of them lie in the lens. The glass magnifies a point of its upper
+edge by the order of $1/b$: for small $b$ none of the laminates among them lies in the stippled
+margin, and the cell does. The position of the cell in the margin is not to scale.}\label{fig:lens}
+\end{figure}
+
+\section{The question and the answer}\label{sec:intro}
+\Milton{4}
+The numbering and the wording are those of the arXiv version of Milton's list \cite{milton}. Where each
+of its fourteen problems stands is set out in \cite{b26}.
+In two dimensions every conductivity function of a composite of two isotropic phases is approximated
+arbitrarily well by that of a laminate \cite{milton86}, \cite[Section~18.5]{book}.
+
+Throughout, the two phases have conductivities $\sigma$ and $1$. The conductivity function of a
+composite is its effective tensor $K(\sigma)$ as a function of $\sigma$, the region occupied by each
+phase being the same at every $\sigma$. A \emph{laminate} is a multiple-rank laminate
+of the two phases in the limit of separated scales, of any finite rank, with any layering directions
+and any proportions (Section~\ref{sec:fields}). Its tensor $K_\Ls(\sigma)$ need not be isotropic.
+We compare through $\sigma_\Ls(\sigma)=\tr K_\Ls(\sigma)/3$, which is the conductivity when the
+laminate is isotropic. A \emph{cell} is a measurable set $S\subset\Tt=\R^3/\Z^3$, repeated
+periodically. It is \emph{cubic} if it is invariant under the $48$ signed permutations of the
+coordinates, and then $K_S(\sigma)=\sigma_*(\sigma)I$ for every $\sigma>0$.
+
+\begin{theorem}\label{thm:main}
+There are a cubic cell $S\subset\Tt$ with $0<|S|<1$, three contrasts
+$\sigma_0,\sigma_1,\sigma_2>1$ and $\eps>0$ such that, $\sigma_*$ being the conductivity function
+of $S$, every laminate $\Ls$ of the phases $\sigma$ and $1$ has
+\[
+   \max_{i=0,1,2}\ \bigl|\sigma_\Ls(\sigma_i)-\sigma_*(\sigma_i)\bigr|\ \ge\ \eps .
+\]
+\end{theorem}
+
+So $\sigma_*$ is not a pointwise limit on $(0,\infty)$ of conductivity functions of laminates. The
+laminates of Theorem~\ref{thm:main} include the isotropic ones of the question, and those that use
+only mutually orthogonal directions, so both parts of the question are answered in the negative. One
+may take $\sigma_1=1+1/b$ and $\sigma_2=1+2/b$ with $b=1-|S|$, and $\sigma_0$ close to $1$.
+Section~\ref{sec:free} gives $\sigma_0$ and $\eps$ in terms of $b$ and of the gap $\eta$ of
+Theorem~\ref{thm:cell} below.
+
+\smallskip
+\textbf{The test.} Take a composite, laminate or cell, in which the phase $\sigma$ has volume
+fraction $f=1-b$. From its conductivities at the two contrasts $1+1/b$ and $1+2/b$ form
+\begin{equation}\label{eq:score}
+  M_c=\frac{b\,\bigl(\sigma_*(1+c/b)-1\bigr)}{c\,(1-b)}\quad(c=1,2),\qquad
+  \Bs_t=\frac{1-6(1+t)^2(1-M_1)+\tfrac32(1+2t)^2(1-M_2)}{b},
+\end{equation}
+where $t$ is a parameter and $\sigma_*$ stands for $\sigma_\Ls$ in the case of a laminate. Thus
+$\Bs_t$ is an affine function of the two conductivities. Its coefficients are those of a partial
+fraction (Lemma~\ref{lem:score}). Every composite has $\Bs_t\ge0$, and $\Bs_t=0$ is a line tangent
+to the region that the integral representation of $\sigma_*$ allows for the pair
+(Section~\ref{sec:test}, Figure~\ref{fig:lens}). Put
+\[
+   L(t)=(3t-1)(1-2t),
+\]
+which is positive for $\tfrac13<t<\tfrac12$.
+
+\begin{theorem}[Laminates]\label{thm:laminates}
+Let $\tfrac13<t<\tfrac12$ and $\delta>0$. There is $b_0>0$ such that every laminate in which the phase
+$\sigma$ has volume fraction $1-b$, with $0<b<b_0$, satisfies $\Bs_t\ge L(t)-\delta$.
+\end{theorem}
+
+\begin{theorem}[A cell]\label{thm:cell}
+There are $t\in(\tfrac13,\tfrac12)$ and $\eta>0$, and cubic cells $S$ with $b=1-|S|$ arbitrarily small,
+such that $\Bs_t\le L(t)-\eta$.
+\end{theorem}
+
+Theorems~\ref{thm:laminates} and~\ref{thm:cell} separate one cell from all laminates of its own
+volume fraction by an affine inequality in two conductivities. The constant $L(t)$ cannot be
+improved in Theorem~\ref{thm:laminates}: for every $t$ there are laminates with
+$\Bs_t\to L(t)$ as $b\to0$ (Section~\ref{sec:select}). The cell of Theorem~\ref{thm:cell} is not
+explicit. Its geometry comes from a solution of a nonlinear equation given by the theorem of Cauchy
+and Kowalevski, and we have no numerical value for $\eta$. A third contrast near $1$ determines the
+volume fraction up to a small error, and Section~\ref{sec:free} uses it, with one correcting layer, to
+free the fractions and prove Theorem~\ref{thm:main}.
+
+\smallskip
+\textbf{Why laminates fail.} Apply the three unit fields and collect the local fields as the columns
+of a matrix $E$. Across an interface of a laminate the tangential field is continuous, so the passage
+from a layer to a sublayer multiplies $E$ by $I+n\,l^T$, with $n$ the normal. The determinant of
+this factor is a ratio of normal conductivities. Hence $\det E\ne0$ in every layer, for every $\sigma$
+off the negative axis (Lemma~\ref{lem:orient}). For $\sigma>0$ this is the positivity of the
+determinant in laminates, due to Briane and Nesi \cite{bn}. Now let the phase $1$ be dilute, of
+fraction $b$, at contrast $1+\xi/b$, in a laminate with $\Bs_t\le1$. A laminate
+with $\Bs_t>1$ needs no argument, since $L(t)<1$. In the conducting phase $(1+\xi t)E$ is then close in mean square to $I+\xi Y$ for
+the single real matrix field $Y=(1+t)E_{1/b}-I$, where $E_{1/b}$ is the field matrix at $\xi=1$.
+Write $e_2(Y)=\tr\cof Y$, the sum of the principal $2\times2$ minors, a sum of three signed areas.
+A real matrix with $e_2(Y)<0$ has an eigenvalue with negative real part, and then $I+\xi Y$ is
+singular at some $\xi$ in the right half-plane, which the determinant forbids. So in such a laminate the
+mean of $e_2(Y)$ over the conducting phase cannot be negative in the limit. The difficulty is that
+a laminate may carry very large fields on very rare layers, where the comparison of $(1+\xi t)E$
+with $I+\xi Y$ is lost. Section~\ref{sec:large} shows, uniformly in the rank, the directions and
+the proportions, that signed area cannot concentrate there. The identity
+$|Y|^2+2e_2(Y)=(\tr Y)^2+2|\skw Y|^2$ and the vanishing mean of the minors of a gradient then turn
+the sign of the area into $\Bs_t\ge L(t)$. In a periodic cell the fields are not tied to interfaces
+in this way. The cell of Theorem~\ref{thm:cell} approximates a field of laminates of bounded rank, modulated
+periodically and homogenised once more. At contrast $1+c/b$ its macroscopic field is, to leading
+order, $(I+ct\,G)/(1+ct)$ with $G=I+D^2\psi$ for a periodic potential $\psi$, and $G$ has a negative
+eigenvalue on part of the cell. There, in the conducting phase of some of the laminates, the matrix that plays the part of $Y$ is
+$t\,\diag(g_1,g_2,0)$ with $g_1<0<g_2$. It turns the square of two applied
+fields over (Figure~\ref{fig:square}), and the two conductivities of the cell give $\Bs_t=L(t)$ plus
+twice a negative mean area, up to $O(b)$ (Section~\ref{sec:cell}).
+
+\begin{figure}[h!]
+\centering
+\includegraphics{figures/square/fig.pdf}
+\caption{The matrix $\diag(g_1,g_2,0)$ with $g_1<0<g_2$ turns the unit square of the applied fields
+$e_1,e_2$ over, to signed area $g_1g_2<0$. Drawn for $g_1=-\frac34$, $g_2=1$.}\label{fig:square}
+\end{figure}
+
+\smallskip
+\textbf{Where three dimensions enter.} They are used in the construction of the potential $\psi$
+and, as far as we see, nowhere else. In Lemma~\ref{lem:potential} the entry of $\cof D^2\psi$ in the
+direction of the negative eigenvalue is the product of the other two eigenvalues, and the set where
+$G$ has a negative eigenvalue is a neighbourhood of a strict maximum of that product. In the plane
+the corresponding entry is a single eigenvalue. No cell can be separated from the laminates there, since in the
+plane laminates approach the conductivity function of every composite of two isotropic phases \cite{milton86}. This agrees with the work of
+Alessandrini and Nesi \cite{an}, by which in the plane the field matrix of a periodic conductor at
+real contrast has positive determinant almost everywhere.
+
+\smallskip
+\textbf{Earlier work.} Milton thought it quite likely that in three dimensions there are two-phase
+geometries for which the $G$-closure and its lamination closure differ, and proposed conductivity in
+a small magnetic field as a candidate \cite[Remark~2.4 of the arXiv version]{milton}. He pointed to the positive determinant in laminates
+\cite{bn}, to periodic cells of interlinked rings in which the determinant changes sign \cite{bmn},
+and to the sign of $\tr\cof E$, to which the sign of the effective Hall coefficient is related, as a
+quantity that might separate the two classes. Kern has since found two-phase laminates, numerically, in which the
+Hall coefficient is reversed \cite{kern}, so that sign alone does not separate them. What does is
+the determinant itself, used at complex contrast and in the dilute limit. The representation of
+$\sigma_*(\sigma)$ by a positive measure, on which the test rests, goes back to Bergman, Milton,
+and Golden and Papanicolaou \cite{bergman,milton81,gp}.
+
+Section~\ref{sec:fields} fixes the fields and proves the orientation lemma. Section~\ref{sec:test}
+explains the test. Section~\ref{sec:lam} proves Theorem~\ref{thm:laminates}, Section~\ref{sec:cell}
+proves Theorem~\ref{thm:cell} and Section~\ref{sec:free} proves Theorem~\ref{thm:main}.
+Section~\ref{sec:lean} states what has been checked formally. We write $|A|$ for the
+Frobenius norm of a matrix, $A:B=\tr(A^TB)$, and $x^-=\max(-x,0)$.
+
+\section{Fields in a laminate and in a cell}\label{sec:fields}
+Let $\Omega$ be a probability space with mean $\av{\cdot}$, and let $\Gs$ be a closed subspace of
+$L^2(\Omega;\R^3)$ whose elements have mean zero. We call them \emph{gradients}. Let $\Gamma$ be the
+orthogonal projection onto $\Gs$, extended to complex fields, and to matrix fields column by column.
+A field $j$ with $\Gamma j=0$ is \emph{solenoidal}. Constants are solenoidal. For complex fields all
+inner products and squared norms are Hermitian. Two cases occur.
+
+\emph{The cell.} $\Omega=\Tt$ with Lebesgue measure and $\Gs=\{\nabla u:\ u\in H^1(\Tt)\}$.
+
+\emph{The laminate.} A laminate $\Ls$ is a finite binary tree. Each leaf carries one of the two
+phases. Each fork $v$ carries a unit normal $n_v\in\R^3$ and proportions $\theta_v$ and
+$1-\theta_v$ in $(0,1)$ for its two children. $\Omega$ is the set of leaves, the weight of a leaf
+being the product of the proportions along its path from the root. Its \emph{rank} is the depth of
+the tree. For a fork $v$ let $\varphi_v$ be the function on $\Omega$ that is constant on the leaves
+below each child of $v$, vanishes on the leaves not below $v$, is positive below the first child, and has $\av{\varphi_v}=0$ and
+$\av{\varphi_v^2}=1$. Together with the constant $1$ the $\varphi_v$ form an orthonormal basis of
+the functions on $\Omega$. We set
+\[
+    \Gs=\spn\{\varphi_v\,n_v:\ v\ \text{a fork}\}.
+\]
+So a matrix field has its columns in $\Gs$ exactly when its mean is zero and, at every fork $v$, its
+means over the two children differ by $n_v\,l^T$ for some vector $l$. This is the continuity of the
+tangential field across the layers.
+
+In both cases, for every real function $u\in L^2(\Omega)$,
+\begin{equation}\label{eq:trace}
+   \Gamma(uI)\ \text{is symmetric and}\quad \tr\Gamma(uI)=u-\av{u}.
+\end{equation}
+In the cell $\Gamma$ is the Fourier multiplier $k\otimes k/|k|^2$. In the laminate
+$\Gamma(uI)=\sum_v\av{\varphi_vu}\,\varphi_v\,n_v\otimes n_v$ and $\sum_v\av{\varphi_vu}\varphi_v=u-\av u$.
+
+Let $\chi$ be the indicator of the phase $\sigma$, let $f=\av\chi$ and write $\sigma=1+h$.
+
+\begin{lemma}[The field matrix]\label{lem:field}
+Let $\sigma=1+h\in\C\setminus(-\infty,0]$. There is a unique matrix field $E_h$ with the columns of
+$E_h-I$ in $\Gs$ and with solenoidal current $(1+h\chi)E_h$. It satisfies
+\begin{equation}\label{eq:proj}
+   E_h=I-h\,\Gamma(\chi E_h)=I-h(1+h\,\Gamma\chi\Gamma)^{-1}W,\qquad W=\Gamma(\chi I).
+\end{equation}
+The effective tensor $K(\sigma)=\av{(1+h\chi)E_h}=I+h\av{\chi E_h}$ is symmetric and analytic in
+$\sigma$, and for every $v\in\C^3$
+\begin{equation}\label{eq:energy}
+   \bar v^TK(\sigma)v=\av{(1-\chi)|E_hv|^2}+\sigma\av{\chi|E_hv|^2}.
+\end{equation}
+For a constant matrix $F$, the field $E_hF$ is the only matrix field $E$ with the columns of $E-F$
+in $\Gs$ and with solenoidal current $(1+h\chi)E$.
+For $\sigma>0$ and real $v$ we have $v\cdot K(\sigma)v=\min\{\av{(1+h\chi)|e|^2}:\ e-v\in\Gs\}$.
+\end{lemma}
+\begin{proof}
+Write $E_h=I+g$ with the columns of $g$ in $\Gs$. The current is solenoidal exactly when
+$g+h\Gamma(\chi g)+h\Gamma(\chi I)=0$, that is $(1+h\,\Gamma\chi\Gamma)g=-hW$ on $\Gs$. The operator
+$\Gamma\chi\Gamma$ is self-adjoint on $\Gs$ and lies between $0$ and $1$, so $1+h\,\Gamma\chi\Gamma$ is invertible unless $-1/h\in[0,1]$, which
+is excluded. This gives existence, uniqueness, \eqref{eq:proj} and analyticity, and the same with $I$ replaced
+by $F$. Let $e=E_hv$ and
+$j=(1+h\chi)e$. Since $e-v$ is a gradient and $j$ is solenoidal, $\av{\bar e^Tj}=\bar v^T\av j
+=\bar v^TK(\sigma)v$, which is \eqref{eq:energy}. The same computation without conjugation
+gives $u^TK(\sigma)v=\av{(1+h\chi)(E_hu)^T(E_hv)}$, so $K$ is symmetric. For $\sigma>0$ the
+equations are the Euler equations of the stated convex minimum problem.
+\end{proof}
+
+In the cell this is the usual cell problem. In the laminate it is the multiple-rank laminate in the
+limit of separated scales \cite[Chapter~9]{book}: the next lemma shows that the tensor obeys the
+lamination formula at every fork.
+
+\begin{lemma}[A fork]\label{lem:fork}
+Let the root of a laminate have normal $n$ and proportions $\theta$, $1-\theta$, and let its two
+subtrees $\Ls_1,\Ls_2$ have tensors $K_1,K_2$ and field matrices $E^{(1)}_h,E^{(2)}_h$. Let
+$\sigma\in\C\setminus(-\infty,0]$. There is $z\in\C^3$ such that, with
+$F_1=I+(1-\theta)\,n\,z^T$ and $F_2=I-\theta\,n\,z^T$,
+\begin{enumerate}\itemsep0pt
+\item[\textup{(i)}] $E_h=E^{(i)}_hF_i$ on the leaves of $\Ls_i$,
+\item[\textup{(ii)}] $K=\theta K_1F_1+(1-\theta)K_2F_2$ and $n^TK_1F_1=n^TK_2F_2=n^TK$,
+\item[\textup{(iii)}] $n\cdot K_in\ne0$ and $\det F_i=(n\cdot Kn)/(n\cdot K_in)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $\Omega_i$ be the set of leaves of $\Ls_i$ and $\varphi$ the function of the root. Then
+$\Gs=\Gs_1\oplus\Gs_2\oplus\spn\{\varphi n\}$, orthogonally, where $\Gs_i$ consists of the gradients
+of $\Ls_i$ extended by zero. The component of $E_h-I$ along $\varphi n$ is $\varphi\,n\,c^T$ for
+some $c\in\C^3$, so the means of $E_h$ over $\Omega_1$ and $\Omega_2$ are $F_1$ and $F_2$ with
+$z=c/\sqrt{\theta(1-\theta)}$. On $\Omega_i$ the columns of $E_h-F_i$ lie in $\Gs_i$ and the
+current is orthogonal to $\Gs_i$. The field $E^{(i)}_hF_i$ has the same two properties, and (i)
+follows from the uniqueness in Lemma~\ref{lem:field} applied to $\Ls_i$. So the mean current over
+$\Omega_i$ is $K_iF_i$, which gives the first identity of (ii). Orthogonality of the current to
+$\varphi\,n\,u^T$ for every vector $u$ gives $n^TK_1F_1=n^TK_2F_2$, and both equal their weighted mean $n^TK$.
+By \eqref{eq:energy} for $\Ls_i$, $n\cdot K_in=\mu_0+\sigma\mu_1$ with $\mu_0,\mu_1\ge0$ and
+$\mu_0+\mu_1=\av{|E^{(i)}_hn|^2}\ge|n|^2=1$, which is not zero because $\sigma\notin(-\infty,0]$.
+Finally $F_in=(\det F_i)\,n$ since $F_i-I$ is a multiple of $n\,z^T$. Applying
+$n^TK_iF_i=n^TK$ to $n$ gives (iii).
+\end{proof}
+
+Eliminating $z$ from (ii) gives the lamination formula
+$K=\theta K_1+(1-\theta)K_2-\theta(1-\theta)\,(K_1-K_2)n\otimes n(K_1-K_2)/\,n\cdot((1-\theta)K_1+\theta K_2)n$.
+The denominator is again of the form $\mu_0+\sigma\mu_1$ with $\mu_0,\mu_1\ge0$ and $\mu_0+\mu_1\ge1$,
+so it is not zero.
+
+\begin{lemma}[Orientation]\label{lem:orient}
+In a laminate $\det E_h\ne0$ on every leaf, for every $\sigma=1+h\in\C\setminus(-\infty,0]$.
+For $\sigma>0$ the determinant is positive.
+\end{lemma}
+\begin{proof}
+For a single leaf $E_h=I$. By Lemma~\ref{lem:fork}(i) the field matrix on a leaf is the product of the
+matrices $F_i$ met along its path, in order. Each has non-zero determinant by (iii), since
+$n\cdot Kn\ne0$ for the laminate itself by the argument given there for $K_i$. For $\sigma>0$ all
+the numbers $n\cdot Kn$ are positive.
+\end{proof}
+
+For $\sigma>0$ this is the theorem of Briane and Nesi \cite{bn}. We shall need it off the real axis.
+
+\smallskip
+\textbf{The representation.} Suppose $0<f<1$ and write $\avx{\cdot}=\av{\chi\,\cdot}/f$ for the mean
+over the phase $\sigma$. On the matrix fields supported in that phase, with the inner product
+$\avx{A:B}$, the operator $T=\chi\Gamma\chi$ is self-adjoint and $0\le T\le1$. Multiplying
+\eqref{eq:proj} by $\chi$ gives
+\begin{equation}\label{eq:core}
+     \chi E_h=(1+hT)^{-1}\chi I .
+\end{equation}
+Let $\mu$ be the spectral measure of $T$ at the unit vector $\chi I/\sqrt3$, so that
+$\avx{I:\phi(T)\chi I}=3\int\phi\,d\mu$ for continuous $\phi$. It is a probability measure on $[0,1]$.
+
+\begin{lemma}[Bergman, Milton, Golden and Papanicolaou]\label{lem:rep}
+For a laminate or a cell with $0<f<1$, and $\sigma_*(\sigma)=\tr K(\sigma)/3$,
+\begin{equation}\label{eq:rep}
+   M(h):=\frac{\sigma_*(1+h)-1}{f\,h}=\int_0^1\frac{d\mu(x)}{1+hx},\qquad \int_0^1x\,d\mu(x)=\frac{1-f}{3}.
+\end{equation}
+In particular, for $h>0$,
+\begin{equation}\label{eq:secant}
+   \frac{f}{1+h}\le\frac{\sigma_*(1+h)-1}{h}\le f,\qquad 0\le\frac{d\sigma_*}{d\sigma}(1+h)\le f .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{eq:core}, $\tr K=3+h\av{\chi I:E_h}=3+3hf\int(1+hx)^{-1}d\mu$. By \eqref{eq:trace},
+$3f\int x\,d\mu=\av{\chi I:\Gamma(\chi I)}=\av{\chi\tr W}=f-f^2$. The inequalities follow from
+$1/(1+h)\le1/(1+hx)\le1$ and from $\frac{d}{dh}\bigl(hM(h)\bigr)=\int(1+hx)^{-2}d\mu$.
+\end{proof}
+
+\section{The test}\label{sec:test}
+Fix a composite with $f=1-b$ and $0<b<1$. Let $\gamma$ be the image of $\mu$ under $x\mapsto x/b$,
+the spectral measure of $T/b$. It is a probability measure on $[0,1/b]$ with $\int x\,d\gamma=\frac13$,
+so $d\rho=3x\,d\gamma$ is a probability measure too. By \eqref{eq:rep} the numbers $M_c$ of
+\eqref{eq:score} are $M_c=M(c/b)=\int(1+cx)^{-1}d\gamma$, and therefore
+\begin{equation}\label{eq:onem}
+   1-M_c=\frac c3\int\frac{d\rho(x)}{1+cx}.
+\end{equation}
+
+\begin{lemma}[The test as an integral]\label{lem:score}
+With $r(x)=(x-t)/(1+x)$,
+\[
+  \Bs_t=\frac1b\int\frac{2(x-t)^2}{(1+x)(1+2x)}\,d\rho(x)
+        =\frac1b\int r^2\Bigl(1+\frac1{1+2x}\Bigr)d\rho\ \ \ge\ \frac1b\int r^2\,d\rho\ \ge0 .
+\]
+\end{lemma}
+\begin{proof}
+By \eqref{eq:onem}, $6(1+t)^2(1-M_1)=2(1+t)^2\int(1+x)^{-1}d\rho$ and
+$\frac32(1+2t)^2(1-M_2)=(1+2t)^2\int(1+2x)^{-1}d\rho$. The partial fractions
+$1-2(1+t)^2/(1+x)+(1+2t)^2/(1+2x)=2(x-t)^2/((1+x)(1+2x))$ give the first formula, and
+$2/(1+2x)=(1+x)^{-1}\bigl(1+1/(1+2x)\bigr)$ gives the second.
+\end{proof}
+
+\textbf{The plane of the two conductivities.} Figure~\ref{fig:lens} shows the plane of the
+conductivities at $1+1/b$ and $1+2/b$, in which $(M_1,M_2)$ are affine coordinates. Jensen's inequality for
+$\gamma$ gives $M_1\ge\frac34$ and, because $1/(1+2x)=u/(2-u)$ is a convex function of $u=1/(1+x)$,
+also $M_2\ge M_1/(2-M_1)$. By Lemma~\ref{lem:score}, $\Bs_t\ge0$ for every real $t$, with equality
+only if $\rho$ is the unit mass at $t$. The pair is then
+$P_t=\bigl(1-\frac1{3(1+t)},\,1-\frac2{3(1+2t)}\bigr)$, and the line $\Bs_t=0$ is the tangent at $P_t$
+to the curve $t\mapsto P_t$, $t\ge\frac13$. Of \eqref{eq:rep} these bounds use only that $\gamma$ is a probability measure on $[0,\infty)$ with mean $\frac13$,
+and not that $\gamma$ lives on $[0,1/b]$. So at a fixed $b$ the lens between the two curves is an outer
+bound: every composite of volume fraction $1-b$ lies in it. The number $b\,\Bs_t$ is
+$\frac32(1+2t)^2$ times the depth below the tangent at $P_t$, measured along the coordinate $M_2$.
+Theorem~\ref{thm:laminates} says that for $\frac13<t<\frac12$ and small $b$ no laminate has
+$\Bs_t<L(t)-\delta$. Theorem~\ref{thm:cell} gives cells that do. At the ends
+$t=\frac13$ and $t=\frac12$ the margin closes, since $L=0$ there.
+
+\section{Laminates stay above \texorpdfstring{$L$}{L}}\label{sec:lam}
+Throughout this section $\tfrac13<t<\tfrac12$ is fixed, $a=t-\tfrac13$ and
+$L=L(t)=3ta-9a^2$. We consider a laminate with $f=1-b$, $0<b\le\tfrac12$, and write
+$\Bs=\Bs_t$. Constants called $C$ depend on $t$ only. Put
+\begin{equation}\label{eq:Ydef}
+   E=E_{1/b},\qquad Y=(1+t)E-I,\qquad X=\tfrac13I-\tfrac1bW,\qquad D=-\tfrac1b\,\Gamma(\chi Y).
+\end{equation}
+
+\subsection{The field \texorpdfstring{$Y$}{Y}}
+\begin{lemma}\label{lem:Y}
+\begin{enumerate}\itemsep0pt
+\item[\textup{(i)}] $Y=aI+X+D$. The columns of $D$ are gradients. In the phase $\sigma$ the matrix
+$X$ is symmetric with $\tr X=0$.
+\item[\textup{(ii)}] $\av{|D|^2}/f=\frac1b\int r^2d\rho\le\Bs$.
+\item[\textup{(iii)}] $|\avx{\tr Y}-3a|\le\sqrt{b\Bs}$ and $|\avx{|Y|^2}-3ta|\le2\sqrt{b\Bs}$.
+\item[\textup{(iv)}] For $\Re\xi>0$ let $A_\xi=(1+\xi t)E_{\xi/b}$. Then
+$\avx{|A_\xi-I-\xi Y|^2}\le|\xi|^2|1-\xi|^2\,b\Bs/(4\Re\xi)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) By \eqref{eq:proj} with $h=1/b$, $E=I-\Gamma(\chi E)/b$. Inserting $E=(I+Y)/(1+t)$ gives
+$Y=tI-W/b-\Gamma(\chi Y)/b=aI+X+D$. By \eqref{eq:trace}, $W$ is symmetric and
+$\tr W=\chi-f$, so $\tr X=1-(1-f)/b=0$ where $\chi=1$.
+
+For the rest we use \eqref{eq:core}. With $x$ the spectral variable of $T/b$, the field
+$\chi E_{\xi/b}$ is $(1+\xi x)^{-1}$ applied to $\chi I$. Hence $\chi Y$ is $-r(x)$ applied to
+$\chi I$, and for every bounded function $\phi$
+\[
+   \avx{|\phi(T/b)\chi I|^2}=3\int|\phi|^2d\gamma,\qquad \avx{I:\phi(T/b)\chi I}=3\int\phi\,d\gamma .
+\]
+(ii) Since $\Gamma$ is a projection, $\av{|\Gamma(\chi Y)|^2}=f\avx{\chi Y:T\chi Y}=3fb\int x\,r^2d\gamma
+=fb\int r^2d\rho$. Divide by $b^2$ and use Lemma~\ref{lem:score}.
+
+(iii) By Cauchy and Schwarz and Lemma~\ref{lem:score}, $\int|r|\,d\rho\le\sqrt{b\Bs}$. The
+identities
+\[
+   r(x)=-t+3x\cdot\frac{1+t}{3(1+x)},\qquad
+   r(x)^2=t^2+3x\Bigl(-\frac t3+r(x)\,\frac{tx+1+2t}{3(1+x)}\Bigr),
+\]
+together with $\frac{1+t}{1+x}=1-r(x)$ and $0<\frac{tx+1+2t}{1+x}\le1+2t\le2$, give after
+integration against $\gamma$
+\[
+   \int r\,d\gamma=-a-\frac13\int r\,d\rho,\qquad
+   \Bigl|\int r^2d\gamma-ta\Bigr|\le\frac23\int|r|\,d\rho .
+\]
+Now $\avx{\tr Y}=-3\int r\,d\gamma$ and $\avx{|Y|^2}=3\int r^2d\gamma$.
+
+(iv) In the phase $\sigma$ the matrix $A_\xi-I-\xi Y$ is the function
+\[
+   \frac{1+\xi t}{1+\xi x}-1+\xi\,\frac{x-t}{1+x}=-\,\xi(1-\xi)\,\frac{x\,r(x)}{1+\xi x}
+\]
+of $T/b$ applied to $\chi I$. Its mean square is
+$|\xi(1-\xi)|^2\int x\,r^2\,|1+\xi x|^{-2}d\rho$, and $|1+\xi x|^2\ge(1+x\Re\xi)^2\ge4x\Re\xi$.
+\end{proof}
+
+\subsection{Signed area and the test}
+For a real $3\times3$ matrix $A$ let $e_2(A)=\tr\cof A=\tfrac12\bigl((\tr A)^2-\tr(A^2)\bigr)$. Then
+\begin{equation}\label{eq:e2}
+  |A|^2+2e_2(A)=(\tr A)^2+2|\skw A|^2,\qquad |e_2(A)|\le|A|^2,\qquad e_2(n\,l^T)=0 ,
+\end{equation}
+where $\skw A=(A-A^T)/2$. The first identity follows from $\tr(A^2)=|A|^2-2|\skw A|^2$, and the
+bound from the first identity and $(\tr A)^2\le3|A-\skw A|^2$.
+
+For a node $v$ of the laminate, fork or leaf, let $\avv{\cdot}{v}$ be the mean over the leaves
+below $v$ with their relative weights. For a field $F$ write $F_v=\avv Fv$, and let $p_v=\avv\chi v$.
+
+\begin{lemma}[Means over the children of a fork]\label{lem:mart}
+Let $v$ be a fork with children $v_1,v_2$, normal $n$ and proportions $\theta,1-\theta$.
+\begin{enumerate}\itemsep0pt
+\item[\textup{(a)}] If the columns of $F-\av F$ are gradients, then $F_{v_1}-F_{v_2}=n\,l^T$ for some vector $l$.
+\item[\textup{(b)}] If the columns of $J$ are solenoidal, then $n^T(J_{v_1}-J_{v_2})=0$.
+\item[\textup{(c)}] $W_{v_1}-W_{v_2}=(p_{v_1}-p_{v_2})\,n\otimes n$.
+\end{enumerate}
+Consequently, for such $F$ and $J$ and every node $v$,
+\begin{equation}\label{eq:mart}
+  \avv{e_2(F)}v=e_2(F_v),\qquad \avv{F^TJ}v=F_v^TJ_v,\qquad \avv{W^2-\chi W}v=W_v^2-p_vW_v .
+\end{equation}
+\end{lemma}
+\begin{proof}
+(a) $F-\av F=\sum_u\varphi_u\,n_u\,c_u^T$. If $u$ lies below $v_1$ or $v_2$ the mean of $\varphi_u$
+over that child is zero, and every other $\varphi_u$ with $u\ne v$ is constant below $v$. Only
+$u=v$ contributes to the difference. (b) $\av{\varphi_v\,n\cdot Ju}=0$ for every vector $u$, and
+$\av{\varphi_vJ}$ is a positive multiple of $J_{v_1}-J_{v_2}$. (c) follows from
+$W=\sum_u\av{\varphi_u\chi}\varphi_u\,n_u\otimes n_u$ and $\chi-f=\sum_u\av{\varphi_u\chi}\varphi_u$ as in (a).
+
+For a bilinear map $\beta$ and $A_v=\theta A_{v_1}+(1-\theta)A_{v_2}$, $B_v$ likewise,
+\begin{equation}\label{eq:bil}
+ \theta\beta(A_{v_1},B_{v_1})+(1-\theta)\beta(A_{v_2},B_{v_2})-\beta(A_v,B_v)
+   =\theta(1-\theta)\,\beta(A_{v_1}-A_{v_2},B_{v_1}-B_{v_2}).
+\end{equation}
+For the three expressions in \eqref{eq:mart} the right side is $\theta(1-\theta)$ times $e_2(n\,l^T)=0$,
+$\,l\,n^T(J_{v_1}-J_{v_2})=0$, and $(p_{v_1}-p_{v_2})^2\bigl((n\otimes n)^2-n\otimes n\bigr)=0$. So each
+expression at $v$ is the weighted mean of its values at the children. Induction from the leaves, where
+$p_v=\chi$, gives \eqref{eq:mart}.
+\end{proof}
+
+In particular $\av{e_2(D)}=0$, because $D$ is a gradient with mean zero.
+
+\begin{proposition}\label{prop:area}
+$\ \Bs\ \ge\ L+2\avx{e_2(Y)}-3\sqrt{b\Bs}$.
+\end{proposition}
+\begin{proof}
+In the phase $\sigma$, Lemma~\ref{lem:Y}(i) gives $\tr Y=3a+\tr D$ and $\skw Y=\skw D$. By
+\eqref{eq:e2} for $Y$ and then for $D$,
+\[
+  \avx{|Y|^2+2e_2(Y)}=9a^2+6a\avx{\tr D}+\avx{(\tr D)^2+2|\skw D|^2}
+     \le 9a^2+6a\avx{\tr D}+\frac1f\av{|D|^2+2e_2(D)} .
+\]
+The last mean is $\av{|D|^2}\le f\Bs$ by Lemma~\ref{lem:Y}(ii). Also $\avx{\tr D}=\avx{\tr Y}-3a$
+and $6a<1$. Lemma~\ref{lem:Y}(iii) gives $3ta-2\sqrt{b\Bs}+2\avx{e_2(Y)}\le9a^2+\sqrt{b\Bs}+\Bs$.
+\end{proof}
+
+So Theorem~\ref{thm:laminates} follows once the mean of $e_2(Y)$ over the conducting phase is shown
+to be almost non-negative when $\Bs\le1$. Without a bound on $\Bs$ it need not be: a simple laminate
+has $e_2(Y)=t(2t-1)<0$ in the conducting phase, and $\Bs$ of order $1/b$. Fields of size up to a small multiple of $1/b$ are treated in
+Section~\ref{sec:moderate} by the determinant. Larger fields occupy a part of the
+conducting phase of order $b^2$ at most, by Chebyshev's inequality and Lemma~\ref{lem:Y}(iii), and
+are treated in Section~\ref{sec:large}.
+
+\subsection{Moderate fields}\label{sec:moderate}
+\begin{lemma}[A zero that cannot be removed]\label{lem:zero}
+Let $0<\Delta<1$ and let $\mathcal Z_\Delta$ be the set of real $3\times3$ matrices $Z$ with
+$|Z|\le2$ and $e_2(Z)\le-\Delta$. There are finitely many closed disks $\mathbb D_1,\dots,\mathbb D_m$ in the open
+right half-plane and a number $\delta_\Delta>0$ such that for every $Z\in\mathcal Z_\Delta$ there is
+an $i$ with the following property. If a matrix function $A$ is analytic near $\mathbb D_i$ and
+$|A(w)-I-wZ|<\delta_\Delta$ on the circle $\partial\mathbb D_i$, then $\det A$ vanishes somewhere in $\mathbb D_i$.
+\end{lemma}
+\begin{proof}
+A real matrix whose eigenvalues all have non-negative real part has $e_2\ge0$. Indeed for real
+eigenvalues $y_1,y_2,y_3\ge0$ this is clear, and for a real eigenvalue $y_0\ge0$ and a conjugate pair
+$u,\bar u$ with $\Re u\ge0$ we have $e_2=|u|^2+2y_0\Re u$. So $Z\in\mathcal Z_\Delta$ has an
+eigenvalue $y$ with $\Re y<0$, and $\det(I+wZ)$ vanishes at $w_0=-1/y$, which has
+$\Re w_0>0$. This determinant is a polynomial in $w$ equal to $1$ at $w=0$. Choose a closed disk
+$\mathbb D$ in the right half-plane, centred at $w_0$, with no zero of it on $\partial\mathbb D$, and let $s>0$ be
+the least singular value of $I+wZ$ over $w\in\partial\mathbb D$. Suppose $|Z'-Z|\max_{\partial\mathbb D}|w|<s/4$
+and $|A(w)-I-wZ'|<s/4$ on $\partial\mathbb D$. Then for $0\le\tau\le1$ the function
+$A_\tau=I+wZ+\tau(A-I-wZ)$ differs from $I+wZ$ by less than $s/2$ on $\partial\mathbb D$ and is invertible
+there. The number of zeros of $\det A_\tau$ in $\mathbb D$ is given by the argument principle, depends
+continuously on $\tau$, and is at least one at $\tau=0$. So $\det A$ has a zero in $\mathbb D$. The set
+$\mathcal Z_\Delta$ is compact. Cover it by finitely many of the neighbourhoods just found and let
+$\delta_\Delta$ be the least of the numbers $s/4$.
+\end{proof}
+
+\begin{lemma}[Moderate fields]\label{lem:moderate}
+Let $0<\Delta<1$. There is $C_\Delta$, depending on $\Delta$ and $t$ only, such that for every
+laminate with $f=1-b$, $0<b\le\frac12$, and every $\kappa\ge b$,
+\[
+   \avx{e_2(Y)^-\,\one_{\{|Y|\le\kappa/b\}}}\ \le\ C_\Delta\,\kappa\,\Bs+\Delta\bigl(1+\avx{|Y|^2}\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Take the disks $\mathbb D_i$ and $\delta_\Delta$ of Lemma~\ref{lem:zero}, and concentric closed disks
+$\mathbb D_i'$ of radius larger by $d_i>0$, still in the open right half-plane. Fix $R\ge1$. On a leaf
+of the phase $\sigma$ consider the analytic function $\Phi(w)=A_{w/R}-I-(w/R)Y$ of $w$, $\Re w>0$,
+with $A_\xi$ as in Lemma~\ref{lem:Y}(iv). By Lemma~\ref{lem:orient}, $\det A_{w/R}\ne0$ for
+$\Re w>0$. So if $Y/R\in\mathcal Z_\Delta$ on that leaf, Lemma~\ref{lem:zero} applied to
+$A(w)=A_{w/R}=I+w(Y/R)+\Phi(w)$ gives $\sup|\Phi|\ge\delta_\Delta$ over the union of the $\mathbb D_i$. Since
+$|\Phi|^2$ is subharmonic, its value at a point of $\mathbb D_i$ is at most its mean over the disk of radius
+$d_i$ about that point, hence at most $(\pi d_i^2)^{-1}\int_{\mathbb D_i'}|\Phi|^2$. Averaging over
+the phase and using Lemma~\ref{lem:Y}(iv) with $\xi=w/R$,
+\[
+  \avx{\sup\nolimits_{\cup\mathbb D_i}|\Phi|^2}\le\sum_i\frac{|\mathbb D_i'|}{\pi d_i^2}\ \sup_{w\in\mathbb D_i'}
+     \frac{|w|^2(1+|w|)^2}{4\Re w}\cdot\frac{b\Bs}{R}=:C'_\Delta\frac{b\Bs}R .
+\]
+By Chebyshev's inequality the leaves of the phase $\sigma$ with $Y/R\in\mathcal Z_\Delta$ have
+conditional weight at most $C'_\Delta b\Bs/(\delta_\Delta^2R)$.
+
+Now let $R$ run over the numbers $2^k$, $k\ge0$, with $2^k\le\kappa/b$. A leaf with $|Y|\le\kappa/b$
+has $|Y|<2R$ for one such $R$ with $R\le\max(1,|Y|)$. If $e_2(Y)\le-\Delta R^2$ then
+$Y/R\in\mathcal Z_\Delta$. These leaves contribute at most
+$4R^2\cdot C'_\Delta b\Bs/(\delta_\Delta^2R)$ to the mean, by \eqref{eq:e2}, and the sum over $R$ is
+at most $8C'_\Delta\delta_\Delta^{-2}\kappa\Bs$. On the other leaves
+$e_2(Y)^-<\Delta R^2\le\Delta(1+|Y|^2)$.
+\end{proof}
+
+\subsection{Stopping a laminate}\label{sec:stop}
+Let $v$ be a fork with children $v_1,v_2$ and proportions $\theta,1-\theta$. For $0\le\lambda\le1$ let
+$v(\lambda)$ be the fork with the same children and the proportions $\lambda,1-\lambda$, so that
+$\avv\cdot{v(\lambda)}=\lambda\avv\cdot{v_1}+(1-\lambda)\avv\cdot{v_2}$. Thus $v(\theta)=v$,
+$v(1)=v_1$ and $v(0)=v_2$. We call the nodes and all the $v(\lambda)$ the \emph{points} of the
+laminate. Means at $v(\lambda)$ are affine in $\lambda$, and by \eqref{eq:bil} the identities
+\eqref{eq:mart} hold at every point. So $e_2(F_w)$, $F_w^TJ_w$ and $W_w^2-p_wW_w$ are affine in
+$\lambda$ along a fork. If $\lambda_-\le\theta\le\lambda_+$ and $\lambda_-<\lambda_+$, then
+\begin{equation}\label{eq:cut}
+   \avv\cdot v=\frac{\theta-\lambda_-}{\lambda_+-\lambda_-}\,\avv\cdot{v(\lambda_+)}
+              +\frac{\lambda_+-\theta}{\lambda_+-\lambda_-}\,\avv\cdot{v(\lambda_-)} .
+\end{equation}
+A \emph{stopping rule} is a condition on points which is closed along each fork and fails at the
+root. Given one, visit the root. At a visited fork $v$ let $\lambda_+$ be the least
+$\lambda\in[\theta,1]$ at which $v(\lambda)$ satisfies the rule, or $1$ if there is none, and let
+$\lambda_-$ be the largest such $\lambda\in[0,\theta]$, or $0$. Replace the children of $v$ by
+$v(\lambda_+)$ and $v(\lambda_-)$, with the proportions of \eqref{eq:cut}. A new child that
+satisfies the rule is a \emph{stop} and is not developed. A new child that does not is $v_1$ or
+$v_2$ itself. It is visited in turn, and developed if it is a fork. The result is a finite tree of
+visited points, the \emph{stopped laminate} (Figure~\ref{fig:cut}). Its terminal points are the stops and the leaves
+reached without stopping. Each visited point $w$ has a weight $\pi(w)$, the product of the new
+proportions along its path. By \eqref{eq:cut} the weighted mean over the two new children of a
+visited fork is the mean at the fork, for the laws on leaves and for the three expressions in
+\eqref{eq:mart}. In particular
+\begin{equation}\label{eq:stoplaw}
+     \sum_{\tau\ \mathrm{terminal}}\pi(\tau)\,\avv{\cdot}{\tau}=\av{\cdot}\,,
+\end{equation}
+and for visited points $w$ of which none lies below another,
+$\sum_w\pi(w)\avv{\phi}{w}\le\av\phi$ for every function $\phi\ge0$ on the leaves. A \emph{path}
+is a terminal point together with the visited points above it. For a property of visited points, the
+\emph{first} points with the property are those with no point above them having it. None of them lies
+below another, and every path through a point with the property passes through a first one.
+
+\begin{figure}[h!]
+\centering
+\includegraphics{figures/cut/fig.pdf}
+\caption{A fork $v$ with proportions $\frac38$, $\frac58$ and a stop at $v(\frac34)$, in vermilion.
+The new children of $v$ are the stop and $v_2$, with proportions $\frac12$ each. The fine lines show
+the stop as the mixture of $v_1$ and $v_2$ in proportions $\frac34$, $\frac14$, so the weights of
+$v_1$ and $v_2$ are still $\frac12\cdot\frac34=\frac38$ and $\frac12\cdot\frac14+\frac12=\frac58$.}\label{fig:cut}
+\end{figure}
+
+\subsection{Large fields}\label{sec:large}
+Let $|\cof E|$ be the Frobenius norm of the matrix of cofactors of $E=E_{1/b}$.
+
+The next lemma carries the weight of Theorem~\ref{thm:laminates}. Its idea is this. At a point $w$
+of the laminate where the conducting phase has proportion at least $\frac12$, the mean field $E_w$ is
+a positive semidefinite matrix, which may be as large as $(1-p_w)/b$, plus a remainder bounded by
+the mean of a function whose mean square is bounded (see \eqref{eq:PH} below). A positive
+semidefinite matrix with two large eigenvalues has a large positive $e_2$. So where the mean field
+is large in two directions its signed area $e_2(E_w)$ is large and positive, unless the remainder
+is large too, which is rare. But $e_2(E_w)$ is the mean of $e_2(E)$ over the leaves below $w$, and
+over the whole laminate this mean is $e_2(I)=3$. Stopping the laminate where the energy first
+reaches a high level turns this into a bound on the weight of the leaves with large minors.
+
+\begin{lemma}[No concentration of area]\label{lem:conc}
+For every $\eps_0>0$ there are $R<\infty$ and $b_0>0$ such that every laminate with $f=1-b$,
+$0<b<b_0$, and $\Bs_t\le1$ satisfies
+\[
+     \avx{|\cof E|\,\one_{\{|E|^2\ge R\}}}\ \le\ \eps_0 .
+\]
+\end{lemma}
+\begin{proof}
+Suppose not. Then for some $\eps_0>0$ there are laminates $\Ls_k$ with $b_k\to0$, $\Bs_t\le1$ and
+numbers $R_k\to\infty$ such that $\avx{|\cof E|\one_{\{|E|^2\ge R_k\}}}>\eps_0$ for every $k$. We
+may assume $b_k\le\frac12$. We fix $k$ in the notation and write $b=b_k$. All bounds below are
+uniform in $k$.
+
+\step{Notation.} Let $J=(b+\chi)E/(1+b)$, the current at contrast $1+1/b$ divided by $1+1/b$. Its
+columns are solenoidal. On the leaves let $\Lambda=E^TJ$ and $q=1+\tr\Lambda$, and for a point $w$
+let
+\[
+   \Lambda_w=E_w^TJ_w,\qquad q_w=1+\tr\Lambda_w,\qquad m_w=\frac{e_2(E_w)}{q_w}.
+\]
+By \eqref{eq:mart}, $\Lambda_w=\avv\Lambda w$, a positive semidefinite matrix, $q_w=\avv qw\ge1$ and
+$e_2(E_w)=\avv{e_2(E)}w$. At the root $\Lambda=K(\sigma)/\sigma$ with $\sigma=1+1/b$, and
+$K(\sigma)\le\sigma I$ by Lemma~\ref{lem:field} with the trial field $e=v$. So $1\le q_{\rm root}\le4$
+and $m_{\rm root}=3/q_{\rm root}\in(0,3]$.
+
+Let $\alpha=1/(1+t)$. By Lemma~\ref{lem:Y}(i), $E=\alpha(I+Y)=F_0-\alpha W/b$ with $F_0=I+\alpha D$.
+Let $V=\chi W/b$ and
+\[
+     Z=|F_0|+2\alpha|V|+|J| .
+\]
+Then $\av{Z^2}\le C_Z$ with $C_Z$ depending on $t$ only. Indeed $\av{|D|^2}\le\Bs\le1$ by
+Lemma~\ref{lem:Y}(ii), $\av{|J|^2}\le\av{\tr\Lambda}\le3$ because $|J|^2\le\tr(E^TJ)$ on every leaf,
+and $W/b=tI-Y+D$ in the phase $\sigma$, where $\avx{|Y|^2}\le3ta+2$ by Lemma~\ref{lem:Y}(iii).
+
+\step{A positive part.} For a point $w$ let $\Sigma_w=\avv{(W-W_w)^2}w$, a positive semidefinite matrix. By
+\eqref{eq:mart} and \eqref{eq:trace},
+\[
+   \Sigma_w=\avv{\chi W}w-p_wW_w,\qquad \tr \Sigma_w=p_w(1-p_w).
+\]
+Hence $W_w=(bV_w-\Sigma_w)/p_w$, and at every point with $p_w\ge\frac12$
+\begin{equation}\label{eq:PH}
+  E_w=P_w+\Xi_w,\qquad P_w=\frac{\alpha\,\Sigma_w}{b\,p_w}\succeq0,\quad |P_w|\le\frac{1-p_w}{b},\qquad
+  \Xi_w=F_{0,w}-\frac{\alpha V_w}{p_w},\quad |\Xi_w|\le\avv Zw .
+\end{equation}
+Also $|J_w|\le\avv Zw$.
+
+\step{The weighted law.} Give each leaf its weight times $q/q_{\rm root}$. This is a probability law
+$\PP^*$ on the leaves. For a stopped laminate we use the same symbol for the law on the pairs
+$(\tau,\omega)$ of a terminal point $\tau$ and a leaf $\omega$ below it, in which the pair has
+probability $\pi(\tau)$ times the weight of $\omega$ under $\avv\cdot\tau$ times
+$q(\omega)/q_{\rm root}$. By \eqref{eq:stoplaw} its marginal on the leaves is the law just defined.
+A pair \emph{passes through} a visited point $w$ if $w$ lies on the path of $\tau$, and it
+\emph{ends in} a set $\mathcal A$ of leaves if $\omega\in\mathcal A$. By \eqref{eq:cut}, used at every
+visited fork below $w$, the pairs that pass through $w$ and end in $\mathcal A$ have
+$\PP^*$-probability $\pi(w)\avv{q\one_{\mathcal A}}w/q_{\rm root}$. In particular the pairs that pass
+through $w$ have probability $\pi(w)q_w/q_{\rm root}$.
+
+\step{The target.} Let $\ell_1\ge\ell_2\ge\ell_3$ denote the eigenvalues of a symmetric matrix. In the
+phase $\sigma$ we have $\Lambda=E^TE$ and $q=1+|E|^2$. The singular values of $\cof E$ are the
+products of pairs of singular values of $E$, so
+$|\cof E|^2\le3\,\ell_1(\Lambda)\ell_2(\Lambda)\le3q^2\ell_2(\Lambda/q)$. Since $f\ge\frac12$ and
+$q_{\rm root}\le4$, for every $\delta_0>0$
+\[
+  \eps_0<\frac{\sqrt3}{f}\av{\chi\,q\,\ell_2(\Lambda/q)^{1/2}\one_{\{q\ge R_k\}}}
+        \le 8\sqrt3\,\bigl(\delta_0^{1/2}+\PP^*(\mathcal A)\bigr),\qquad
+  \mathcal A=\{q\ge R_k,\ \ell_2(\Lambda/q)\ge\delta_0\}.
+\]
+Fix $\delta_0=\bigl(\eps_0/(16\sqrt3)\bigr)^2$ and $\eps_\star=\eps_0/(16\sqrt3)$. Then $\PP^*(\mathcal A)\ge\eps_\star$ for every $k$.
+
+\step{Step 1. Rank.} Let $\nu=\min(\delta_0\eps_\star/32,\frac12)$. In any stopped laminate, the pairs
+that end in $\mathcal A$ and pass through a visited point $w$ with $\ell_2(\Lambda_w/q_w)\le\nu$
+have $\PP^*$-probability at most $2\nu/\delta_0\le\eps_\star/16$. To see this take the first such
+points. At one of them let $u$ be a unit eigenvector of $\Lambda_w$ for $\ell_1$ and $\Pi=I-u\otimes u$.
+Then $\avv{\tr(\Pi\Lambda\Pi)}w=\ell_2(\Lambda_w)+\ell_3(\Lambda_w)\le2\nu\,q_w$, while on
+$\mathcal A$ we have $\tr(\Pi\Lambda\Pi)\ge\ell_2(\Lambda)+\ell_3(\Lambda)\ge\delta_0q$. So
+$\delta_0\avv{q\one_{\mathcal A}}w\le2\nu\,q_w$. Multiply by $\pi(w)/q_{\rm root}$ and sum.
+
+\step{Step 2. Two large directions have positive area.} Let $0<\eta\le\nu/4$. If a point $w$ has
+\[
+   p_w\ge\tfrac12,\qquad \ell_2(\Lambda_w/q_w)>\nu,\qquad \avv Zw\le\eta\,q_w^{1/2},
+\]
+then $m_w\ge\nu^2/(4\eta^2)$. Indeed the second singular value of $\Lambda_w=E_w^TJ_w$ is at most
+that of $E_w$ times $|J_w|\le\eta q_w^{1/2}$, so the second singular value of $E_w/q_w^{1/2}$ exceeds
+$\nu/\eta$. By \eqref{eq:PH}, $E_w/q_w^{1/2}=P+\Xi$ with $P\succeq0$ and $|\Xi|\le\eta$. So the two
+largest eigenvalues $p_1\ge p_2$ of $P$ satisfy $p_2\ge\nu/\eta-\eta$. Expanding the quadratic
+form $e_2$ and using \eqref{eq:e2},
+\[
+  m_w=e_2(P+\Xi)=e_2(P)+\bigl((\tr P)I-P\bigr):\Xi^T+e_2(\Xi)\ \ge\ p_1p_2-2\sqrt3\,p_1\eta-\eta^2 ,
+\]
+because the eigenvalues of $(\tr P)I-P$ lie in $[0,2p_1]$. Since $p_2\ge\nu/\eta-\eta>2\sqrt3\,\eta$,
+the right side increases with $p_1$, so it is at least its value at $p_1=p_2$, hence at least
+$(\nu/\eta-\eta)(\nu/\eta-5\eta)-\eta^2\ge\nu^2/\eta^2-6\nu\ge\nu^2/(4\eta^2)$,
+since $\eta^2\le\nu/8$.
+
+\step{Step 3. Points with a large mean of $Z$.} For $\eta>0$ and an integer $i\ge0$ let
+\[
+    a_i(\eta)=\frac4\eta\,2^{i/2}\av{Z\,\one_{\{Z\ge\eta2^{i/2}/2\}}} .
+\]
+In any stopped laminate, the pairs through a visited point $w$ with $2^i\le q_w\le2^{i+1}$ and
+$\avv Zw\ge\eta\,q_w^{1/2}$ have $\PP^*$-probability at most $a_i(\eta)$. Indeed at a first such point
+at least half of $\avv Zw\ge\eta2^{i/2}$ comes from the leaves with $Z\ge\eta2^{i/2}/2$, so
+$\pi(w)\le2\eta^{-1}2^{-i/2}\pi(w)\avv{Z\one_{\{Z\ge\eta2^{i/2}/2\}}}w$, and the pairs through $w$ have
+probability $\pi(w)q_w/q_{\rm root}\le2^{i+1}\pi(w)$. Sum over the first points. Summing the geometric
+series at each value of $Z$,
+\[
+    \sum_{i\ge0}a_i(\eta)\ \le\ \frac{28}{\eta^2}\av{Z^2}\ \le\ \frac{28\,C_Z}{\eta^2}.
+\]
+
+\step{Step 4. Choice of the levels.} Let $\eta_0=\nu/4$. Passing to a subsequence of the
+laminates we may assume that $a_i(\eta)$ converges as $k\to\infty$, to a limit $\bar a_i(\eta)$, for
+every $i$ and every $\eta$ in the countable set $\{\eta_0/n:\ n\ge1\}$. By Fatou's lemma
+$\sum_i\bar a_i(\eta)\le28C_Z/\eta^2$. Choose in turn
+\begin{itemize}\itemsep0pt
+\item an integer $m\ge3$ with $\sum_{i\ge m}\bar a_i(\eta_0)<\eps_\star/16$, and put $q_0=2^m$,
+\item $c_1\ge1$ with $q_0(1/c_1+C_Z/c_1^2)<\eps_\star/8$, and $c_2=4c_1^2$,
+\item $\eta\in\{\eta_0/n\}$ with $(c_2+4)/(c_2+1+\nu^2/(4\eta^2))<\eps_\star/4$,
+\item an integer $j>m$ with $\bar a_j(\eta)<\eps_\star/16$, and put $q_\star=2^j$.
+\end{itemize}
+These numbers do not depend on $k$. For all large $k$ we have $R_k>q_\star$, $2q_\star b<\eps_\star/8$,
+$\sum_{i=m}^{j}a_i(\eta_0)<\eps_\star/8$ and $a_j(\eta)<\eps_\star/8$. Fix such a $k$.
+
+\step{Step 5. Stopping.} Stop the laminate $\Ls_k$ by the rule
+\[
+     q_w\ge q_\star\quad\text{or}\quad m_w\le-c_2-1 .
+\]
+It fails at the root, where $q_{\rm root}\le4<q_\star$ and $m_{\rm root}>0$. Since $q_w$ and
+$e_2(E_w)$ are affine along each fork, the rule is closed along each fork. By continuity every visited point has $q_w\le q_\star$ and $m_w\ge-c_2-1$, a stop
+has equality in one of the two, and a leaf reached without stopping has $q<q_\star$. Remove the
+pairs that pass through a visited point $w$ of one of the following kinds.
+\begin{enumerate}\itemsep0pt
+\item[\textup{(1)}] $\ell_2(\Lambda_w/q_w)\le\nu$. By Step~1 this removes at most $\eps_\star/16$ of
+the pairs ending in $\mathcal A$.
+\item[\textup{(2)}] $p_w\le\frac12$. At the first such points $\pi(w)\le2\pi(w)(1-p_w)$, and
+$q_w\le q_\star$. So these pairs have probability at most $2q_\star\av{1-\chi}=2q_\star b<\eps_\star/8$.
+\item[\textup{(3)}] $q_w\le q_0$, and $(1-p_w)/b\ge c_1$ or $\avv Zw\ge c_1$. As in (2), and by
+$\avv Zw^2\le\avv{Z^2}w$, these pairs have probability at most $q_0(1/c_1+C_Z/c_1^2)<\eps_\star/8$.
+\item[\textup{(4)}] $q_0<q_w\le q_\star$ and $\avv Zw\ge\eta_0q_w^{1/2}$. By Step~3 the probability
+is at most $\sum_{i=m}^{j}a_i(\eta_0)<\eps_\star/8$.
+\item[\textup{(5)}] $q_w=q_\star$ and $\avv Zw\ge\eta\,q_\star^{1/2}$. By Step~3 the probability is
+at most $a_j(\eta)<\eps_\star/8$.
+\end{enumerate}
+The remaining pairs that end in $\mathcal A$ have $\PP^*$-probability at least $\eps_\star-9\eps_\star/16>\eps_\star/4$. Let $w$
+be a visited point on the path of one of them. If $q_w\le q_0$ then by (2), (3) and \eqref{eq:PH},
+$|E_w|<2c_1$, so $m_w\ge-|E_w|^2\ge-c_2$ by \eqref{eq:e2}. If $q_w>q_0$ then by (1), (2), (4) and
+Step~2 with $\eta_0$, $m_w>0$. So $m_w>-c_2-1$ at every visited point of its path, and its
+terminal point is not a stop with $m_w=-c_2-1$. Nor is it a leaf reached without stopping, because a
+leaf in $\mathcal A$ has $q\ge R_k>q_\star$. So it is a stop $\tau$ with $q_\tau=q_\star$, and by
+(1), (2), (5) and Step~2 with $\eta$, $m_\tau\ge\nu^2/(4\eta^2)$.
+
+On the other hand $m_\tau+c_2+1\ge0$ at every terminal point, and by \eqref{eq:mart} and
+\eqref{eq:stoplaw}
+\[
+  \sum_\tau\frac{\pi(\tau)q_\tau}{q_{\rm root}}\,m_\tau
+    =\frac1{q_{\rm root}}\sum_\tau\pi(\tau)\avv{e_2(E)}\tau=\frac{e_2(I)}{q_{\rm root}}=m_{\rm root}\le3 .
+\]
+By Markov's inequality the terminal points with $m_\tau\ge\nu^2/(4\eta^2)$ carry
+$\PP^*$-probability at most $(c_2+4)/(c_2+1+\nu^2/(4\eta^2))<\eps_\star/4$. This contradicts the
+bound from below.
+\end{proof}
+
+\subsection{Proof of Theorem \texorpdfstring{\ref{thm:laminates}}{2}}
+Let $0<\delta<1$. We find $b_0$ such that $\Bs\ge L-3\delta$ for every laminate with $0<b<b_0$, which
+proves the theorem since $\delta$ is arbitrary. We may assume $\Bs\le1$, since $L<1$. By the definition of $e_2$,
+$e_2(Y)=(1+t)^2e_2(E)-2(1+t)\tr E+3$, so $e_2(Y)^-\le4|\cof E|+6|E|$, because $|e_2(E)|\le\sqrt3\,|\cof E|$, $|\tr E|\le\sqrt3\,|E|$ and $1+t\le\frac32$. Choose $\Delta=\delta/24$, then
+$\kappa$ with $C_\Delta\kappa\le\delta/4$. Let $R$ and $b_0$ be given by Lemma~\ref{lem:conc} for
+$\eps_0=\delta/32$. Its conclusion persists when $R$ is increased, so we may take
+$R\ge(288/\delta)^2$. Decrease $b_0$ so that $b_0\le\min(\kappa,\frac12,\delta^2/9)$ and
+$\kappa/b_0\ge2+2R^{1/2}$. Let $0<b<b_0$. Since $|Y|\le(1+t)|E|+\sqrt3$, where $|Y|>\kappa/b$ we have
+$|E|\ge(|Y|-\sqrt3)/(1+t)\ge R^{1/2}$, hence
+\[
+  \avx{e_2(Y)^-\one_{\{|Y|>\kappa/b\}}}\le4\eps_0+6R^{-1/2}\avx{|E|^2}\le\frac\delta8+\frac{36}{R^{1/2}}
+      \le\frac\delta4 ,
+\]
+where $\avx{|E|^2}\le\av{\tr\Lambda}/f\le6$. Lemma~\ref{lem:moderate} and
+$\avx{|Y|^2}\le3ta+2\le5$ bound the mean over $\{|Y|\le\kappa/b\}$ by $\delta/4+6\Delta=\delta/2$. So
+$\avx{e_2(Y)^-}\le\delta$, and Proposition~\ref{prop:area} gives
+$\Bs\ge L-2\delta-3b^{1/2}\ge L-3\delta$. \qed
+
+\section{A cell below \texorpdfstring{$L$}{L}}\label{sec:cell}
+\subsection{Selections and the two conductivities}\label{sec:select}
+A \emph{local laminate} is a finite binary tree with unit normals and proportions at its forks, as in
+Section~\ref{sec:fields}, whose leaves, called \emph{states}, carry symmetric matrices $U_\alpha$
+instead of phases.
+
+The cell is built from a matrix field $G$, its macroscopic field to leading order, and matrices
+$U_\alpha$, its currents to leading order on the layers of a local laminate. What is asked of them
+is the following.
+
+\textbf{Selection data} consist of a periodic function $\psi\in W^{2,\infty}(\Tt)$ and, for almost
+every $y\in\Tt$, a local laminate with at most $N_0$ forks, depending measurably and boundedly on
+$y$, such that, with $G=I+D^2\psi$ and almost everywhere,
+\begin{enumerate}\itemsep0pt
+\item[\textup{(S1)}] $P_\alpha:=G-U_\alpha\succeq0$ and $P_\alpha U_\alpha=0$ for every state $\alpha$,
+\item[\textup{(S2)}] at every fork of the local laminate the means of $U$ over the two children
+differ by a matrix that annihilates the normal of the fork,
+\item[\textup{(S3)}] the mean $U(y)$ of the $U_\alpha$ over the states satisfies $\dv U=0$ on $\Tt$
+and $\int_{\Tt}U=\frac Q3I$ with $0<Q<1$.
+\end{enumerate}
+Condition (S1) says that in a common eigenframe $U_\alpha$ keeps some of the eigenvalues of $G$ and
+$P_\alpha$ the others, and that every negative eigenvalue of $G$ is kept by $U_\alpha$. We write $\avs{\cdot}$ for the mean over $y$ and the states, and put
+\begin{equation}\label{eq:beta}
+   t=\frac1{3-Q}\in(\tfrac13,\tfrac12),\qquad \Hs=\avs{e_2(U_\alpha)},\qquad \beta=L(t)+2t^2\Hs .
+\end{equation}
+
+\textbf{The material.} Let $b>0$ be small. In the state $\alpha$ at the point $y$ start with the
+pure phase $\sigma$ and layer it three times with the phase $1$, normal in turn to the three
+eigenvectors of $P_\alpha$, removing at the $i$-th step the fraction $bt\,p_i$ of the whole volume, where $p_i$ is the eigenvalue of $P_\alpha$ for the $i$-th eigenvector. For a
+laminate with tensor $K$ and fraction $f_0$ of the phase $\sigma$ let
+$\mathcal S=hf_0(K-I)^{-1}$, so that $\mathcal S=I$ for the pure phase. By the lamination formula,
+layering with the phase $1$ in proportion $\theta$ normal to $n$ changes $f_0$ to $(1-\theta)f_0$
+and $\mathcal S$ to $\mathcal S+hf_0\theta\,n\otimes n$. So we take $\theta=bt\,p_i/f_0$ at the $i$-th step, and the three layers, a layer of proportion zero being omitted, give a laminate of the
+two phases with
+\begin{equation}\label{eq:Kalpha}
+   f_\alpha=1-bt\,\tr P_\alpha,\qquad K_\alpha(\sigma)=I+hf_\alpha\,(I+hbt\,P_\alpha)^{-1}.
+\end{equation}
+Joining these by the local laminate at $y$ gives a laminate $\Ls_b(y)$ of the two phases, of rank at
+most $N_0+3$, with a tensor $K_y(\sigma)$. Finally let $K_b(\sigma)$ be the effective tensor of the
+periodic coefficient $y\mapsto K_y(\sigma)$ on $\Tt$. The mean of $\tr D^2\psi$ is zero, so
+$\avs{\tr P_\alpha}=3-Q=1/t$ and the mean volume fraction of the phase $\sigma$ is $\avs{f_\alpha}=1-b$.
+
+\begin{proposition}\label{prop:limit}
+Given selection data there are $C$ and $b_1>0$ such that for $0<b\le b_1$ the following holds. Let
+$s_1,s_2$ be numbers with
+\[
+     \frac3{\tr\bigl(K_b(\sigma_c)^{-1}\bigr)}\ \le\ s_c\ \le\ \frac{\tr K_b(\sigma_c)}3,\qquad \sigma_c=1+\frac cb,\quad c=1,2 .
+\]
+Then the quantity $\Bs_t$ formed by \eqref{eq:score} from $s_1,s_2$ in place of the two
+conductivities satisfies $|\Bs_t-\beta|\le Cb$.
+\end{proposition}
+\begin{proof}
+\step{Step 1. One space for both scales.} Let $\Omega$ be the set of pairs $(y,\alpha)$ with the
+probability measure $dy$ times the weights of the states at $y$. Let $\Gs_{\rm loc}$ consist of the
+fields $g(y,\alpha)$ in $L^2(\Omega;\R^3)$ which for almost every $y$ are gradients of the local
+laminate at $y$, and $\Gs_{\rm per}$ of the fields $\nabla u(y)$ with $u\in H^1(\Tt)$. They are
+orthogonal, because a local gradient has mean zero over the states. Let
+$\Gs=\Gs_{\rm loc}\oplus\Gs_{\rm per}$ with projection $\Gamma$. By the lemma of Lax and Milgram,
+Lemma~\ref{lem:field} holds with $1+h\chi$ replaced by a bounded measurable field $A$ of symmetric
+matrices with $A\succeq c_AI$, $c_A>0$: the effective tensor $\av{AE}$ satisfies
+$v\cdot\av{AE}v=\min\{\av{e\cdot Ae}:\ e-v\in\Gs\}$. Take $A=K_\alpha(\sigma)$, $\sigma>0$.
+Write a competitor as $e=v+\nabla u+g$ with $g\in\Gs_{\rm loc}$. For fixed $u$ the minimum over $g$
+is taken at each $y$ separately, in the finite-dimensional space of gradients of the local laminate
+at $y$, and its minimiser depends measurably on $y$. It equals
+$(v+\nabla u)\cdot K_y(\sigma)(v+\nabla u)$ by Lemma~\ref{lem:fork} at each fork of the local
+laminate. The proof of that lemma uses of the leaves only that their tensors are symmetric and
+positive definite. Minimising then over $u$ gives
+$v\cdot K_b(\sigma)v$. So $K_b(\sigma)$ is the effective tensor of $(\Omega,\Gs,K_\alpha(\sigma))$.
+
+\step{Step 2. The normalised current.} Fix $c\in\{1,2\}$, let $\sigma=1+c/b$ and write $P=P_\alpha$,
+$U=U_\alpha$, $p=\tr P$. By \eqref{eq:Kalpha} with $hb=c$ the normalised resistivity is
+\[
+   Z_b:=\sigma K_\alpha(\sigma)^{-1}=(I+ctP)\Bigl(I+\frac{bc}{b+c}\,t\,(P-pI)\Bigr)^{-1}.
+\]
+Since $P$ is bounded, $Z_b$ is an analytic function of $b$ near $0$ with values in bounded
+symmetric matrix fields, and
+\[
+    Z_0=I+ctP\succeq I,\qquad \dot Z:=\frac{dZ_b}{db}\Big|_{b=0}=t\,(I+ctP)(pI-P).
+\]
+Let $\Ks$ be the space of matrix fields with solenoidal columns, the kernel of $\Gamma$. If $E$ is
+the field matrix of Step~1, then $J_b:=K_\alpha E/\sigma$ satisfies
+\begin{equation}\label{eq:Jb}
+     J_b\in\Ks,\qquad (1-\Gamma)(Z_bJ_b)=I,\qquad \avs{J_b}=N_b:=K_b(\sigma)/\sigma .
+\end{equation}
+The operator $(1-\Gamma)Z_b(1-\Gamma)$ on $\Ks$ is self-adjoint, analytic in $b$, and at least the
+identity at $b=0$. So \eqref{eq:Jb} determines $J_b$, and $J_b=J_0+b\dot J+O(b^2)$ in $L^2$. We
+claim that
+\begin{equation}\label{eq:J0}
+     J_0=\frac{I+ct\,U_\alpha}{1+ct} .
+\end{equation}
+Indeed $U_\alpha\in\Ks$: it is orthogonal to $\Gs_{\rm loc}$ by (S2) and to $\Gs_{\rm per}$ because
+$\dv U=0$. By (S1), $(I+ctP)(I+ctU)=I+ctG$. And $(1-\Gamma)G=I$ because the columns of
+$G-I=D^2\psi$ are in $\Gs_{\rm per}$. So $(1-\Gamma)(Z_0J_0)=(1+ct)I/(1+ct)=I$.
+
+\step{Step 3. The first variation.} For $u,v\in\R^3$, \eqref{eq:Jb} gives
+$\avs{J_bu\cdot Z_bJ_bv}=\avs{J_bu\cdot(1-\Gamma)(Z_bJ_bv)}=\avs{J_bu}\cdot v$, so
+$N_b=\avs{J_b^TZ_bJ_b}$. Differentiate at $b=0$. By the same identity each of the two terms that
+contain $\dot J$ equals $\dot N$, hence
+\[
+    \dot N=-\avs{J_0^T\dot ZJ_0},\qquad N_0=\avs{J_0}=\Bigl(1-\frac{c}{3(1+ct)}\Bigr)I .
+\]
+The matrices $P$ and $U$ commute and $PU=0$. Expanding,
+$\tr[(I+ctU)(I+ctP)(pI-P)(I+ctU)]=2p+2ct\,(p\tr U+e_2(P))+c^2t^2p|U|^2$. Since $PU=0$ we have
+$e_2(G)=e_2(P)+e_2(U)+p\tr U$, and $\avs{e_2(G)}=3$ because the mean of $\tr D^2\psi$ and the means
+of the $2\times2$ minors of the Hessian $D^2\psi$ vanish. With $\avs p=1/t$ this gives
+\begin{equation}\label{eq:Ndot}
+  (1+ct)^2\tr\dot N=-2-2ct^2(3-\Hs)-c^2t^3\,\avs{p_\alpha|U_\alpha|^2}.
+\end{equation}
+
+\step{Step 4. The test.} Since $N_b=N_0+b\dot N+O(b^2)$ and $N_0$ is a multiple of $I$, both
+$\tr N_b/3$ and $3/\tr(N_b^{-1})$ equal $n_0+b\tr\dot N/3+O(b^2)$, where $n_0=1-c/(3(1+ct))$. So does
+$s_c/\sigma_c$. Now $M_c=b(s_c-1)/(c(1-b))=\bigl((1+b/c)\,s_c/\sigma_c-b/c\bigr)/(1-b)$, hence
+\[
+   M_c=n_0+b\Bigl(\frac{\tr\dot N}3+n_0+\frac{n_0-1}c\Bigr)+O(b^2)
+      =1-\frac{c}{3(1+ct)}+b\,\frac{c\beta+c^2B_0}{3(1+ct)^2}+O(b^2),
+\]
+with $B_0=t^2\bigl(Q-t\avs{p_\alpha|U_\alpha|^2}\bigr)$. The second equality is \eqref{eq:Ndot},
+$Q=3-1/t$ and $t(5-1/t-6t)=L(t)$. Inserting $c=1,2$ in \eqref{eq:score}, the terms of order one
+cancel, $B_0$ cancels, and $\Bs_t=2(\beta+B_0)-(\beta+2B_0)+O(b)=\beta+O(b)$.
+\end{proof}
+
+\textbf{Laminates attain $L(t)$.} Let $0<Q<1$, $\psi=0$, so that $G=I$, and take at every point
+the same four states $0$, $e_1\otimes e_1$, $e_2\otimes e_2$, $e_3\otimes e_3$ with weights $1-Q$,
+$\frac Q3$, $\frac Q3$, $\frac Q3$, joined by a local laminate as in Rule~A of
+Section~\ref{sec:selections}. These are selection data with $\Hs=0$. The material is then one
+laminate of the two phases, of volume fraction $1-b$, and Proposition~\ref{prop:limit} gives
+$\Bs_t=L(t)+O(b)$ for it, with $t=1/(3-Q)$ any number in $(\frac13,\frac12)$. So $L(t)$ cannot be
+improved in Theorem~\ref{thm:laminates}.
+
+For a cell below $L(t)$ we need selection data with $\Hs<0$. A state with $e_2(U_\alpha)<0$ keeps a
+negative and a positive eigenvalue of $G$ (Figure~\ref{fig:square}), so $G$ must have a negative
+eigenvalue there, and by (S1) every state at that point keeps it.
+
+
+
+\subsection{The potential}\label{sec:potential}
+We shall take $U=\kappa(\alpha_0I-\cof D^2\psi)$ with small $\kappa>0$, which is divergence free
+with mean $\kappa\alpha_0I$ for every periodic $\psi$. In the eigenframe of $H=D^2\psi$ its entries
+are $\kappa S_i$, in the notation below, and those of $G$ are $g_i$. A state keeps $g_i$ or not, so
+$U$ is a mean of states only if each $\kappa S_i$ lies between $0$ and $g_i$. Where $g_1<0$ every
+state keeps it, which forces the equation $g_1=\kappa S_1$ there. This is a fully nonlinear equation
+for $\psi$ of second order. Lemma~\ref{lem:potential} solves it on a set of positive volume and keeps
+the inequalities elsewhere. A partial Legendre transform is used because it turns the condition
+that an eigenvalue of $G$ vanishes into the linear condition $w_{xx}=0$.
+
+For a symmetric matrix $H$ with eigenvalues $\lambda_1\le\lambda_2\le\lambda_3$ and a number
+$\alpha_0$ let
+\[
+   g_i=1+\lambda_i,\qquad S_1=\alpha_0-\lambda_2\lambda_3,\quad S_2=\alpha_0-\lambda_1\lambda_3,\quad
+   S_3=\alpha_0-\lambda_1\lambda_2 .
+\]
+\begin{lemma}\label{lem:potential}
+There are $\alpha_0\in(0,\frac49)$ and positive numbers $\kappa_0,c_0,C_0$, and for every
+$0<\kappa\le\kappa_0$ a periodic $\psi\in W^{2,\infty}(\Tt)$, such that $H=D^2\psi$ satisfies almost
+everywhere
+\begin{enumerate}\itemsep0pt
+\item[\textup{(i)}] $|H|\le C_0$ and $g_2,g_3,S_2,S_3\ge c_0$,
+\item[\textup{(ii)}] $g_1=\kappa S_1$ where $S_1<0$, and the set $\{S_1\le-c_0\}$ has volume at least $c_0$,
+\item[\textup{(iii)}] $g_1\ge\kappa S_1+c_0S_1^2$ where $S_1\ge0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Step~1 changes variables so that the vanishing of $g_1$ becomes the equation $w_{xx}=0$. Steps~2
+and~3 give a background potential for which $g_1=0$ on a slab and the product
+$\lambda_2\lambda_3$ has a strict maximum $\frac49$ at one point of the slab. Step~4, the main step,
+solves $g_1=\kappa S_1$ near that point, where $S_1$ changes sign once $\alpha_0$ is just below
+$\frac49$. Steps~5 and~6 change the solution where $S_1>0$, so that $g_1>0$ there, and join it to the
+background.
+
+\step{Step 1. A partial Legendre transform.} Write $X=(x,q)$ with $x\in\R$, $q\in\R^2$. Let
+$w\in W^{2,\infty}_{\rm loc}(\R^3)$ be such that $\tilde w=w+x^2/2-|q|^2/2$ is periodic with
+periods $20$ in $x$ and $20/N$ in $q_1,q_2$, and such that $B:=w_{qq}\succeq cI$ almost everywhere, $c>0$.
+Put
+\[
+   \psi(x,y)=-\min_{q\in\R^2}\Bigl(\tfrac12|q-y|^2+\tilde w(x,q)\Bigr),\qquad y\in\R^2 .
+\]
+The function under the minimum is $w(x,q)-y\cdot q$ plus terms independent of $q$. It is strongly
+convex in $q$, so the minimum is attained at a single point $q=q(x,y)$, the solution of
+$y=w_q(x,q)$. The map $(x,q)\mapsto(x,w_q(x,q))$ is a bi-Lipschitz bijection of $\R^3$ which
+commutes with the period translations, and $\psi$ has the same periods as $\tilde w$. With
+$\Phi=\psi+(x^2+|y|^2)/2=\max_q(y\cdot q-w(x,q))$ we have $\Phi_x=-w_x$ and $\Phi_y=q$ at
+$q=q(x,y)$, so $\psi\in W^{2,\infty}$. Differentiating once more, with $d:=w_{qx}$,
+\begin{equation}\label{eq:legendre}
+\begin{gathered}
+  I+D^2\psi=\mathbb G(D^2w):=\begin{pmatrix}-w_{xx}+d^TB^{-1}d&-d^TB^{-1}\\-B^{-1}d&B^{-1}\end{pmatrix},\\
+  (v,l)\cdot\mathbb G\,(v,l)=-w_{xx}v^2+(l-dv)\cdot B^{-1}(l-dv)\qquad(v\in\R,\ l\in\R^2),
+\end{gathered}
+\end{equation}
+at almost every $(x,y)$, the right side being evaluated at $(x,q(x,y))$. The volume element is
+$dx\,dy=\det B\,dx\,dq$. So it is enough to find such a $w$ for which the eigenvalues of
+$H=\mathbb G(D^2w)-I$ satisfy (i) to (iii) as functions of $X$. Repeating the cell $N$ times in
+$y_1,y_2$ and replacing $\psi(z)$ by $\psi(20z)/400$ then gives a potential on $\Tt$ with the same
+Hessians. We note two consequences of \eqref{eq:legendre}. First $\det\mathbb G=-w_{xx}/\det B$
+and $-w_{xx}\ge g_1$ when $g_1\ge0$. Secondly, the quadratic form of $\mathbb G$ at $(v,l)$ is
+the maximum over $m\in\R^2$ of $2l\cdot m-(v,m)\cdot D^2w\,(v,m)$, attained at $m=B^{-1}(l-dv)$.
+Hence if $D^2w$ is changed by $-\eps\,\mathcal D$ with $\mathcal D$ symmetric, then to first
+order $\mathbb G$ changes by $\eps\,\Theta^T\mathcal D\,\Theta$ with $\Theta(v,l)=(v,B^{-1}(l-dv))$.
+
+\step{Step 2. A slab on which one eigenvalue vanishes.} Let $M=\pi N/10$. Let $r\in W^{2,\infty}_{\rm loc}(\R)$
+have $r=0$ on $[-1,1]$ and $r''=-\frac{10}9$ for $1<|x|<10$, with $r+x^2/2$ of period $20$. This
+is possible because $1+r''$ is even with mean zero over a period. Let $\zeta$ be a smooth even
+cut-off with $0\le\zeta\le1$, $\zeta=1$ on $[-1,1]$ and $\zeta=0$ for $2\le|x|\le10$, and let
+\[
+  w_0=r(x)+\tfrac12|q|^2+M^{-2}\bigl(a_1(x)\cos Mq_1+a_2(x)\cos Mq_2\bigr),\qquad
+  a_{1,2}(x)=\bigl(\tfrac25\pm\tfrac x{25}\bigr)\zeta(x).
+\]
+Then $0\le a_i\le\frac{12}{25}$, $B=\diag(1-a_i\cos Mq_i)$ lies between $\frac{13}{25}I$ and
+$\frac{37}{25}I$, and $d=O(M^{-1})$. In the \emph{slab} $|x|<1$ we have $w_{0,xx}=0$. By
+\eqref{eq:legendre}, $\mathbb G$ is there the quadratic form $(l-dv)\cdot B^{-1}(l-dv)$ of rank two.
+So in the slab
+\begin{equation}\label{eq:slab}
+   \lambda_1=-1,\qquad \lambda_2,\lambda_3\ge-\tfrac{12}{37},\qquad
+   \lambda_2\lambda_3=F_0:=\det\bigl(B^{-1/2}(I_2+d\otimes d)B^{-1/2}-I_2\bigr),
+\end{equation}
+because the non-zero eigenvalues of $\mathbb G$ are those of $B^{-1/2}(I_2+d\otimes d)B^{-1/2}\succeq
+B^{-1}$. Outside the slab $w_{0,xx}=-\frac{10}9+O(M^{-2})$, and $H$ is within $O(M^{-1})$ of
+\[
+     \diag\bigl(\tfrac19,\ c_1,\ c_2\bigr),\qquad c_i=\frac{a_i\cos Mq_i}{1-a_i\cos Mq_i}\in\bigl[-\tfrac{12}{37},\tfrac{12}{13}\bigr].
+\]
+
+\step{Step 3. The largest product.} We claim that for $N$ large there is $\varpi>0$ such that
+\begin{enumerate}\itemsep0pt
+\item[\textup{(B1)}] in the slab $\lambda_1\lambda_2$ and $\lambda_1\lambda_3$ are at most $\frac{12}{37}<\frac49$,
+\item[\textup{(B2)}] in the closed slab $F_0\le\frac49$, with equality only at $X=0$ modulo the periods,
+where the Hessian of $F_0$ is negative definite,
+\item[\textup{(B3)}] outside the slab $g_1\ge\varpi$ and all three products
+$\lambda_i\lambda_j$ are at most $\frac49-\varpi$.
+\end{enumerate}
+(B1) is \eqref{eq:slab}. For (B3), the products of two diagonal entries of the matrix displayed above
+are at most $\frac19\cdot\frac{12}{13}$, or $(\frac{12}{37})^2$ when $c_1,c_2<0$, or, when
+$c_1,c_2\ge0$,
+\begin{equation}\label{eq:profile}
+   c_1c_2\le\frac{a_1a_2}{(1-a_1)(1-a_2)}\le\frac{(2/5)^2-(x/25)^2}{(3/5)^2-(x/25)^2},
+\end{equation}
+which for $|x|\ge1$ is at most its value $\frac{99}{224}<\frac49$ at $|x|=1$. The diagonal entries of
+$\mathbb G$ are at least $\frac{25}{37}$ up to $O(M^{-1})$. For (B2) use the variables
+$(x,\phi_1,\phi_2)$, $\phi_i=Mq_i$. Then $d=-M^{-1}(a_i'\sin\phi_i)$ tends to zero with its
+derivatives as $N\to\infty$, so $F_0\to c_1c_2$ in $C^2$ on the closed slab. By \eqref{eq:profile}
+and the bound $(\frac{12}{37})^2$, the limit $c_1c_2$ is at most $\frac49$ with equality only at
+$x=0$, $\cos\phi_1=\cos\phi_2=1$. At that point its Hessian is diagonal with entries
+$-\frac2{405},-\frac{20}{27},-\frac{20}{27}$. Since $d=0$ at $\phi=0$ and $d$ enters $F_0$
+quadratically, $F_0$ has there the same value $\frac49$ and the same vanishing gradient. For $N$ large
+its Hessian is negative definite on a fixed neighbourhood of the point, which makes the point the only
+maximum there, and $F_0<\frac49$ on the rest of the closed slab. Fix such an $N$.
+
+\step{Step 4. Matching on a ball.} At $X=0$ we have $d=0$, $B=\frac35I_2$ and
+$\mathbb G(D^2w_0)=\diag(0,\frac53,\frac53)$. Near this matrix the simple eigenvalue $g_1$ of
+$\mathbb G(R)$ is an analytic function of the symmetric matrix $R$, and so is
+$F(R)=\lambda_2\lambda_3=e_2(H)-\lambda_1(\tr H-\lambda_1)$. We want
+\begin{equation}\label{eq:match}
+     g_1(D^2w)=\kappa\,\bigl(\alpha_0-F(D^2w)\bigr).
+\end{equation}
+At $D^2w_0(0)$ the eigenvector of $g_1$ is the $x$ axis, so by \eqref{eq:legendre} the derivative of
+$g_1$ in $w_{xx}$ is $-1$. By the implicit function theorem \eqref{eq:match} is equivalent, near
+$D^2w_0(0)$, $\kappa=0$ and $\alpha_0=\frac49$, to an equation
+\[
+   w_{xx}=\mathcal F(\kappa,\alpha_0,w_{xq},w_{qq})
+\]
+with $\mathcal F$ analytic. For $\kappa=0$ it reads $w_{xx}=0$, since $g_1=0$ exactly when
+$\det\mathbb G=0$. Prescribe $w=w_0$ and $w_x=w_{0,x}$ on $x=0$. These data are analytic near
+$q=0$, and $w_0$ is analytic near $X=0$, where $r=0$ and $\zeta=1$. By the theorem of Cauchy and Kowalevski for an equation solved for its highest derivative in $x$
+\cite[Chapter~1, Section~D]{folland}, with $\kappa$ and $\alpha_0$ carried as additional variables
+in which nothing is differentiated, there is a solution $w^c$, analytic in
+$(X,\kappa,\alpha_0)$ for $|X|\le5s$, $|\kappa|\le\kappa_1$, $|\alpha_0-\frac49|\le\kappa_1$,
+for some $s,\kappa_1>0$. For $\kappa=0$ it is $w_0$, by uniqueness. So $w^c\to w_0$ in $C^4$ on
+$|X|\le5s$ as $\kappa\to0$, uniformly in $\alpha_0$. Let $\mathsf D_j$ be the ball $|X|<js$. Decreasing
+$s$ and $\kappa_1$ we may assume that $\overline{\mathsf D_5}$ lies in the slab and in one period, and
+by (B2) that on it, for $w^c$,
+\begin{equation}\label{eq:Sdef}
+  S:=\alpha_0-F(D^2w^c)\quad\text{satisfies}\quad D^2S\succeq\varsigma I,\qquad
+  \lambda_1<0<\lambda_2\le\lambda_3,\qquad B\succeq\tfrac12I,
+\end{equation}
+for some $\varsigma>0$. Now fix $\alpha_0<\frac49$ with $\frac49-\alpha_0\le\kappa_1$, so close to $\frac49$ that, for $w_0$, the products
+in (B1) and (B3) are below $\alpha_0-\varpi_1$ and $F_0\le\alpha_0-\varpi_1$ in the slab outside
+$\mathsf D_{1/2}$ and its translates by the periods, for some $\varpi_1>0$. Then for small $\kappa$
+\begin{equation}\label{eq:Ssign}
+   S\ge\tfrac12\varpi_1\ \text{on}\ \overline{\mathsf D_5}\setminus\mathsf D_{1/2},\qquad
+   S\le-\tfrac12(\tfrac49-\alpha_0)\ \text{on a fixed ball about}\ 0 .
+\end{equation}
+
+\step{Step 5. Equality only where $S\le0$.} On $\mathsf D_5$ let $w_{\rm loc}=w^c-\eps_2(S^+)^3$ with
+$S^+=\max(S,0)$ and $\eps_2>0$. The function $(S^+)^3$ is of class $C^2$. Its Hessian $\mathcal D$
+vanishes where $S\le0$, and where $S>0$
+\[
+   3\varsigma S^2I\ \preceq\ \mathcal D=6S\,\nabla S\otimes\nabla S+3S^2D^2S\ \preceq\ C_1S\,I .
+\]
+By the last remark of Step~1, along $D^2w^c-\eps\mathcal D$, $0\le\eps\le\eps_2$, the
+matrix $\mathbb G$ increases at the rate $\Theta^T\mathcal D\,\Theta$, where $\Theta$ and
+$\Theta^{-1}$ are bounded. So each eigenvalue of $\mathbb G$ increases, by at least
+$c_2\eps_2S^2$ and at most $C_2\eps_2S$, and the product of the two positive eigenvalues
+$\lambda_2,\lambda_3$ increases by at most $C_3\eps_2S$. Take $\eps_2\le1/(2C_3)$. Then, for
+$w_{\rm loc}$ on $\mathsf D_5$,
+\begin{equation}\label{eq:lift}
+  g_1=\kappa S\ \text{and}\ S_1=S\quad\text{where }S\le0,\qquad
+  \tfrac12S\le S_1\le S\ \text{and}\ g_1\ge\kappa S+c_2\eps_2S^2\quad\text{where }S>0 .
+\end{equation}
+
+\step{Step 6. The rest of the slab.} In this step $\mathsf D_j$ stands for the ball together with
+its translates by the periods. Let $\beta_0\ge0$ be a smooth function of $q$ with the periods
+$20/N$ that vanishes exactly on $|q|\le s$ modulo the periods, and $r_1$ a smooth even function of
+$x$ with $r_1=0$ on $|x|\le s$ and $r_1''>0$ for $s<|x|\le2$. Let
+$W_1=\zeta(x)\bigl(\tfrac12x^2\beta_0(q)+r_1(x)\bigr)$, and let $\eta_c$ be a smooth cut-off equal to
+$1$ on $\mathsf D_3$ and to $0$ outside $\mathsf D_4$. Put
+\[
+     w=w_0-\eps_1W_1+\eta_c\,(w_{\rm loc}-w_0),
+\]
+where the difference $w-w_0$ is extended periodically. We choose $\eps_1$ small, then $\eps_2$ small, then $\kappa_0$ small.
+In the slab $W_{1,xx}=\beta_0+r_1''\ge0$, with a positive lower bound outside $\mathsf D_2$, and
+$W_1=0$ on $\mathsf D_1$. The function $w-w_0$ is $O(\eps_1+\eps_2+\kappa)$ in $W^{2,\infty}$.
+So $B\succeq\frac12I$ everywhere, the bounds on $g_2,g_3,S_2,S_3$ in (i) hold, and outside
+$\mathsf D_1$ all three products stay below $\alpha_0-\frac12\varpi_1$, so $S_1\ge\frac12\varpi_1$
+there. We check that $g_1$ is bounded below outside $\mathsf D_1$. Since
+$g_1g_2g_3=\det\mathbb G=-w_{xx}/\det B$ and $g_2,g_3,\det B$ are bounded, it is enough to bound
+$-w_{xx}$ below in the slab. Outside
+the slab this is (B3). In the slab outside $\mathsf D_4$, $-w_{xx}=\eps_1W_{1,xx}$ is bounded
+below. On $\mathsf D_4\setminus\mathsf D_3$ this changes by $O(\eps_2+\kappa)$ only. On
+$\mathsf D_3\setminus\mathsf D_1$, $-w_{xx}\ge-w_{{\rm loc},xx}\ge g_1(D^2w_{\rm loc})\ge
+c_2\eps_2(\varpi_1/2)^2$ by \eqref{eq:lift} and \eqref{eq:Ssign}. So outside $\mathsf D_1$
+we have $g_1\ge c_3>0$ and $0<S_1\le C$, which gives (iii) there once $\kappa_0C+c_0C^2\le c_3$. On
+$\mathsf D_1$ we have $w=w_{\rm loc}$, and \eqref{eq:lift} gives (iii) where $S>0$, with
+$c_0\le c_2\eps_2$, and (ii) and (iii) where $S\le0$. The set $\{S_1\le-c_0\}$ contains the ball
+of \eqref{eq:Ssign}, whose image in the variables $(x,y)$ has volume bounded below.
+\end{proof}
+
+\subsection{The selections}\label{sec:selections}
+\begin{lemma}\label{lem:select}
+There are selection data with $\Hs<0$.
+\end{lemma}
+\begin{proof}
+Take $\alpha_0$, $\kappa$ and $\psi$ from Lemma~\ref{lem:potential}, with $\kappa$ small, and let
+$H=D^2\psi$, $G=I+H$ and
+\[
+      U=\kappa\,(\alpha_0I-\cof H).
+\]
+The entries of $\cof H$ are $2\times2$ minors of a Hessian. So the columns of $\cof H$ are
+divergence free and its mean is zero, first for smooth $\psi$ and then in $W^{2,\infty}$ by
+mollification. Hence $U$ is symmetric with $\dv U=0$ and $\int U=\kappa\alpha_0I$, which is (S3)
+with $Q=3\kappa\alpha_0$. Choose an orthonormal eigenframe $e_1,e_2,e_3$ of $H$ measurably, for instance by
+orthonormalising in order the projections of the coordinate vectors on the eigenspaces, which are Borel
+functions of $H$. In it the matrices
+$G$ and $U$ are diagonal with entries $g_i$ and $u_i=\kappa S_i$.
+
+Let $\vartheta_i=u_i/g_i$ for $i=2,3$. By (i), $0<\vartheta_i\le C\kappa$. Let $\vartheta_1=1$ where
+$S_1<0$, where $g_1=u_1<0$ by (ii). Where $S_1\ge0$ let $\vartheta_1=u_1/g_1$ if $g_1>0$ and
+$\vartheta_1=0$ if $g_1=0$. By (iii), $0\le\vartheta_1\le1$ and $u_1=\vartheta_1g_1$ in every case.
+The states are triples $\iota=(\iota_1,\iota_2,\iota_3)$ of zeros and ones, with
+\[
+    U_{\iota}=\sum_i\iota_i\,g_i\,e_i\otimes e_i,\qquad P_{\iota}=G-U_{\iota}=\sum_i(1-\iota_i)\,g_i\,e_i\otimes e_i .
+\]
+So $P_{\iota}U_{\iota}=0$, and $P_{\iota}\succeq0$ if $\iota_1=1$ wherever
+$g_1<0$. We use two rules.
+
+\emph{Rule A}, where $\vartheta_1+\vartheta_2+\vartheta_3\le1$. Then $g_1\ge0$. The states are
+$(1,0,0)$, $(0,1,0)$, $(0,0,1)$ and $(0,0,0)$ with weights $\vartheta_1,\vartheta_2,\vartheta_3$ and
+$1-\sum\vartheta_i$. Any two of these four matrices differ on at most two of the three axes. Such a
+law is the law of a local laminate satisfying (S2): choose two states of positive weights
+$\omega,\omega'$, and let the two children carry the weight $\omega+\omega'$ on the one or on the
+other of the two states and agree with the parent on the remaining states, with proportions
+$\omega/(\omega+\omega')$ and $\omega'/(\omega+\omega')$. The means of the children differ on at
+most two axes, and the third axis is the normal. Each child has one state fewer. Repeat. Every state
+has $e_2(U_{\iota})=0$.
+
+\emph{Rule B}, where $\vartheta_1+\vartheta_2+\vartheta_3>1$. Let $\iota_1$ be $1$ with
+probability $\vartheta_1$, independently of $(\iota_2,\iota_3)$, which takes the values
+$(1,0)$, $(0,1)$, $(0,0)$ with probabilities $\vartheta_2$, $\vartheta_3$,
+$1-\vartheta_2-\vartheta_3$. Values of probability zero are left out. Where $\vartheta_1<1$ the first
+fork separates $\iota_1=1$ from $\iota_1=0$. The
+means of its children differ by $g_1e_1\otimes e_1$, and its normal is $e_2$. The forks below it
+separate the values of $(\iota_2,\iota_3)$. Their children differ on the axes $e_2,e_3$
+only, and their normal is $e_1$. So (S2) holds. The value $\iota_1=0$ occurs only where
+$\vartheta_1<1$, where $g_1\ge0$. The mean of $e_2(U_{\iota})$ over the states is
+\[
+   \vartheta_1g_1\,(\vartheta_2g_2+\vartheta_3g_3)=u_1(u_2+u_3)=\kappa^2S_1(S_2+S_3).
+\]
+In both rules (S1) holds and the mean of $U_{\iota}$ over the states is
+$\sum\vartheta_ig_i\,e_i\otimes e_i=U$. The local laminates have at most seven forks and depend
+measurably on $y$.
+
+Where $S_1<0$ we have $\vartheta_1=1$ and Rule B applies. There the mean of $e_2$ is negative, and
+at most $-2c_0^2\kappa^2$ on the set $\{S_1\le-c_0\}$ of volume at least $c_0$. Rule B also applies
+where $S_1\ge0$ and $\sum\vartheta_i>1$. There $\vartheta_1>1-2C\kappa$, while by (iii)
+$\vartheta_1\le\kappa/(\kappa+c_0S_1)$. So $S_1\le C'\kappa^2$ and the mean of $e_2$ is at most
+$C''\kappa^4$. Altogether $\Hs\le-2c_0^3\kappa^2+C''\kappa^4<0$ for $\kappa$ small.
+\end{proof}
+
+\subsection{One periodic cell}\label{sec:real}
+For a measurable field $A$ of symmetric matrices on $\Tt$ with $c_AI\preceq A\preceq c_A^{-1}I$, $c_A>0$, let
+$A^{\rm eff}$ be its effective tensor. Then for $v\in\R^3$
+\begin{equation}\label{eq:twoforms}
+  v\cdot A^{\rm eff}v=\inf_{\phi}\int_{\Tt}(v+\nabla\phi)\cdot A\,(v+\nabla\phi)
+     =\sup_{j}\int_{\Tt}\bigl(2v\cdot j-j\cdot A^{-1}j\bigr),
+\end{equation}
+over smooth periodic functions $\phi$ and smooth periodic solenoidal fields $j$. The first formula is
+the minimum property of Lemma~\ref{lem:field}, which holds for $A$ by the lemma of Lax and Milgram as
+in Step~1 of Proposition~\ref{prop:limit}, and density. For the second, $2e\cdot j-j\cdot A^{-1}j\le e\cdot Ae$
+pointwise, with equality for $j=Ae$, and $\int e\cdot j=v\cdot\int j$ when $e-v$ is a gradient.
+The constant trials give $c_AI\preceq A^{\rm eff}\preceq c_A^{-1}I$. For two such fields $A,A'$, the
+first formula for $A$ with the minimiser of $A'$ gives
+$v\cdot(A^{\rm eff}-A'^{\rm eff})v\le c_A^{-2}\|A-A'\|_\infty|v|^2$, so the effective tensor is
+continuous in $L^\infty$.
+
+\begin{lemma}\label{lem:hom}
+\begin{enumerate}\itemsep0pt
+\item[\textup{(a)}] If $A_k\to A$ almost everywhere, with the same bounds, then $A_k^{\rm eff}\to A^{\rm eff}$.
+\item[\textup{(b)}] Let $\Tt$ be the union, up to a null set, of finitely many disjoint open sets
+$O_i$ with null boundaries, and let $A_i$ be $\Z^3$-periodic fields with the same bounds. Let
+$A^{(m)}(x)=A_i(mx)$ for $x\in O_i$. Then $(A^{(m)})^{\rm eff}\to\bar A^{\rm eff}$ as
+$m\to\infty$, where $\bar A=A_i^{\rm eff}$ on $O_i$, a field with the same bounds.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) For a fixed smooth trial in either formula of \eqref{eq:twoforms} the integral converges by
+dominated convergence. Optimise over the trials afterwards.
+
+(b) Fix $v$, a smooth $\phi$ and $\eps'>0$, and let $V=v+\nabla\phi$. For each $i$ choose
+smooth $\Z^3$-periodic functions $\omega_i^1,\omega_i^2,\omega_i^3$ such that the matrix with entries
+$a_i^{kl}=(e_k+\nabla\omega_i^k)\cdot A_i\,(e_l+\nabla\omega_i^l)$ has mean within $\eps'$ of
+$A_i^{\rm eff}$. Choose smooth $\zeta_i$ with compact support in $O_i$, $0\le\zeta_i\le1$, equal to
+$1$ outside a set of measure $\tau$. Use the trial function
+\[
+   \phi_m(x)=\phi(x)+\frac1m\sum_i\zeta_i(x)\sum_kV_k(x)\,\omega_i^k(mx) .
+\]
+Where $\zeta_i=1$ we have $v+\nabla\phi_m=\sum_kV_k(x)\,(e_k+\nabla\omega_i^k)(mx)+O(1/m)$, and the
+energy density is $\sum_{k,l}V_kV_l\,a_i^{kl}(mx)+O(1/m)$. The bounded periodic functions
+$a_i^{kl}(mx)$ converge weakly to their means. Elsewhere the density is bounded, for large $m$, by a
+constant independent of $\tau$. Hence
+$\limsup_m v\cdot(A^{(m)})^{\rm eff}v\le\int V\cdot\bar AV+C\eps'+C_{\eps'}\tau$. Let $\tau\to0$,
+then $\eps'\to0$, then take the infimum over $\phi$. The opposite inequality is proved in the same
+way from the second formula. For a smooth solenoidal $j$ the trial current is
+\[
+   j_m(x)=j(x)+\operatorname{curl}\Bigl(\frac1m\sum_i\zeta_i(x)\sum_kj_k(x)\,\mathbf a_i^k(mx)\Bigr),
+\]
+where the smooth periodic vector potentials $\mathbf a_i^k$ are such that $e_k+\operatorname{curl}\mathbf a_i^k$
+approximates in $L^2$ the current $p_i^k$ of the cell problem of $A_i$ with mean current $e_k$. The
+matrix with entries $\int p_i^k\cdot A_i^{-1}p_i^l$ is $(A_i^{\rm eff})^{-1}$. Such potentials exist because a periodic
+solenoidal field with mean zero is an $L^2$ limit of curls of trigonometric polynomials.
+\end{proof}
+
+\begin{proposition}\label{prop:real}
+Let $y\mapsto\Ls(y)$ be a measurable field of laminates of the two phases on $\Tt$, of bounded rank.
+Let $K_y(\sigma)$ be the tensor of $\Ls(y)$, $K(\sigma)$ the effective tensor of the coefficient
+$y\mapsto K_y(\sigma)$, and $\bar f$ the mean over $y$ of the volume fraction of the phase $\sigma$.
+For every finite set $\Sigma\subset(0,\infty)$ and every $\eps>0$ there is a cubic cell $S$ with
+$\bigl||S|-\bar f\bigr|<\eps$ and
+\[
+    \frac3{\tr\bigl(K(\sigma)^{-1}\bigr)}-\eps\ \le\ \sigma_S(\sigma)\ \le\ \frac{\tr K(\sigma)}3+\eps
+       \qquad(\sigma\in\Sigma),
+\]
+where $K_S(\sigma)=\sigma_S(\sigma)I$.
+\end{proposition}
+Measurable means that the trees are subtrees of one finite tree, and that the leaf labels, the
+normals and the proportions, which may degenerate to $0$ or $1$, are measurable in $y$.
+\begin{proof}
+Call a pair $(K(\cdot),f)$ \emph{approximable} if for every $\eps$ there is a measurable
+$A\subset\Tt$ with $\bigl||A|-f\bigr|<\eps$ and $|K_A(\sigma)-K(\sigma)|<\eps$ for $\sigma\in\Sigma$.
+
+\step{Laminates are approximable.} By induction on the rank. A pure phase is the cell $\Tt$ or
+$\emptyset$. Let the root have proportions $\theta,1-\theta$ and a normal $n=k/|k|$ with $k\in\Z^3$.
+Let $O_1=\{x:\ k\cdot x\in(0,\theta)\bmod1\}$ and $O_2$ the complementary open slabs. The coefficient
+equal to constant tensors $K_1$ on $O_1$ and $K_2$ on $O_2$ has as effective tensor the lamination
+formula, the fields being constant on each $O_i$ as in Lemma~\ref{lem:fork}. If $A_1,A_2$ are cells
+for the two subtrees, let $A^{(m)}=\{x\in O_i:\ mx\in A_i\}$. By Lemma~\ref{lem:hom}(b),
+$K_{A^{(m)}}(\sigma)$ tends to the lamination formula of $K_{A_1}(\sigma)$ and $K_{A_2}(\sigma)$, and
+$|A^{(m)}|\to\theta|A_1|+(1-\theta)|A_2|$. The lamination formula is continuous in the tensors and in
+$n$, and the rational directions are dense.
+
+\step{Fields of laminates.} If $\Ls(y)$ is constant on each cube of a partition of $\Tt$ into cubes
+of side $1/k$, then Lemma~\ref{lem:hom}(b), with the cubes as the $O_i$ and the cells just found, and the
+continuity of the effective tensor in $L^\infty$, show that $(K,\bar f)$ is approximable. In general let $\pi(y)$ collect the labels, normals and
+proportions of $\Ls(y)$, a bounded measurable vector. In each cube $O$ of side $1/k$ choose a point
+$y_O$ at which $|\pi(y_O)-\bar\pi_O|^2$ is at most twice the mean of $|\pi-\bar\pi_O|^2$ over $O$,
+where $\bar\pi_O$ is the mean of $\pi$ over $O$. Let $\pi_k=\pi(y_O)$ on $O$. Then $\pi_k\to\pi$ in
+$L^2$, because the means over the cubes do, and almost everywhere along a subsequence. The labels
+are then eventually equal, the tensors of the sampled laminates converge to $K_y(\sigma)$ almost
+everywhere, and so do the fractions. By Lemma~\ref{lem:hom}(a), $(K,\bar f)$ is approximable.
+
+\step{Cubic symmetry.} Let $A$ be a cell for $(K,\bar f)$ and $\eps$. The set
+$\Delta=\{0<x_3<x_2<x_1<\frac12\}$ and its images $g\Delta$ under the $48$ signed permutation matrices
+$g$ are disjoint and fill $\Tt$ up to a null set. Let
+\[
+     S^{(m)}=\bigcup_g\,\{x\in g\Delta:\ m\,g^{-1}x\in A\}.
+\]
+It is cubic. On $g\Delta$ its coefficient is $A_g(mx)$, where
+$A_g(y)=1+h\chi_A(g^{-1}y)$ is $\Z^3$-periodic with effective tensor $gK_A(\sigma)g^T$. By
+Lemma~\ref{lem:hom}(b), $\sigma_{S^{(m)}}(\sigma)\to\bar s(\sigma)$, where $\bar s(\sigma)I$ is the
+effective tensor of the coefficient equal to $gK_A(\sigma)g^T$ on $g\Delta$, a multiple of $I$ by
+symmetry. The constant trials in \eqref{eq:twoforms} give
+$3/\tr(K_A(\sigma)^{-1})\le\bar s(\sigma)\le\tr K_A(\sigma)/3$, since the mean of $gMg^T$ over
+the $48$ matrices $g$ is $(\tr M/3)I$. Also $|S^{(m)}|\to|A|$. Given $\eps$, take $A$ so accurate that these two bounds for $\bar s(\sigma)$,
+which are continuous in $K_A(\sigma)$, are within $\eps/2$ of those of the statement, and then $m$ so
+large that $\sigma_{S^{(m)}}(\sigma)$ and $|S^{(m)}|$ are within $\eps/2$ of $\bar s(\sigma)$ and $|A|$.
+\end{proof}
+
+\subsection{Proof of Theorem \texorpdfstring{\ref{thm:cell}}{3}}
+Take the selection data of Lemma~\ref{lem:select}, with $t$ and $\beta<L(t)$ given by
+\eqref{eq:beta}, and let $\eta=(L(t)-\beta)/4$. Let $C,b_1$ be as in Proposition~\ref{prop:limit}
+and fix $b\le b_1$ with $Cb\le\eta$. The laminates $\Ls_b(y)$ of Section~\ref{sec:select} form a
+measurable field of rank at most $N_0+3$ with $\bar f=1-b$. Apply Proposition~\ref{prop:real} with
+$\Sigma=\{1+1/b,\,1+2/b\}$ and $\eps\to0$. It gives cubic cells $S_\eps$ with
+$b_\eps=1-|S_\eps|\to b$ whose conductivities at $1+c/b$ lie within $\eps$ of the interval of
+Proposition~\ref{prop:limit}. By \eqref{eq:secant} a conductivity function has slope at most $1$ on
+$[1,\infty)$, so the conductivities of $S_\eps$ at $1+c/b_\eps$ differ from those at $1+c/b$ by at
+most $c\,|1/b_\eps-1/b|\to0$. The expression \eqref{eq:score} is continuous in $b$ and in the two
+conductivities. Hence $\Bs_t(S_\eps)$, formed with $b_\eps$, satisfies
+$\limsup_{\eps\to0}\Bs_t(S_\eps)\le\beta+Cb\le L(t)-3\eta$. For small $\eps$ the cell $S_\eps$
+has $\Bs_t\le L(t)-\eta$, and $b_\eps\le2b$ is as small as we please. \qed
+
+\section{Free volume fractions: proof of Theorem \texorpdfstring{\ref{thm:main}}{1}}\label{sec:free}
+Let $t,\eta$ be as in Theorem~\ref{thm:cell} and let $b_0$ be given by Theorem~\ref{thm:laminates}
+for this $t$ and $\delta=\eta/2$. Let $S$ be a cubic cell of Theorem~\ref{thm:cell} with
+$b=1-|S|<\min(b_0,\frac12)$, so that
+\begin{equation}\label{eq:gap}
+    \Bs_t(S)\le L(t)-\eta\qquad\text{and}\qquad\Bs_t(\Ls')\ge L(t)-\tfrac12\eta
+\end{equation}
+for every laminate $\Ls'$ in which the phase $\sigma$ has volume fraction exactly $f=1-b$. Let
+\[
+   \sigma_1=1+\frac1b,\qquad\sigma_2=1+\frac2b,\qquad\sigma_0=1+\omega,\qquad
+   \omega=\frac{\eta\,b^3}{1600},\qquad \eps=\frac{\eta\,\omega\,b^3}{3200} .
+\]
+Suppose that a laminate $\Ls$, in which the phase $\sigma$ has volume fraction $p$, satisfies
+$|\sigma_\Ls(\sigma_i)-\sigma_*(\sigma_i)|<\eps$ for $i=0,1,2$.
+
+\emph{The fraction.} By \eqref{eq:secant} at $h=\omega$, the numbers
+$(\sigma_*(\sigma_0)-1)/\omega$ and $(\sigma_\Ls(\sigma_0)-1)/\omega$ lie in $[f/(1+\omega),f]$ and
+$[p/(1+\omega),p]$. For a pure phase, $p=0$ or $1$, this holds too, since then $\sigma_\Ls(1+h)=1+ph$.
+The two numbers differ by less than $\eps/\omega$. Hence $|p-f|\le\omega+2\eps/\omega=:\tau$.
+
+\emph{A correcting layer.} If $p>f$ layer $\Ls$ with the phase $1$ in proportion
+$\theta=(p-f)/p$. If $p<f$ layer it with the phase $\sigma$ in proportion $\theta=(f-p)/(1-p)$.
+The direction is arbitrary. The result is a laminate $\Ls'$ with fraction exactly $f$, and
+$\theta\le\tau/b$. For $\sigma>1$ the tensor $K$ of $\Ls$ has eigenvalues in $[1,\sigma]$, and the
+tensor $K'$ of $\Ls'$ lies between the harmonic and the arithmetic mean of $K$ and the added phase,
+with weights $1-\theta$ and $\theta$. This gives
+$\tr K'\le\tr K+3\theta(\sigma-1)$ and $\tr K'\ge\tr K-3\theta\sigma(\sigma-1)$, so
+\[
+   |\sigma_{\Ls'}(\sigma_c)-\sigma_\Ls(\sigma_c)|\le\theta\,\sigma_c(\sigma_c-1)\le\frac{6\tau}{b^3}\qquad(c=1,2).
+\]
+
+\emph{The contradiction.} By \eqref{eq:score}, $\Bs_t$ is affine in the two conductivities with
+coefficients $6(1+t)^2/(1-b)$ and $-\frac34(1+2t)^2/(1-b)$, of total size at most $33$. Hence
+\[
+  \Bs_t(\Ls')\le\Bs_t(S)+33\Bigl(\eps+\frac{6\tau}{b^3}\Bigr)
+    \le L(t)-\eta+33\,\eps+\frac{198\,\omega}{b^3}+\frac{396\,\eps}{\omega\,b^3}<L(t)-\frac\eta2 ,
+\]
+by the choice of $\omega$ and $\eps$. This contradicts \eqref{eq:gap}. So no laminate is within
+$\eps$ of $\sigma_*$ at the three contrasts, which proves Theorem~\ref{thm:main}. \qed
+
+The proof gives slightly more. The cell is separated by the affine inequality \eqref{eq:gap} from
+the closed convex hull of the pairs of conductivities of all laminates of its volume fraction. The
+third contrast is used only to compare volume fractions.
+
+\section{The formal statement}\label{sec:lean}
+The following statement has been proved in Lean \cite{lean}, version 4.36.0, with Mathlib
+\cite{mathlib}, as the theorem \texttt{Milton.P4.answer}, with no axioms beyond the three standard
+ones (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). We print it with the definitions
+on which it rests. The three blocks below lie in the namespaces \texttt{Milton.Transport},
+\texttt{Milton.P6} and \texttt{Milton.P4}. The sources and the checks of this paper are in the repository
+\begin{center}\url{https://github.com/philippbogdan/milton-composites}\end{center}
+with the statement in \texttt{Milton/Targets/P4.lean} and \texttt{Milton/Defs}, and the proof in
+\texttt{Milton/P4}, ending with \texttt{Answer.lean}.
+
+\emph{Laminates.} A tree, its validity, the compatible leaf fields and the energy of a tree:
+{\footnotesize
+\begin{verbatim}
+abbrev X (d m : ℕ) := Fin m → Fin d → ℝ
+
+inductive Tree (d : ℕ) where
+  | leaf (b : Bool)
+  | node (n : Fin d → ℝ) (θ : ℝ) (l r : Tree d)
+
+variable {d m : ℕ}
+
+def rankOne (n : Fin d → ℝ) (a : Fin m → ℝ) : X d m := fun j i => n i * a j
+
+namespace Tree
+
+def Valid : Tree d → Prop
+  | leaf _ => True
+  | node n θ l r => (∑ i, n i ^ 2) = 1 ∧ 0 < θ ∧ θ < 1 ∧ l.Valid ∧ r.Valid
+
+def frac : Tree d → ℝ
+  | leaf b => if b then 1 else 0
+  | node _ θ l r => θ * l.frac + (1 - θ) * r.frac
+
+def Leaf : Tree d → Type
+  | leaf _ => Unit
+  | node _ _ l r => Sum l.Leaf r.Leaf
+
+def label : (t : Tree d) → t.Leaf → Bool
+  | leaf b, _ => b
+  | node _ _ l r, x => Sum.elim l.label r.label x
+
+def avg : (t : Tree d) → (t.Leaf → ℝ) → ℝ
+  | leaf _, u => u ()
+  | node _ θ l r, u =>
+      θ * l.avg (fun x => u (Sum.inl x)) + (1 - θ) * r.avg (fun x => u (Sum.inr x))
+
+/-- Child means have the parent as barycentre. Each field jump is
+parallel to the prescribed normal. -/
+def Compatible : (t : Tree d) → X d m → (t.Leaf → X d m) → Prop
+  | leaf _, F, u => u () = F
+  | node n θ l r, F, u => ∃ a : Fin m → ℝ,
+      l.Compatible (F + (1 - θ) • rankOne n a) (fun x => u (Sum.inl x)) ∧
+      r.Compatible (F - θ • rankOne n a) (fun x => u (Sum.inr x))
+
+end Tree
+
+def treePower (t : Tree d) (L : Bool → X d m → ℝ) (F : X d m) : ℝ :=
+  sInf {r | ∃ u : t.Leaf → X d m, t.Compatible F u ∧
+    r = t.avg (fun x => L (t.label x) (u x))}
+\end{verbatim}
+}
+\emph{The cell.} Gradients on the torus, the mean, and the cell problem:
+{\footnotesize
+\begin{verbatim}
+abbrev T := UnitAddTorus (Fin 3)
+abbrev H := Lp ℂ 2 (volume : Measure T)
+abbrev W := PiLp 2 (fun _ : Fin 3 => H)
+
+def load (e : Fin 3 → ℂ) : W :=
+  WithLp.toLp 2 fun i => Lp.const 2 (volume : Measure T) (e i)
+
+def mode (k : Fin 3 → ℤ) : H := UnitAddTorus.mFourierLp 2 k
+
+def G : Submodule ℂ W :=
+  (Submodule.span ℂ (Set.range (fun k : Fin 3 → ℤ =>
+    (WithLp.toLp 2 fun i => (k i : ℂ) • mode k : W)))).topologicalClosure
+
+def mean (J : W) (i : Fin 3) : ℂ := ∫ x : T, (J i) x
+
+def Solves (s : Set T) (z : ℂ) (e : Fin 3 → ℂ) (E J : W) : Prop :=
+  E - load e ∈ G ∧ J ∈ Gᗮ ∧
+    ∀ i, ∀ᵐ x : T, (J i) x = (if x ∈ s then z else 1) * (E i) x
+\end{verbatim}
+}
+\emph{The statement.}
+{\footnotesize
+\begin{verbatim}
+abbrev Ratio := Set.Ioi (0 : ℝ)
+
+def scalarPhase (z : ℝ) (b : Bool) (F : X 3 1) : ℝ :=
+  (if b then z else 1) * ∑ i, (F 0 i) ^ 2
+
+def basisLoad (i : Fin 3) : X 3 1 := fun _ => Pi.single i 1
+
+/-- One third of the full trace. Competing trees can be anisotropic. -/
+def reading (t : Transport.Tree 3) (z : Ratio) : ℝ :=
+  (∑ i, treePower t (scalarPhase z.val) (basisLoad i)) / 3
+
+/-- A single cubical period and the exact equilibrium problem on each load.
+Only the mean current is required to be isotropic. -/
+def specimen (S : Set P6.T) (s : Ratio → ℝ) : Prop :=
+  MeasurableSet S ∧ 0 < volume.real S ∧ volume.real S < 1 ∧
+  ∀ z : Ratio, ∀ e : Fin 3 → ℂ, ∃ E J,
+    P6.Solves S (z.val : ℂ) e E J ∧ ∀ i, P6.mean J i = (s z : ℂ) * e i
+
+/-- The product topology allows every finite list of real readings.
+One valid tree must serve the list, with no restriction on its fraction. -/
+def Answer : Prop :=
+  ∃ S s, specimen S s ∧ s ∉ closure (reading '' {t | t.Valid})
+\end{verbatim}
+}
+In words: there are a measurable set $S\subset\Tt$ with $0<|S|<1$ and a function $s$ on
+$(0,\infty)$ such that for every $\sigma>0$ and every complex applied field $e$ the cell problem on $S$ has a
+solution with mean current $s(\sigma)e$, and $s$ does not lie in the closure, for pointwise
+convergence on $(0,\infty)$, of the functions $\sigma\mapsto\tr K_\Ls(\sigma)/3$ over all laminates
+$\Ls$. A laminate is a finite binary tree with unit normals and proportions in $(0,1)$, and its
+energy is the minimum of Lemma~\ref{lem:field} over the fields of Section~\ref{sec:fields}. This is
+Theorem~\ref{thm:main} without the cubic symmetry of the cell and without the explicit contrasts.
+Theorems~\ref{thm:laminates} and~\ref{thm:cell} in the form stated here are not part of the formal
+statement. The formal proof has the same two parts, a bound on signed area uniform over all
+laminates and a cell made from a periodic Hessian. It differs in two respects. It recovers the
+volume fraction of a laminate from its conductivities at contrasts tending to $1$, and then tests
+each laminate at $1+1/d$ and $1+2/d$ with $d$ the volume fraction of its phase of conductivity $1$, where Section~\ref{sec:free}
+uses a correcting layer. And its estimate over laminates takes the conductivity at $1+d^4$ as a
+further input, which Theorem~\ref{thm:laminates} does not need.
+
+\smallskip
+\textbf{Checks.} The single command \texttt{checks/run.sh} in the files that accompany this paper
+recomputes the constants printed here and tests the identities, symbolically or in exact rational
+arithmetic where that is possible and numerically on a stated number of cases otherwise. It does not
+prove the estimates of Section~\ref{sec:lam}. The table \texttt{checks/TABLE.md}
+lists each item with its check. A separate numerical search for laminates with small
+$\Bs_t$, at $t=0.36$, $0.40$, $0.45$ (\texttt{checks/search}), found nothing against
+Theorem~\ref{thm:laminates}. Six laminates that it found at $b=10^{-3}$ and $10^{-4}$, of $7$ to $67$
+forks, are kept with exact rational data: their $\Bs_t$ lies below $L(t)$ by between $0.04\,b^{1/2}$ and
+$0.12\,b^{1/2}$.
+
+\smallskip
+\textbf{Use of generative AI.} Generative AI tools were used to develop and check mathematical
+arguments, write the Lean proof and the computational checks, and draft the manuscript.
+
+\begin{thebibliography}{99}\itemsep1pt
+\bibitem{an} G. Alessandrini and V. Nesi, Univalent $\sigma$-harmonic mappings, Arch. Ration. Mech.
+Anal. 158 (2001), 155 to 171.
+\bibitem{bergman} D. J. Bergman, The dielectric constant of a composite material: a problem in
+classical physics, Phys. Rep. 43 (1978), 377 to 407.
+\bibitem{b26} P. Bogdan, On fourteen problems in the theory of composites, arXiv:2611.29402 (2026).
+\bibitem{bmn} M. Briane, G. W. Milton and V. Nesi, Change of sign of the corrector's determinant for
+homogenization in three-dimensional conductivity, Arch. Ration. Mech. Anal. 173 (2004), 133 to 150.
+\bibitem{bn} M. Briane and V. Nesi, Is it wise to keep laminating?, ESAIM Control Optim. Calc. Var.
+10 (2004), 452 to 477.
+\bibitem{folland} G. B. Folland, Introduction to Partial Differential Equations, second edition,
+Princeton University Press, 1995.
+\bibitem{gp} K. Golden and G. Papanicolaou, Bounds for effective parameters of heterogeneous media
+by analytic continuation, Comm. Math. Phys. 90 (1983), 473 to 491.
+\bibitem{kern} C. Kern, Sign reversal of the effective Hall coefficient in laminates, Phys. Rev. B
+108 (2023), 235303.
+\bibitem{lean} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, in
+Automated Deduction, CADE 28, Lecture Notes in Computer Science 12699, Springer, 2021, 625 to 635.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in Proceedings of the 9th
+ACM SIGPLAN International Conference on Certified Programs and Proofs, 2020, 367 to 381.
+\bibitem{milton81} G. W. Milton, Bounds on the complex permittivity of a two-component composite
+material, J. Appl. Phys. 52 (1981), 5286 to 5293.
+\bibitem{milton86} G. W. Milton, A proof that laminates generate all possible effective conductivity
+functions of two-dimensional, two-phase media, in Advances in Multiphase Flow and Related Problems
+(G. Papanicolaou, ed.), SIAM, Philadelphia, 1986, 136 to 146.
+\bibitem{book} G. W. Milton, The Theory of Composites, Cambridge University Press, 2002.
+\bibitem{milton} G. W. Milton, Some open problems in the theory of composites, Philos. Trans. R. Soc.
+A 379 (2021), 20200115. arXiv:2008.03394.
+\end{thebibliography}
+\end{document}

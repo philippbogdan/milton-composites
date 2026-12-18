@@ -1,0 +1,802 @@
+\input{face}
+\usepackage{float,caption,alltt}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=5pt}
+\hypersetup{pdfauthor={Philipp Bogdan},pdftitle={Four rectangles that no laminate reproduces: negative answers to Milton's Problems 5, 2 and 1},pdfdisplaydoctitle=true}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\bav}[1]{\big\langle #1\big\rangle}
+\newcommand{\E}{\mathcal E}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Y}{\mathbf Y}
+\newcommand{\Jc}{\mathcal J}
+\newcommand{\sq}{\square}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\re}{Re}
+\newcommand{\Lean}[1]{\par\smallskip\textit{Lean.} #1\par}
+\newcommand{\Milton}[2]{\par\smallskip\begingroup\leftskip=1em\rightskip=.6em\itshape
+#2\par\endgroup\smallskip}
+\newcommand{\fig}[1]{\includegraphics{#1}}
+\numberwithin{equation}{section}
+\newtheorem*{thmprime}{Theorem~\ref{thm:p2}$'$}
+\begin{document}
+\Face{Four rectangles that no laminate reproduces: negative answers to Milton's Problems 5, 2 and 1}{December 2026}
+
+\textbf{Abstract.}
+One periodic cell of four rectangles answers three planar problems of Milton in the negative.
+No laminate, of any rank, layer directions and proportions, approaches its conductivity law (Problem~5).
+With $2$ coupled potentials, the least possible number, its effective tensor at volume fraction $11/25$ lies outside the lamination closure, and for a second pair of phases outside the closure of the laminates of all fractions (Problem~2, where Cao used $16$ potentials and has a cell at every fraction), and it gives two positive definite quadratic forms on $\R^{2\times4}$, the gradients of maps from the plane to $\R^4$, whose minimum has $QW<RW$ (Problem~1, where Cao used $\R^{2\times32}$).
+With $1$ potential the opposite holds for every pair of positive definite planar phases, ordered or not, commuting or not: each cell has the effective tensor of an explicit laminate of rank at most two, and the set of effective tensors at each fraction is given in closed form.
+Lean~4 proofs cover the three negative answers in the forms printed in Section~\ref{sec:lean}.
+
+\begin{figure}[H]
+\centering
+\fig{fig/hero.pdf}
+\caption{The cell, with phase~1 hatched, and the laminates, on the axis of the mean squared residual $R$ of \eqref{eq:Rbound}. In the cell $R=0$ (Lemma~\ref{lem:res}). In every laminate $R\ge1/225$ (Lemma~\ref{lem:tree}). The laminate drawn stands for all of them, and the fine hatch in it is a finer laminate.}\label{fig:hero}
+\end{figure}
+
+\section{A tensor can be matched, a law cannot}\label{sec:intro}
+
+Take the checkerboard of two isotropic conductors $1$ and $x$. Its effective conductivity is $\sqrt x\,I$ \cite{dykhne,keller}. At $x=4$ a laminate of rank two has the same tensor $2I$: two stacks of layers with normal $e_1$, holding the fractions $\varphi=(3-\sqrt5)/6$ and $1-\varphi$ of the conductor $x$, layered in equal shares with normal $e_2$ (Figure~\ref{fig:stack}). Keep both geometries and change $x$.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{checkerboard} & \multicolumn{2}{c}{the laminate of Figure~\ref{fig:stack}}\\
+ & along $e_1$ & along $e_2$ & along $e_1$ & along $e_2$\\
+\midrule
+conductors $1$ and $4$ & $2$ & $2$ & $2$ & $2$\\
+conductors $1$ and $9$ & $3$ & $3$ & $81/29$ & $29/9$\\
+\bottomrule
+\end{tabular}
+\caption{Effective conductivities of two fixed geometries.}\label{tab:board}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\fig{fig/stack.pdf}
+\caption{A checkerboard and the laminate of rank two with the same effective tensor at $x=4$. The conductor $x$ is hatched.}\label{fig:stack}
+\end{figure}
+
+For one pair of conductors the laminate reproduces the cell. For the next pair it does not. Whether some laminate has the effective tensor of a cell, at fixed conductors, is a question about a \emph{tensor}. Whether one laminate has it for all conductors at once is a question about a \emph{law}, the function $(\sigma_1,\sigma_2)\mapsto\sigma_*$. Milton's Problems 2 and 5 ask the two questions \cite{milton}, and Problem~1 puts the first of them in the language of energies. For two isotropic planar phases laminates approximate every law \cite[discussion after (3.10)]{milton}. Where each of the fourteen problems of \cite{milton} stands is set out in \cite{bogdan}.
+
+\textbf{Results.} Move the two cuts of the checkerboard to $2/5$ of the width and $1/5$ of the height (Figure~\ref{fig:hero}). For anisotropic phases:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item no laminate, and no limit of convex combinations of laminates, has the law of this cell (Theorem~\ref{thm:p5}, Problem~5),
+\item with two coupled potentials and one explicit pair of phases, no laminate of the same fraction comes within $5\cdot10^{-31}$ of its effective tensor (Theorem~\ref{thm:p2}, Problem~2), and for a second explicit pair no laminate of any fraction does (Theorem~\ref{thm:p2}$'$),
+\item two quadratic wells on $\R^{2\times4}$ built from the first pair have $QW<RW$ at an explicit matrix, and the wells can be taken homogeneous, again explicitly (Theorem~\ref{thm:p1}, Corollary~\ref{cor:hom} and the explicit pair after it, Problem~1),
+\item with one potential every cell of every pair of phases has the effective tensor of a laminate of rank at most two (Theorem~\ref{thm:one}).
+\end{itemize}
+Milton records the case of two potentials as open \cite[Remark~2.1]{milton} and asks for the least number of potentials at which the two closures differ \cite[Remark~2.3]{milton}. For seven phases, and with the tensors $K_j$ of his (2.6) in place of the $L_j$, he records that the two closures differ already for three potentials, by a variant of an example of \v{S}ver\'ak \cite{sverak}. For positive definite phases, as in Problem~2, the second and fourth results give the answer two, for the closures at a fixed fraction and for the closures over all fractions. Remark~2.3 also admits semidefinite phases, and for those one potential is not decided here. The third result is for matrices with four columns, and matrices with two or three columns are not decided by it.
+
+Cao answered Problems 1 and 2 first, with $32$ columns and $16$ potentials \cite{cao}. His theorems are stated before ours in Sections \ref{sec:p2} and \ref{sec:p1}. They are not stated for Problem~5, and we do not know whether his obstruction passes to the law of one potential. The proofs are complete, apart from the classical facts cited where they are used. The one argument behind the three negative answers is an inequality on trees, Lemma~\ref{lem:tree}: a polynomial that is affine along every layering, and a separately convex function that forces its mean absolute value up.
+
+\textbf{Conventions.} Vectors are columns, $a\cdot b$ is the Euclidean product, $J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ is the quarter turn, $\|\cdot\|$ is the operator norm of a matrix and the $L^2$ norm of a function, and $A\preceq B$ is the order of symmetric matrices. Phase~1 is the phase of volume fraction $f$, and the other is phase~0.
+
+\section{Cells, laminates and one decomposition}\label{sec:setup}
+
+Let $\Omega$ be a probability space with mean $\av{\cdot}$ and let $\chi:\Omega\to\{0,1\}$ mark phase~1, so $f=\av\chi$. A \emph{geometry} is $\Omega$, $\chi$ and a family of projections $\Pi_j$ of $L^2(\Omega)$ with unit vectors $n_j\in\R^2$, of one of two kinds.
+
+\emph{Cell.} $\Omega=[0,1)^2$ with opposite sides identified and Lebesgue measure, and $\chi$ is measurable. The index $j$ runs over the lines through the origin that contain a nonzero frequency $\nu\in\Z^2$, $n_j$ is a unit vector on the line, and $\Pi_j$ is the orthogonal projection onto the closed span of the modes $e^{2\pi i\nu\cdot x}$ with $\nu\ne0$ on the line.
+
+\emph{Laminate.} A finite binary tree. Each leaf carries a label in $\{0,1\}$. Each internal node $j$ carries a unit normal $n_j$ and a share $\theta_j\in(0,1)$ for its first child, the second child receiving $1-\theta_j$. $\Omega$ is the set of leaves, a leaf weighs the product of the shares along its branch, and $\chi$ is the label. For a function $\phi$ on the leaves, $\Pi_j\phi$ equals, on the leaves below a child of $j$, the mean of $\phi$ below that child minus its mean below $j$, and it vanishes on all other leaves. The \emph{rank} is the depth of the tree. A laminate of rank one is a \emph{simple laminate}.
+
+In both cases the $\Pi_j$ are orthogonal projections with mutually orthogonal ranges, and
+\begin{equation}\label{eq:sum}
+\sum_j\Pi_j\phi=\phi-\av\phi .
+\end{equation}
+For a cell this is the Fourier series. In a laminate two nodes are nested or disjoint, which gives orthogonality, and the differences telescope along a branch.
+
+\emph{Fields.} Let $\Pi_j$ act on vector fields componentwise and put
+\[
+\E=\{w\in L^2(\Omega;\R^2):\ \av w=0,\ \Pi_jw\parallel n_j\ \text{for all }j\},\qquad
+\D=\{w:\ \av w=0,\ \Pi_jw\perp n_j\ \text{for all }j\}.
+\]
+By \eqref{eq:sum} the fields of mean zero split orthogonally as $\E\oplus\D$, and $J\E=\D$. In a cell $\E$ consists of the gradients of periodic $H^1$ potentials and $\D$ of the divergence-free fields of mean zero. In a laminate $w\in\E$ says that at every node the means of $w$ below the two children differ by a multiple of $n_j$, and $w\in\D$ says that they differ by a vector orthogonal to $n_j$. These are the continuity of the tangential field and of the normal current across ideal layers.
+
+\emph{Effective tensor.} For $N$ potentials (Milton's $n$) let the phases $L_0,L_1$ be symmetric positive definite matrices on $(\R^2)^N$ and $L=L_0+\chi(L_1-L_0)$. The effective tensor $L_*$ of the geometry is given by
+\begin{equation}\label{eq:min}
+e\cdot L_*e=\min_{w\in\E^N}\bav{(e+w)\cdot L(e+w)},\qquad e\in(\R^2)^N .
+\end{equation}
+The minimiser exists, is unique and linear in $e$. A field $E=e+w$ with $w\in\E^N$ is the minimiser exactly when its current $\mathbf j=LE$ satisfies
+\begin{equation}\label{eq:euler}
+\mathbf j-\av{\mathbf j}\in\D^N,\qquad\text{and then}\quad \av{\mathbf j}=L_*e .
+\end{equation}
+The first part is the Euler equation of \eqref{eq:min}, because $\E^N$ and $\D^N$ are orthogonal complements among the fields of mean zero. For the second, let $E'$ be the minimiser at another mean $e'$. Then $e'\cdot\av{\mathbf j}=\av{E'\cdot LE}$, and this symmetric bilinear form of $(e',e)$ is $e'\cdot L_*e$ by \eqref{eq:min}.
+
+For a cell this is the cell problem of periodic homogenisation. For a laminate we take \eqref{eq:min} as the definition, and it is the classical one. Let $j$ be the root. A field $e+w$ with $w\in\E^N$ has means $e_1,e_2$ below the two children with $\theta_je_1+(1-\theta_j)e_2=e$ and with $e_1-e_2$ a multiple of $n_j$ in each potential, and below each child it is a field of that subtree, of the same kind. Minimising below the children first leaves $\theta_j\,e_1\cdot L^{(1)}e_1+(1-\theta_j)\,e_2\cdot L^{(2)}e_2$, where $L^{(1)},L^{(2)}$ are the effective tensors of the two subtrees. Its minimum over $e_1,e_2$ is the classical formula for layering $L^{(1)}$ and $L^{(2)}$ with normal $n_j$ and shares $\theta_j$, $1-\theta_j$, the effective tensor of ideal layers on separated scales \cite[Chapter~9]{book}. By induction on the tree, \eqref{eq:min} is the tensor of the hierarchical laminate. For one potential we write $\sigma_0,\sigma_1,\sigma_*$.
+
+\emph{Directional moments.} Sections \ref{sec:p5} to \ref{sec:p1} read everything from the fraction $f$ and two further moments of $\chi$, one quadratic and one cubic. For a bounded function $a$ of the direction $\pm n$ let
+\begin{equation}\label{eq:moments}
+T_a=\sum_ja(n_j)\Pi_j,\qquad \mu(a)=\av{\chi\,T_a\chi}=\sum_ja(n_j)\|\Pi_j\chi\|^2,\qquad K(a,b)=\bav{\chi\,(T_a\chi)(T_b\chi)} .
+\end{equation}
+Thus $\mu$ is a positive measure on directions of total mass $\|\chi-f\|^2=f(1-f)\le\frac14$, the operator $T_a$ is self-adjoint for real $a$ with $\|T_a\|\le\sup|a|$, $\av{(T_a\chi)(T_b\chi)}=\mu(ab)$, and since $0\le\chi\le1$,
+\begin{equation}\label{eq:cs}
+|K(a,b)|\le\mu(|a|^2)^{1/2}\,\mu(|b|^2)^{1/2}.
+\end{equation}
+We extend $\mu$ linearly and $K$ bilinearly to complex $a,b$, and \eqref{eq:cs} still holds.
+
+\emph{The four rectangles.} In the unit cell let $\xi_1=1$ where $x_1<2/5$ and $\xi_2=1$ where $x_2<1/5$, both $0$ elsewhere, and
+\[
+\chi_\sq=\xi_1+\xi_2-2\xi_1\xi_2 ,\qquad f_0=\av{\chi_\sq}=\tfrac25\cdot\tfrac45+\tfrac35\cdot\tfrac15=\tfrac{11}{25}.
+\]
+A subscript $\sq$ marks the quantities of this cell.
+
+\section{Problem 5: the law of the cell}\label{sec:p5}
+
+\Milton{5}{For two-dimensional anisotropic composites of two anisotropic phases, are all possible conductivity functions $\boldsymbol\sigma_*(\boldsymbol\sigma_1,\boldsymbol\sigma_2)$ achievable by multiple rank laminate microstructures?}
+
+The answer is no. Let $\mathcal S$ be the set of pairs $(\sigma_0,\sigma_1)$ of real symmetric positive definite $2\times2$ matrices. The \emph{law} of a geometry is the map $\mathcal S\ni(\sigma_0,\sigma_1)\mapsto\sigma_*$ given by \eqref{eq:min} with $N=1$. Milton writes it $\boldsymbol\sigma_*(\boldsymbol\sigma_1,\boldsymbol\sigma_2)$, his phase~2 being our phase~0.
+
+\begin{theorem}\label{thm:p5}
+The law of the four-rectangle cell is not in the closure, for pointwise convergence on $\mathcal S$, of the convex hull of the laws of all laminates. Hence there are finitely many pairs $(\sigma_0^i,\sigma_1^i)\in\mathcal S$, vectors $e_i$, real numbers $c_i$ and a $\delta>0$ such that every laminate, of any rank, normals and shares, satisfies
+\[
+\sum_ic_i\,e_i\cdot\sigma_*^ie_i\ \ge\ \delta+\sum_ic_i\,e_i\cdot\sigma_{*\sq}^ie_i .
+\]
+\end{theorem}
+\Lean{\texttt{Milton.P5.answer}, for the closure of the set of laminate laws, without the convex hull and so without the inequality of the second sentence (Section~\ref{sec:lean}).}
+
+The second sentence follows from the first. A neighbourhood of the law of the cell that misses the hull constrains finitely many entries of $\sigma_*$ at finitely many pairs, which by polarisation are combinations of finitely many values $e\cdot\sigma_*e$. In the finite-dimensional space of these values a point outside a closed convex set is strictly separated from it by a linear functional.
+
+\subsection{A residual that vanishes on the cell}
+
+In the cell, the averages of $\chi_\sq$ over rows and over columns satisfy one affine relation on each phase (Figure~\ref{fig:lines}). The numbers below are those of the mean square of the two relations (Lemma~\ref{lem:res}). For real bounded functions $p,r$ of the direction define, in any geometry,
+\begin{equation}\label{eq:Phi}
+\Phi(p,r)=9+27f+175\,\mu(p)+5175\,\mu(r)+7500\,K(p,r).
+\end{equation}
+
+\begin{lemma}\label{lem:res}
+Let $\mathcal Y,\mathcal Z$ be disjoint sets of indices $j$, and put
+\[
+Y=25\sum_{j\in\mathcal Y}\Pi_j\chi,\qquad Z=25\sum_{j\in\mathcal Z}\Pi_j\chi,\qquad \rho_0=Y-3Z+3,\qquad \rho_1=Y+3Z-6 .
+\]
+Then, with $\mu_{\mathcal Y}=\sum_{j\in\mathcal Y}\|\Pi_j\chi\|^2$, $\mu_{\mathcal Z}$ likewise and $K_{\mathcal Y\mathcal Z}=\sum_{j\in\mathcal Y,\,k\in\mathcal Z}\av{\chi\,\Pi_j\chi\,\Pi_k\chi}$,
+\begin{equation}\label{eq:R}
+\bav{(1-\chi)\rho_0^2+\chi\rho_1^2}=9+27f+175\,\mu_{\mathcal Y}+5175\,\mu_{\mathcal Z}+7500\,K_{\mathcal Y\mathcal Z}.
+\end{equation}
+In the four-rectangle cell let $\iota_1,\iota_2$ be the indicators of the directions $e_1,e_2$. Then $\Phi_\sq(\iota_1,\iota_2)=0$.
+\end{lemma}
+\begin{proof}
+By orthogonality $\av Y=\av Z=\av{YZ}=0$, $\av{Y^2}=625\mu_{\mathcal Y}$ and $\av{\chi Y}=25\mu_{\mathcal Y}$, and likewise for $Z$. Hence $\av{\rho_0^2}=625\mu_{\mathcal Y}+5625\mu_{\mathcal Z}+9$. Since $\rho_1^2-\rho_0^2=(6Z-9)(2Y-3)=12YZ-18Y-18Z+27$, we get $\av{\chi(\rho_1^2-\rho_0^2)}=7500K_{\mathcal Y\mathcal Z}-450\mu_{\mathcal Y}-450\mu_{\mathcal Z}+27f$. Adding the two gives \eqref{eq:R}.
+
+In the cell take for $\mathcal Y$ and $\mathcal Z$ the two coordinate lines. The right side of \eqref{eq:R} is then $\Phi_\sq(\iota_1,\iota_2)$. The projection onto the modes with frequencies $(\nu_1,0)$ is the average over $x_2$ less the mean, so $Y$ and $Z$ are $25$ times the centred column and row averages of $\chi_\sq$:
+\[
+Y=25\big(\tfrac15+\tfrac35\xi_1-\tfrac{11}{25}\big)=15\xi_1-6,\qquad Z=25\big(\tfrac25+\tfrac15\xi_2-\tfrac{11}{25}\big)=5\xi_2-1 .
+\]
+So $\rho_0=15(\xi_1-\xi_2)$ vanishes where $\chi_\sq=0$, that is where $\xi_1=\xi_2$, and $\rho_1=15(\xi_1+\xi_2-1)$ vanishes where $\chi_\sq=1$. The left side of \eqref{eq:R} is zero.
+\end{proof}
+
+In numbers, $\mu_\sq(\iota_1)=54/625$, $\mu_\sq(\iota_2)=4/625$, $K_\sq(\iota_1,\iota_2)=-144/15625$, and $9+\frac{297}{25}+\frac{378}{25}+\frac{828}{25}-\frac{1728}{25}=0$. Figure~\ref{fig:lines} shows the four values of $(Z,Y)$ and the two lines $\rho_0=0$, $\rho_1=0$.
+
+\begin{figure}[tb]
+\centering
+\fig{fig/lines.pdf}
+\caption{The cell and its two lines. Each rectangle is redrawn at quarter size at its point $(Z,Y)$: $25$ times the centred average of phase~1 over its row, $Z$, and over its column, $Y$. Phase~0 lies on the line $\rho_0=0$ and phase~1 on the line $\rho_1=0$, so the mean squared residual $R$ of \eqref{eq:Rbound} is zero (Lemma~\ref{lem:res}).}\label{fig:lines}
+\end{figure}
+
+\subsection{No laminate comes near}
+
+\begin{lemma}\label{lem:tree}
+In every laminate, of any rank, normals, shares and fraction, and for all functions $p,r\ge0$ of the direction with $p+r\le1$,
+\[
+\Phi(p,r)\ \ge\ \frac{10}{2213}\ >\ \frac1{225}.
+\]
+\end{lemma}
+\begin{proof}
+\emph{Step 1: three coordinates.} Put every node into one of three classes $\mathcal X,\mathcal Y,\mathcal Z$, in any way. With $Y,Z,\rho_0,\rho_1$ as in Lemma~\ref{lem:res} we show
+\begin{equation}\label{eq:Rbound}
+R:=\bav{(1-\chi)\rho_0^2+\chi\rho_1^2}\ \ge\ \frac{10}{2213}.
+\end{equation}
+Let $X=25f-11+25\sum_{j\in\mathcal X}\Pi_j\chi$, so that $\ell:=X+Y+Z=25\chi-11$ on the leaves by \eqref{eq:sum}. Attach a point of $\R^3$ to every node: the root gets $(25f-11,0,0)$, and on passing from a node $j$ to one of its children the coordinate of the class of $j$ increases by $25$ times the fraction of phase~1 below the child minus that below $j$. The point of a leaf is the value of $(X,Y,Z)$ there. The points of the two children of $j$ lie on a line parallel to a coordinate axis, and their mean with weights $\theta_j$, $1-\theta_j$ is the point of $j$. Therefore, for every function $\Gamma$ on $\R^3$ that is convex along each line parallel to a coordinate axis,
+\begin{equation}\label{eq:jensen}
+\Gamma(25f-11,0,0)\ \le\ \bav{\Gamma(X,Y,Z)},
+\end{equation}
+with equality if $\Gamma$ is affine along these lines.
+
+\emph{Step 2: a polynomial without squares.} Let
+\[
+P=\rho_0\rho_1-2(\ell-14)\rho_0+(\ell+11)\rho_1=-XY+9XZ+8YZ-12X+24Y-36Z .
+\]
+The two coefficients $-2$ and $1$ are the ones that cancel $Y^2$ and $Z^2$, so $P$ is affine in each variable. On a leaf of phase~0, where $\ell=-11$, $P=\rho_0(\rho_1+50)$. On a leaf of phase~1, where $\ell=14$, $P=\rho_1(\rho_0+25)$. A small $R$ thus forces a small $\av{|P|}$. But the mean of $P$ itself gives nothing, since \eqref{eq:jensen} with $\Gamma=\pm P$ yields $\av P=-12(25f-11)$, which vanishes at $f=11/25$.
+
+\emph{Step 3: $\av{|P|}\ge5$.} Put $b=P/10$, $\omega=(2X/3,\,4Y/3,\,2Z)$, $\mathcal U=\{|b|<1,\ |\omega|<1\}$ and
+\[
+\Gamma=\max\big(2|b|,\ 1+b^2-|\omega|^2\big)\ \text{ in }\mathcal U,\qquad \Gamma=2|b|\ \text{ outside }\mathcal U
+\]
+(Figure~\ref{fig:gamma}). We claim that $\Gamma$ is convex along every line $\lambda$ parallel to a coordinate axis. On $\lambda$ the function $b$ is affine and $|\omega|^2$ is a convex quadratic, so $\lambda\cap\mathcal U$ is an open interval $I$. If $I$ is empty, $\Gamma=2|b|$ on $\lambda$. Otherwise $\lambda$ meets $\{|\omega|<1\}$, where $(X,Y,Z)=(\frac32\omega_1,\frac34\omega_2,\frac12\omega_3)$ and the Cauchy-Schwarz inequality gives
+\begin{align*}
+|\partial_XP|&=|-12-Y+9Z|\ \ge 12-\tfrac14\sqrt{333}>7.4,\\
+|\partial_YP|&=|24-X+8Z|\ \ge 24-\tfrac12\sqrt{73}>19.7,\\
+|\partial_ZP|&=|-36+9X+8Y|\ \ge 36-\tfrac12\sqrt{873}>21.2 .
+\end{align*}
+Each derivative is constant along its own coordinate, so the bound holds on all of $\lambda$. Along $\lambda$ the second derivative of $\varphi:=1+b^2-|\omega|^2$ is $2(b'^2-|\omega'|^2)$ with $|b'|=|\partial P|/10$ and $|\omega'|=\frac23,\frac43,2$ for the three coordinates. As $0.74>\frac23$, $1.97>\frac43$ and $2.12>2$, $\varphi$ is convex on $\lambda$. The weights in $\omega$ are small enough for these three comparisons and for the inequality $|\omega|\le|b|$ at the root, and large enough that every leaf lies outside $\mathcal U$. Both are shown at the end of this step. At an endpoint of $I$ either $|b|=1$ and $\varphi=2-|\omega|^2\le2|b|$, or $|\omega|=1$, $|b|\le1$ and $\varphi=b^2\le2|b|$.
+
+Now take two points $x,y$ of $\lambda$ and let $c$ be the affine function on the segment $[x,y]$ that equals $\Gamma$ at $x$ and at $y$. We show $\Gamma\le c$ on the segment. First, $2|b|\le c$ there, because $2|b|$ is convex and at most $\Gamma$ at $x$ and $y$. Outside $I$ this is all, since $\Gamma=2|b|$. Inside, $\Gamma=\max(2|b|,\varphi)$, and it remains to see $\varphi\le c$ on the interval $I\cap[x,y]$. At each end of this interval $\varphi\le c$: the end is $x$ or $y$, where $\varphi\le\Gamma=c$, or an endpoint of $I$, where $\varphi\le2|b|\le c$. As $\varphi$ is convex and $c$ is affine, $\varphi\le c$ between the two ends. This proves the claim.
+
+At the root $b=-\frac65X$ and $|\omega|=\frac23|X|\le|b|$. So $\Gamma\ge1+b^2-|\omega|^2\ge1$ if the root is in $\mathcal U$, and $\Gamma=2|b|\ge2$ if not. At a leaf $11\le|\ell|=|\frac32\omega_1+\frac34\omega_2+\frac12\omega_3|\le\frac74|\omega|$, so the leaf is outside $\mathcal U$ and $\Gamma=2|b|=|P|/5$. By \eqref{eq:jensen}, $1\le\av{|P|}/5$.
+
+\emph{Step 4: Cauchy-Schwarz.} By the two factorisations of Step 2,
+\[
+5\le\av{|P|}=\bav{(1-\chi)|\rho_0|\,|\rho_1+50|+\chi|\rho_1|\,|\rho_0+25|}\le R^{1/2}\,\bav{(Y+3Z+44)^2+(Y-3Z+28)^2}^{1/2}.
+\]
+Here we dropped the factors $1-\chi$ and $\chi$ from the second mean. Since $\av Y=\av Z=0$ the terms linear in $Y$ and $Z$ average to zero, and the products $\pm6YZ$ cancel. The second mean is therefore $44^2+28^2+2\av{Y^2}+18\av{Z^2}\le2720+18\cdot625f(1-f)\le11065/2$, using $\av{Y^2}+\av{Z^2}\le625\|\chi-f\|^2$. So $25\le\frac{11065}{2}R$, which is \eqref{eq:Rbound}.
+
+\emph{Step 5: weights.} Put the nodes into the classes independently at random, node $j$ into $\mathcal Y$ with probability $p(n_j)$, into $\mathcal Z$ with probability $r(n_j)$ and into $\mathcal X$ otherwise. In \eqref{eq:R} the expectations of $\mu_{\mathcal Y}$ and $\mu_{\mathcal Z}$ are $\mu(p)$ and $\mu(r)$. A node is never in both classes, so
+\[
+\mathbb E\,K_{\mathcal Y\mathcal Z}=\sum_{j\ne k}p(n_j)r(n_k)\av{\chi\,\Pi_j\chi\,\Pi_k\chi}=K(p,r)-\sum_jp(n_j)r(n_j)\bav{\chi(\Pi_j\chi)^2}\le K(p,r).
+\]
+Hence $\Phi(p,r)\ge\mathbb E\,R\ge10/2213$.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\fig{fig/gamma.pdf}
+\caption{The comparison function $\Gamma$ on the line $Y=Z=0$, which carries the root $X=25f-11$. It is convex and at least $1$ there, also at $f=11/25$ where $P$ vanishes.}\label{fig:gamma}
+\end{figure}
+
+\subsection{Reading the moments from conductivities}
+
+A conductivity measurement does not see rows and columns. The next lemma recovers $\mu$ and $K$ from measurements, at symbols that still mix all directions.
+
+\begin{lemma}\label{lem:probe}
+Let $0<s<\frac12$, $0<\varepsilon\le\frac18$, $v\in\{e_1,e_2,e_1+e_2\}$ and $e=v/|v|^2$. Take the phases
+\[
+\sigma_0=A_s=\begin{pmatrix}1&s\\ s&1\end{pmatrix},\qquad \sigma_1=A_s+\varepsilon\,vv^T,\qquad\text{and}\qquad m_s(n)=\frac{(v\cdot n)^2}{1+2s\,n_1n_2}.
+\]
+In every geometry
+\begin{equation}\label{eq:probe}
+e\cdot(\sigma_*-A_s)e=\varepsilon f-\varepsilon^2\mu(m_s)+\varepsilon^3K(m_s,m_s)+\rho,\qquad|\rho|\le128\,\varepsilon^4 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $E=e+w$ be the minimiser in \eqref{eq:min} and $z=v\cdot E$. The current is $\mathbf j=A_sE+\varepsilon\chi z\,v$. As $w\in\E$, $\Pi_jE=c_jn_j$ with a scalar function $c_j$, and by \eqref{eq:euler} $n_j\cdot\Pi_j\mathbf j=0$, that is $(n_j\cdot A_sn_j)c_j+\varepsilon(v\cdot n_j)\Pi_j(\chi z)=0$. Since $n\cdot A_sn=1+2sn_1n_2$ and $v\cdot e=1$, summing $v\cdot\Pi_jE$ over $j$ gives by \eqref{eq:sum}
+\[
+z=1-\varepsilon\,T_{m_s}(\chi z).
+\]
+Now $0\le m_s\le|v|^2/(1-s)\le4$, so $\|T_{m_s}\|\le4$ and $z=\sum_{i\ge0}(-\varepsilon)^i(T_{m_s}\chi)^i1$, where $\chi$ acts by multiplication. By \eqref{eq:euler}, $e\cdot\sigma_*e=e\cdot A_se+\varepsilon\av{\chi z}$. The first three terms of $\av{\chi z}$ are $f$, $-\varepsilon\av{\chi T_{m_s}\chi}=-\varepsilon\mu(m_s)$ and $\varepsilon^2\av{\chi T_{m_s}(\chi T_{m_s}\chi)}=\varepsilon^2K(m_s,m_s)$, by self-adjointness. Multiplication by $\chi$ has norm at most one, so the rest is at most $\sum_{i\ge3}(4\varepsilon)^i=64\varepsilon^3/(1-4\varepsilon)\le128\varepsilon^3$.
+\end{proof}
+
+\subsection{Proof of Theorem \ref{thm:p5}}
+
+Suppose the law of the cell is in the closure of the hull. Consider the countably many measurements of Lemma~\ref{lem:probe} with $s$ rational, $\varepsilon=2^{-i}$, $i\ge3$, and the three $v$. List them. For each $k$, the laws that are within $1/k$ of the law of the cell at the first $k$ measurements form a neighbourhood of it, which meets the hull. This gives a sequence of convex combinations of laminate laws that converges to the law of the cell at each measurement. A bar with index $k$ denotes the average of a quantity over the laminates of the $k$th combination, with its weights.
+
+\emph{Coefficients.} Fix $s$ and $v$. By \eqref{eq:probe}, averaged, the numbers $\varepsilon\bar f_k-\varepsilon^2\bar\mu_k(m_s)+\varepsilon^3\bar K_k(m_s,m_s)$ are within $128\varepsilon^4$ of the $k$th measured value, which tends to the value of the cell. The three sequences are bounded, by $1$, $1$ and $4$. For any limits $f',\mu',K'$ along a subsequence,
+\[
+\big|\varepsilon(f'-f_0)-\varepsilon^2(\mu'-\mu_\sq(m_s))+\varepsilon^3(K'-K_\sq(m_s,m_s))\big|\le256\,\varepsilon^4\qquad(\varepsilon=2^{-i}).
+\]
+Dividing by $\varepsilon$, $\varepsilon^2$, $\varepsilon^3$ in turn and letting $i\to\infty$ gives $f'=f_0$, $\mu'=\mu_\sq(m_s)$, $K'=K_\sq(m_s,m_s)$. So for every rational $s\in(0,\frac12)$ and each $v$,
+\begin{equation}\label{eq:conv}
+\bar f_k\to f_0,\qquad\bar\mu_k(m_s)\to\mu_\sq(m_s),\qquad\bar K_k(m_s,m_s)\to K_\sq(m_s,m_s).
+\end{equation}
+
+\emph{Continuation in $s$.} For complex $s$ with $|\re s|<1$ and a unit $n$, $|1+2sn_1n_2|\ge1-|\re s|$ because $|2n_1n_2|\le1$. So $s\mapsto m_s(n)$ is holomorphic in this strip with $|m_s|\le2/(1-|\re s|)$. The series $\mu(m_s)=\sum_jm_s(n_j)\|\Pi_j\chi\|^2$ and $T_{m_s}\chi=\sum_jm_s(n_j)\Pi_j\chi$ have holomorphic terms and converge uniformly on compact subsets of the strip, the second in $L^2$. Hence $s\mapsto\mu(m_s)$ and $s\mapsto K(m_s,m_s)=\av{\chi\,(T_{m_s}\chi)^2}$ are holomorphic there. Their moduli are at most $\frac12(1-|\re s|)^{-1}$, because $\mu$ has mass at most $\frac14$, and $(1-|\re s|)^{-2}$, by \eqref{eq:cs}, and these bounds do not depend on the geometry. The averaged functions in \eqref{eq:conv} are thus locally uniformly bounded in the strip and converge on a set with a limit point. The functions of the cell on the right of \eqref{eq:conv} are holomorphic in the strip, the cell being a geometry. By Vitali's theorem and the identity theorem \eqref{eq:conv} holds for every $s$ in the strip, in particular for $s=i\Lambda$, $\Lambda>0$.
+
+\emph{Imaginary shear selects the axes.} Fix $\Lambda>0$ and write $q=2n_1n_2$ and $\alpha_\Lambda=(1+\Lambda^2q^2)^{-1}$, so that $(1+i\Lambda q)^{-1}=\alpha_\Lambda-i\Lambda q\alpha_\Lambda$. With $c_v=(v\cdot n)^2$, that is $n_1^2$, $n_2^2$ and $1+q$ for the three $v$,
+\[
+\re K(m_{i\Lambda},m_{i\Lambda})=K(c_v\alpha_\Lambda,c_v\alpha_\Lambda)-K(c_v\Lambda q\alpha_\Lambda,c_v\Lambda q\alpha_\Lambda)=:\kappa_v .
+\]
+Let
+\[
+p_\Lambda=n_1^2\alpha_\Lambda,\qquad r_\Lambda=n_2^2\alpha_\Lambda,\qquad\text{so that}\quad p_\Lambda,r_\Lambda\ge0,\quad p_\Lambda+r_\Lambda=\alpha_\Lambda\le1 .
+\]
+Since $(1+q)\alpha_\Lambda=p_\Lambda+r_\Lambda+q\alpha_\Lambda$, expanding gives
+\[
+\kappa_{e_1+e_2}-\kappa_{e_1}-\kappa_{e_2}-2K(p_\Lambda,r_\Lambda)=2K(\alpha_\Lambda,q\alpha_\Lambda)+K(q\alpha_\Lambda,q\alpha_\Lambda)-\beta_{e_1+e_2}+\beta_{e_1}+\beta_{e_2},
+\]
+where $\beta_v=K(c_v\Lambda q\alpha_\Lambda,c_v\Lambda q\alpha_\Lambda)$. We bound the right side by \eqref{eq:cs}. First $|q\alpha_\Lambda|\le1/(2\Lambda)$, so $\mu(q^2\alpha_\Lambda^2)\le1/(16\Lambda^2)$, while $\mu(\alpha_\Lambda^2)\le\frac14$. Next $c_v\le1$ for $v=e_1,e_2$, $c_v\le2$ for $v=e_1+e_2$, so $|\beta_{e_1+e_2}|+|\beta_{e_1}|+|\beta_{e_2}|\le6\,\mu\big((\Lambda q\alpha_\Lambda)^2\big)$, and
+\[
+(\Lambda q\alpha_\Lambda)^2=\frac{\Lambda^2q^2}{(1+\Lambda^2q^2)^2}\le\frac{4\Lambda^2q^2}{(1+\Lambda^2q^2)(1+4\Lambda^2q^2)}=\tfrac43(\alpha_\Lambda-\alpha_{2\Lambda}).
+\]
+Therefore, in every geometry,
+\begin{equation}\label{eq:pol}
+\big|2K(p_\Lambda,r_\Lambda)-(\kappa_{e_1+e_2}-\kappa_{e_1}-\kappa_{e_2})\big|\le\frac1{4\Lambda}+\frac1{16\Lambda^2}+8\,\mu(\alpha_\Lambda-\alpha_{2\Lambda}).
+\end{equation}
+Moreover $\mu(p_\Lambda)$ and $\mu(r_\Lambda)$ are the real parts of $\mu(m_{i\Lambda})$ for $v=e_1,e_2$, and $\mu(\alpha_\Lambda)$ is their sum.
+
+\emph{Conclusion.} Average \eqref{eq:pol} over the $k$th combination and let $k\to\infty$. By \eqref{eq:conv} at $s=i\Lambda$ and $s=2i\Lambda$ the averages of $\kappa_v$, $\mu(p_\Lambda)$, $\mu(r_\Lambda)$ and $\mu(\alpha_\Lambda-\alpha_{2\Lambda})$ converge to the values of the cell. Comparing with \eqref{eq:pol} for the cell itself by the triangle inequality, and dividing by two,
+\[
+\limsup_k\big|\bar K_k(p_\Lambda,r_\Lambda)-K_\sq(p_\Lambda,r_\Lambda)\big|\le\eta(\Lambda):=\frac1{4\Lambda}+\frac1{16\Lambda^2}+8\,\mu_\sq(\alpha_\Lambda-\alpha_{2\Lambda}).
+\]
+Lemma~\ref{lem:tree} applies to each laminate with $p_\Lambda,r_\Lambda$, and $\Phi$ is affine in $(f,\mu,K)$, so
+\[
+\frac1{225}\le\limsup_k\bar\Phi_k(p_\Lambda,r_\Lambda)\le\Phi_\sq(p_\Lambda,r_\Lambda)+7500\,\eta(\Lambda).
+\]
+Let $\Lambda\to\infty$. On the two axes $q=0$ and $\alpha_\Lambda=1$. Elsewhere $\alpha_\Lambda\to0$. So $p_\Lambda\to\iota_1$, $r_\Lambda\to\iota_2$ and $\alpha_\Lambda-\alpha_{2\Lambda}\to0$ at every direction, boundedly. As $\mu_\sq$ is a finite measure, dominated convergence and \eqref{eq:cs} give $\eta(\Lambda)\to0$ and $\Phi_\sq(p_\Lambda,r_\Lambda)\to\Phi_\sq(\iota_1,\iota_2)=0$. This contradicts $1/225>0$. \qed
+
+\section{Problem 2: two potentials}\label{sec:p2}
+
+\Milton{2}{For two-phase composites in two spatial dimensions, such that phase 1 occupies a volume fraction $f$, is the $G_f$-closure equal to its lamination closure when the fields on the right of the constitutive law have $n$ components, each being the sum of a real 2 component vector and the gradient of a scalar periodic potential, while the fields on the left of the constitutive law also have $n$ components, each having zero divergence, in which $n$ is an arbitrary positive integer?}
+
+Here $G_f(L_1,L_0)$ is the closure of the set of effective tensors of cells with $\av\chi=f$, and the lamination closure $GL_f(L_1,L_0)$ is the closure of the set of effective tensors of laminates of fraction $f$.
+
+\textbf{Cao's theorem} \cite[Theorem~1.1]{cao}. For every $N\ge16$ there are symmetric positive definite $L_0,L_1$ such that, at every $0<f<1$, some cell of fraction $f$ has an effective tensor outside the closure of the effective tensors of laminates of all fractions. In particular $GL_f\subsetneq G_f$.
+
+Two potentials suffice at one fraction. Order the entries of a field of two potentials as $E=(\partial_1u_1,\partial_2u_1,\partial_1u_2,\partial_2u_2)\in\R^4$, let $e_1,\dots,e_4$ be the standard basis, and put
+\begin{equation}\label{eq:pair}
+U=(e_1\ e_4),\qquad \tau=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad L_0=\diag(1,M,M,1),\qquad L_1=L_0+t\,U\tau U^T .
+\end{equation}
+The two phases differ only by the coupling $2t\,\partial_1u_1\,\partial_2u_2$, and $L_1\succeq(1-t)I$ for $M\ge1$.
+
+\begin{theorem}\label{thm:p2}
+Let $N=2$, $t=10^{-8}$ and $M=10^{20}$ in \eqref{eq:pair}, and let $L_{*\sq}$ be the effective tensor of the four-rectangle cell with $L_1$ in phase~1. Every laminate of $L_0$ and $L_1$ with fraction $11/25$ of $L_1$ has an effective tensor $L_*$ with
+\[
+\|L_*-L_{*\sq}\|\ \ge\ 5\cdot10^{-31},
+\]
+and so has every limit of convex combinations of such tensors. Thus $L_{*\sq}\in G_{11/25}(L_1,L_0)\setminus GL_{11/25}(L_1,L_0)$. The same holds for every $N\ge2$, with $N-2$ further uncoupled potentials of conductivity $I$ in both phases.
+\end{theorem}
+\Lean{\texttt{Milton.P2.answer}, for $N=2$, with some $M\ge1$ in place of $M=10^{20}$, without the distance and without convex combinations (Section~\ref{sec:lean}).}
+
+The statement concerns $f=11/25$ and laminates of that fraction. Theorem~\ref{thm:p2}$'$ in Section~\ref{sec:free} removes the restriction on the laminates, for a second pair of phases. Cao's theorem covers laminates of all fractions and has a cell at every fraction. The numbers $t$, $M$ and $5\cdot10^{-31}$ are those that the estimates below certify, and the estimates are not optimised. The theorem shows that the two sets differ. It does not say by how much they differ at moderate $t$ and $M$.
+
+Milton records two potentials as an open case \cite[Remark~2.1]{milton}. By Theorem~\ref{thm:one} two cannot be lowered to one, so two is the least number of potentials at which $G_f$ and $GL_f$ differ for some pair of positive definite phases and some fraction. By Theorem~\ref{thm:p2}$'$, and by Theorem~\ref{thm:one} at every fraction, it is also the least number at which the closures over all fractions differ for some pair of positive definite phases. This answers the first question of \cite[Remark~2.3]{milton} for positive definite phases. The remark admits semidefinite phases, and for those one potential is not decided here. He also reports evidence that the two sets agree in planar elasticity, a subcase of two potentials. Neither Theorem~\ref{thm:p2} nor Theorem~\ref{thm:p2}$'$ touches that subcase: an elasticity tensor vanishes on the antisymmetric part of a gradient, and $L_0$, $L_1$ and $\tilde L_1$ are positive definite on all of $\R^4$.
+
+\subsection{One tensor reads rows, columns and their product}
+
+The entries $M$ make the first potential blind to all layer directions but $e_1$ and the second to all but $e_2$. Define the two selectors (Figure~\ref{fig:beads})
+\begin{equation}\label{eq:sel}
+p(n)=\frac{n_1^2}{n_1^2+Mn_2^2},\qquad r(n)=\frac{n_2^2}{Mn_1^2+n_2^2}\qquad(|n|=1).
+\end{equation}
+For $M\ge1$ they satisfy $0\le p\le n_1^2$ and $0\le r\le n_2^2$, so $p+r\le1$.
+
+\begin{lemma}\label{lem:exp}
+Let $M\ge1$ and $0<t<1$. In every geometry, for every $a\in\R^2$,
+\begin{equation}\label{eq:H}
+L_*Ua=UHa,\qquad H=I+tf\,\tau-t^2\diag\big(\mu(r),\mu(p)\big)+t^3K(p,r)\,\tau+D,\qquad\|D\|\le\frac{t^4}{1-t}.
+\end{equation}
+Moreover $Ha=a+tf\,\tau a+t\,\tau\rho'$ with $|\rho'|\le t|a|/(1-t)$.
+\end{lemma}
+\begin{proof}
+Let $E=Ua+w$ be the minimiser in \eqref{eq:min} and $z=U^TE$, the pair of its first and fourth entries. The current of the first potential is $\diag(1,M)(E_1,E_2)^T+t\chi z_2\,(1,0)^T$. By \eqref{eq:euler} and $\Pi_j(E_1,E_2)^T=c_jn_j$ we get $(n_{j1}^2+Mn_{j2}^2)c_j+t\,n_{j1}\Pi_j(\chi z_2)=0$, hence $\Pi_jz_1=-t\,p(n_j)\Pi_j(\chi z_2)$. The second potential, with $\diag(M,1)$ and the source $t\chi z_1(0,1)^T$, gives $\Pi_jz_2=-t\,r(n_j)\Pi_j(\chi z_1)$. Summing over $j$,
+\[
+z=a-t\,\mathcal T(\chi\tau z),\qquad\mathcal T=\diag(T_p,T_r).
+\]
+The operators $\mathcal T$, $\tau$ and multiplication by $\chi$ have norm at most one, so $z=\sum_{i\ge0}(-t\,\mathcal T\chi\tau)^ia$. The second and third entries of the mean current are $M\av{E_2}=M\av{E_3}=0$, and its first and fourth entries are $a+t\tau\av{\chi z}$. This is $L_*Ua=UHa$ with $Ha=a+t\tau\av{\chi z}$. The terms of $\av{\chi z}$ are
+\[
+fa,\qquad-t\,\diag(\mu(p),\mu(r))\,\tau a,\qquad t^2\big(\av{\chi T_p(\chi T_r\chi)}a_1,\ \av{\chi T_r(\chi T_p\chi)}a_2\big)=t^2K(p,r)\,a ,
+\]
+and a rest of norm at most $\sum_{i\ge3}t^i|a|=t^3|a|/(1-t)$. Since $\tau\,\diag(\mu(p),\mu(r))\,\tau=\diag(\mu(r),\mu(p))$ this is \eqref{eq:H}. Stopping after the first term gives the last assertion.
+\end{proof}
+
+The coefficient of $t^3$ is the mixed moment that Problem~5 needed three probes and a limit to reach. To isolate $\Phi(p,r)$ put
+\begin{equation}\label{eq:loads}
+\hat u=\begin{pmatrix}\frac12-\frac{69}{100}t\\[2pt]\frac12-\frac7{300}t\end{pmatrix},\quad\hat v=\begin{pmatrix}\frac12\\[2pt]-\frac12\end{pmatrix},\quad u=U\hat u,\quad v=U\hat v,\quad O=\hat u\hat u^T-\hat v\hat v^T,
+\end{equation}
+\begin{equation}\label{eq:Psi}
+k=\frac{9t^3}{2500}-2tO_{12},\qquad c_0=\tr O-\frac{9t^3}{7500},\qquad\Psi(L_*,f)=\frac{u\cdot L_*u-v\cdot L_*v+kf-c_0}{t^3}.
+\end{equation}
+
+\begin{lemma}\label{lem:test}
+Let $M\ge1$ and $0<t\le\frac12$. In every geometry $\big|\Psi(L_*,f)-\Phi(p,r)/7500\big|\le4t$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:H}, $u\cdot L_*u-v\cdot L_*v=\tr(OH)$. The entries of $O$ are
+\[
+O_{11}=-\tfrac{69}{100}t+\big(\tfrac{69}{100}t\big)^2,\qquad O_{22}=-\tfrac7{300}t+\big(\tfrac7{300}t\big)^2,\qquad O_{12}=\tfrac12-\tfrac{107}{300}t+\tfrac{161}{10000}t^2 .
+\]
+Inserting $H$ and using the definition of $k$ and $c_0$,
+\[
+\Psi=\tfrac{3}{2500}+\tfrac{9}{2500}f+\tfrac{7}{300}\mu(p)+\tfrac{69}{100}\mu(r)+2O_{12}K(p,r)-t\big[\big(\tfrac{69}{100}\big)^2\mu(r)+\big(\tfrac{7}{300}\big)^2\mu(p)\big]+\frac{\tr(OD)}{t^3}.
+\]
+The first four terms and $K(p,r)$ make up $\Phi(p,r)/7500$. The remainder is $(2O_{12}-1)K(p,r)$ plus the last two terms. Now $|2O_{12}-1|\le t$, $|K|\le\frac14$ by \eqref{eq:cs}, $\mu(p),\mu(r)\le\frac14$ because $0\le p,r\le1$ and $\mu$ has mass at most $\frac14$, and $|\tr(OD)|\le(|\hat u|^2+|\hat v|^2)\|D\|\le2t^4$. The remainder is at most $\frac14t+\frac18t+2t\le4t$.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\fig{fig/beads.pdf}
+\caption{The mass of $\mu_\sq$ on each direction, as the area of a bead at both ends of its diameter, and the selector $p$ as a radius, for $M=1$ and $M=10^2$. As $M$ grows, $p$ keeps the mass $54/625$ on the direction $e_1$ and nothing else.}\label{fig:beads}
+\end{figure}
+
+\begin{lemma}\label{lem:cell}
+For the four-rectangle cell and every $M\ge1$, $\ \Phi_\sq(p,r)\le18750/\sqrt M$.
+\end{lemma}
+\begin{proof}
+For any real $p,r$, with $Y=25T_p\chi$, $Z=25T_r\chi$ and $\rho_0,\rho_1$ as before, the computation of Lemma~\ref{lem:res} with $\av{Y^2}=625\mu(p^2)$, $\av{YZ}=625\mu(pr)$ and $\av{Z^2}=625\mu(r^2)$ gives
+\begin{equation}\label{eq:Phigen}
+\Phi(p,r)=\bav{(1-\chi)\rho_0^2+\chi\rho_1^2}+625\,\mu\big(p+9r-(p-3r)^2\big).
+\end{equation}
+In the cell, with $\iota_1,\iota_2$ as in Lemma~\ref{lem:res}, the residuals vanish at $(\iota_1,\iota_2)$. So at $(p,r)$ they are $25\,T_{p-\iota_1}\chi\mp75\,T_{r-\iota_2}\chi$ on the two phases, and by the Cauchy-Schwarz inequality $(25x\mp75y)^2\le(25^2+75^2)(x^2+y^2)$ the first term of \eqref{eq:Phigen} is at most $(25^2+75^2)\,\mu_\sq\big((p-\iota_1)^2+(r-\iota_2)^2\big)$. The integrand of the second term vanishes on the two axes, where $(p,r)$ is $(1,0)$ or $(0,1)$, and is at most $p+9r=(p-\iota_1)+9(r-\iota_2)$ elsewhere. As $0\le p-\iota_1\le1$ and $0\le r-\iota_2\le1$,
+\[
+\Phi_\sq(p,r)\le6875\,\mu_\sq(p-\iota_1)+11875\,\mu_\sq(r-\iota_2).
+\]
+Write $\mathcal F\phi(\nu)$ for the Fourier coefficient of $\phi$ at the frequency $\nu$. For $\nu_1\nu_2\ne0$ the coefficient of $\chi_\sq=\xi_1+\xi_2-2\xi_1\xi_2$ is $-2\,\mathcal F\xi_1(\nu_1)\,\mathcal F\xi_2(\nu_2)$, of modulus at most $2/(\pi^2|\nu_1\nu_2|)$, since the coefficient of the indicator of an interval at a frequency $m\ne0$ is at most $1/(\pi|m|)$. The direction of $\nu$ has $p=\nu_1^2/(\nu_1^2+M\nu_2^2)$. Therefore
+\[
+\mu_\sq(p-\iota_1)=\sum_{\nu_1\nu_2\ne0}|\mathcal F\chi_\sq(\nu)|^2\frac{\nu_1^2}{\nu_1^2+M\nu_2^2}\le\frac{16}{\pi^4}\sum_{\nu_2\ge1}\frac1{\nu_2^2}\sum_{\nu_1\ge1}\frac1{\nu_1^2+M\nu_2^2}\le\frac{8\,\zeta(3)}{\pi^3\sqrt M}<\frac1{\sqrt M},
+\]
+where the inner sum is at most $\int_0^\infty(x^2+M\nu_2^2)^{-1}dx=\pi/(2\sqrt M\nu_2)$. The same bound holds for $\mu_\sq(r-\iota_2)$ with $\nu_1$ and $\nu_2$ exchanged.
+\end{proof}
+
+\subsection{Proof of Theorem \ref{thm:p2}}
+
+Lemma~\ref{lem:tree} applies to the selectors \eqref{eq:sel}. By Lemma~\ref{lem:test} every laminate, of any fraction $f$, has
+\begin{equation}\label{eq:lamPsi}
+\Psi(L_*,f)\ \ge\ \frac1{225\cdot7500}-4t\ >\ 5.5\cdot10^{-7},
+\end{equation}
+and by Lemmas \ref{lem:test} and \ref{lem:cell} the cell has
+\begin{equation}\label{eq:cellPsi}
+\Psi(L_{*\sq},f_0)\ \le\ \frac{18750}{7500\sqrt M}+4t\ <\ 4.1\cdot10^{-8}.
+\end{equation}
+At the fixed fraction $f_0$ the function $\Psi(\cdot,f_0)$ is affine in the tensor, and $|\Psi(C,f_0)-\Psi(C',f_0)|\le(|u|^2+|v|^2)\|C-C'\|/t^3\le\|C-C'\|/t^3$. So laminates of fraction $f_0$, and limits of their convex combinations, stay at distance at least $(5.5\cdot10^{-7}-4.1\cdot10^{-8})\,t^3>5\cdot10^{-31}$ from $L_{*\sq}$. With further uncoupled potentials the effective tensor of every geometry is block diagonal with the tensor above as its first block, and the same test applies. \qed
+
+Any $M\ge10^{20}$ serves equally in \eqref{eq:lamPsi} and \eqref{eq:cellPsi}.
+
+\subsection{Laminates of all fractions}\label{sec:free}
+
+The test $\Psi(\cdot,f)$ needs the fraction, which is why Theorem~\ref{thm:p2} compares the cell with laminates of its own fraction only. A second pair of phases writes the fraction into the tensor, and the restriction goes.
+
+\begin{thmprime}
+Let $N=2$, $t=10^{-8}$ and $M\ge10^{40}$, and with $L_0,L_1$ from \eqref{eq:pair} put
+\[
+\tilde L_0=L_0,\qquad\tilde L_1=L_1+e_2\otimes e_2+e_3\otimes e_3 ,
+\]
+both symmetric and positive definite. Let $\tilde L_{*\sq}$ be the effective tensor of the four-rectangle cell with $\tilde L_1$ in phase~1. Every laminate of $\tilde L_0$ and $\tilde L_1$, of any fraction, has an effective tensor $\tilde L_*$ with
+\[
+\|\tilde L_*-\tilde L_{*\sq}\|\ \ge\ 5\cdot10^{-31},
+\]
+and so has every limit of convex combinations of such tensors. The same holds for $N>2$, with $N-2$ further uncoupled potentials of conductivity $I$ in both phases.
+\end{thmprime}
+\Lean{\texttt{Milton.FreeFraction.free\_fraction}, for $N=2$ and every sufficiently large $M$ in place of $M\ge10^{40}$, with a margin of at least $3\cdot10^{-31}$ in the test $S$ of the proof in place of the distance (Section~\ref{sec:lean}).}
+
+So for this pair the closure of the effective tensors of all cells, of every fraction, and the closure of those of all laminates, of every fraction, differ. These are the sets $G$ and $GL$ of \cite[Remark~2.3]{milton}, in which no fraction is prescribed. The cell still has the fraction $11/25$ and no other, where Cao's theorem has a cell at every fraction.
+
+\begin{proof}
+Fix a geometry and let $L_*$ and $\tilde L_*$ be its effective tensors for the two pairs. The pairs agree in phase~0, and in phase~1 they differ by $e_2\otimes e_2+e_3\otimes e_3\preceq L_1/M$, because the block of $L_1$ on the first and fourth entries is positive definite. So $L\preceq\tilde L\preceq(1+\frac1M)L$ at every point, and by \eqref{eq:min}
+\begin{equation}\label{eq:sandwich}
+e\cdot L_*e\ \le\ e\cdot\tilde L_*e\ \le\ \bigl(1+\tfrac1M\bigr)\,e\cdot L_*e\qquad(e\in\R^4).
+\end{equation}
+The entry of $\tilde L_*$ at $e_2$ reads the fraction. The constant field gives $e_2\cdot\tilde L_*e_2\le\av{M+\chi}=M+f$. In any field $E=e_2+w$ of \eqref{eq:min} the second entry $x$ has mean one, and
+\[
+E\cdot\tilde LE\ \ge\ (M+\chi)\,x^2=M+\chi+2M(x-1)-\frac1M+\Bigl[(M+\chi)(x-1)^2+2\chi(x-1)+\frac1M\Bigr].
+\]
+The bracket is nonnegative: for $\chi=1$ it is a quadratic in $x-1$ with the discriminant $4-4(M+1)/M<0$. Taking means,
+\begin{equation}\label{eq:reads}
+f-\frac1M\ \le\ e_2\cdot\tilde L_*e_2-M\ \le\ f .
+\end{equation}
+With $u,v,k$ from \eqref{eq:loads} and \eqref{eq:Psi} let
+\[
+S(C)=u\cdot Cu-v\cdot Cv+k\,(e_2\cdot Ce_2-M),
+\]
+an affine function of the tensor $C$ that does not contain the fraction. The constant fields give $u\cdot L_*u\le1$ and $v\cdot L_*v\le1$, and $-t<k<0$. So by \eqref{eq:sandwich} the differences $u\cdot\tilde L_*u-u\cdot L_*u$ and $v\cdot\tilde L_*v-v\cdot L_*v$ lie between $0$ and $1/M$, and by \eqref{eq:reads} the number $k\,(e_2\cdot\tilde L_*e_2-M-f)$ lies between $0$ and $t/M$. Hence
+\[
+\Bigl|\,S(\tilde L_*)-\bigl(u\cdot L_*u-v\cdot L_*v+kf\bigr)\Bigr|\ \le\ \frac2M ,
+\]
+and by \eqref{eq:Psi} the inner bracket is $c_0+t^3\,\Psi(L_*,f)$. By \eqref{eq:lamPsi}, which holds at the fraction of each laminate, every laminate has $S(\tilde L_*)\ge c_0+5.5\cdot10^{-7}t^3-2/M$. By \eqref{eq:cellPsi} the cell has $S(\tilde L_{*\sq})\le c_0+4.1\cdot10^{-8}t^3+2/M$. The two bounds differ by at least $5.09\cdot10^{-31}-4\cdot10^{-40}$. The tensors $C$ with $S(C)\ge c_0+5.5\cdot10^{-7}t^3-2/M$ form a closed half-space, and $|S(C)-S(C')|\le(|u|^2+|v|^2+|k|)\,\|C-C'\|\le(1+t)\,\|C-C'\|$. So every limit $C$ of convex combinations of laminate tensors has $\|C-\tilde L_{*\sq}\|\ge(5.09\cdot10^{-31}-4\cdot10^{-40})/(1+t)>5\cdot10^{-31}$. Further uncoupled potentials are treated as in the proof of Theorem~\ref{thm:p2}.
+\end{proof}
+
+\section{Problem 1: two wells on four columns}\label{sec:p1}
+
+\Milton{1}{Is rank convexity equal to quasiconvexity for the two well problem in two spatial dimensions?}
+
+Milton's wells are $W_j(F)=(F-F_j)\cdot L_j(F-F_j)+k_j$ on real $2\times m$ matrices, with $L_j$ positive definite, and $W=\min(W_1,W_2)$ \cite[(2.2), (2.3)]{milton}. The entries of a gradient are $(\nabla\phi)_{ij}=\partial_i\phi_j$, one column per potential. With his definition (2.4),
+\[
+QW(F)=\inf\big\{\av{W(F+\nabla\phi)}:\ \phi\in H^1\ \text{periodic on the unit cell, with values in }\R^m\big\},
+\]
+which is the quasiconvex envelope of $W$ \cite[Chapter~6]{dacorogna}. The rank-one convex envelope $RW$ is the largest function below $W$ that is convex along every line in a direction $n\otimes a$, $n\in\R^2$, $a\in\R^m$. Always $QW\le RW\le W$, and Milton asks whether $QW=RW$ for all $m$ and all wells.
+
+\textbf{Cao's theorem} \cite[Theorem~6.1]{cao}. There are two positive definite homogeneous quadratic forms $q_0,q_1$ on $\R^{2\times32}$ and a matrix $F$ such that $W=\min(q_0,q_1)$ has $QW(F)<RW(F)$.
+
+Four columns suffice. Matrices with two columns, the two-well problem on $\R^{2\times2}$, and with three columns are not decided here. Read the first two columns of $F\in\R^{2\times4}$ as a vector $F'=(F_{11},F_{21},F_{12},F_{22})\in\R^4$, in the order of \eqref{eq:pair}, and the last two as $F''=(F_{13},F_{23},F_{14},F_{24})$. Let $\Jc=\diag(J,J)$ turn each column through a quarter turn, and for a symmetric positive definite $L$ on $\R^4$ let $L^d=\Jc L^{-1}\Jc^T$.
+
+\begin{theorem}\label{thm:p1}
+Let $t=10^{-8}$, $M=10^{20}$, $f_0=11/25$, and take $L_0,L_1$ from \eqref{eq:pair} and $u,v,k,c_0$ from \eqref{eq:loads}, \eqref{eq:Psi}. Define the wells on $\R^{2\times4}$
+\[
+W_i(F)=F'\cdot L_iF'+F''\cdot L_i^dF''+ik\qquad(i=0,1),\qquad W=\min(W_0,W_1),
+\]
+and the matrix $\bar F$ with $\bar F'=u$ and $\bar F''=\Jc p_*$, where $p_*=(1-tf_0)v$. With $B=2v\cdot p_*+c_0$,
+\[
+QW(\bar F)\ \le\ B+6.1\cdot10^{-8}\,t^3\ <\ B+5.5\cdot10^{-7}\,t^3\ \le\ RW(\bar F).
+\]
+The gap $RW(\bar F)-QW(\bar F)$ exceeds $4.8\cdot10^{-31}$.
+\end{theorem}
+\Lean{\texttt{Milton.P1.answer}, for this $\bar F$ and some pair of positive definite forms and offset, not for the displayed numbers (Section~\ref{sec:lean}).}
+
+Written out, with $\varpi=\frac12(1-\frac{11}{25}t)$,
+\begin{gather*}
+W_0(F)=F_{11}^2+F_{22}^2+M(F_{21}^2+F_{12}^2)+F_{23}^2+F_{14}^2+\frac{F_{13}^2+F_{24}^2}{M},\\
+W_1(F)=W_0(F)+2t\,F_{11}F_{22}+\frac{t^2(F_{23}^2+F_{14}^2)+2t\,F_{23}F_{14}}{1-t^2}+k,\\
+\bar F=\begin{pmatrix}\frac12-\frac{69}{100}t&0&0&\varpi\\[2pt]0&\frac12-\frac7{300}t&\varpi&0\end{pmatrix}.
+\end{gather*}
+Both quadratic forms are positive definite, and the offset $k$ is permitted by Milton's (2.3). As in Theorem~\ref{thm:p2}, the size of the gap is what the estimates certify and no more. The offset can be removed.
+
+\begin{corollary}\label{cor:hom}
+There are two positive definite quadratic forms $Q_0,Q_1$ on $\R^{2\times4}$ and a matrix $F$ such that $W=\min(Q_0,Q_1)$ has $QW(F)<RW(F)$.
+\end{corollary}
+
+\textbf{Rank-one convex and not quasiconvex.} In the calculus of variations a gradient has one row for each component. The matrices of this section follow Milton and have one row for each space variable, so they are the matrices of $\R^{m\times2}$ there. On $\R^{m\times2}$ with $m\ge3$ rank-one convexity does not imply quasiconvexity: this is \v{S}ver\'ak's theorem, by a quartic polynomial \cite{sverak}. Grabovsky derived further examples from a set of composites that is closed under lamination and is not $G$-closed \cite{grab18}. They are nonnegative and homogeneous of degree two \cite{grab18}, and the smallest is a function on $\R^{8\times2}$ \cite[Section~1.2]{cassese}. Milton notes that Grabovsky's set gives no example with two phases \cite[Remark~2.2]{milton}, and Problem~1 asks for an example among the minima of two quadratic wells. In Corollary~\ref{cor:hom} the envelope $RW$ is itself a function of this kind on $\R^{4\times2}$: it is rank-one convex, it is homogeneous of degree two because $W$ is, and it is not quasiconvex, because $QW$ is the largest quasiconvex function below $W$. Like Grabovsky's functions it is nonnegative and therefore quasiconvex at $0$. For every degree $p>1$ other than $2$ Cassese has rank-one convex functions on $\R^{4\times2}$, homogeneous of degree $p$, that are quasiconvex at no matrix \cite[Theorem~1.5]{cassese}. For maps into the plane, which is $\R^{2\times m}$ in that notation and the case that \v{S}ver\'ak's example left open, see \cite{cassese,abgp}.
+
+\begin{lemma}\label{lem:dual}
+In every geometry, if the phases $L_0,L_1$ on $(\R^2)^N$ have the effective tensor $L_*$, then the phases $L_0^d,L_1^d$, with the same labels, have the effective tensor $\Jc L_*^{-1}\Jc^T$.
+\end{lemma}
+\begin{proof}
+Let $E=e+w$ and $\mathbf j=LE$ be as in \eqref{eq:euler}. Then $E^d:=\Jc\mathbf j$ has $E^d-\av{E^d}\in\E^N$, because $J\D=\E$, and its current for the dual phases is $L^dE^d=\Jc L^{-1}\mathbf j=\Jc E$, with $\Jc E-\Jc e=\Jc w\in\D^N$. By \eqref{eq:euler} the dual effective tensor maps $\av{E^d}=\Jc L_*e$ to $\Jc e$, for every $e$.
+\end{proof}
+
+For cells this is the classical duality of planar conductivity \cite{keller,dykhne}. The point is that it holds on every laminate with the same labels, which is the primal and complementary pairing of Cao's construction \cite[Section~6]{cao}.
+
+\subsection{Proof of Theorem \ref{thm:p1}}
+
+For every geometry with fraction $f$ and effective tensor $L_*$ of the pair \eqref{eq:pair}, completing the square gives
+\begin{equation}\label{eq:square}
+u\cdot L_*u+p_*\cdot L_*^{-1}p_*+kf=B+t^3\,\Psi(L_*,f)+(p_*-L_*v)\cdot L_*^{-1}(p_*-L_*v).
+\end{equation}
+
+\emph{Lower bound for $RW$.} Consider finite trees of matrices: the root carries a matrix $G$, and the children of a node carrying $G'$ carry $G'+(1-\theta)\,n\otimes a$ and $G'-\theta\,n\otimes a$, with shares $\theta$ and $1-\theta$, where $n$ is a unit vector, $a\in\R^4$ and $0<\theta<1$. Let $V(G)$ be the infimum over such trees of the weighted mean of $W$ over the leaf matrices. Then $V\le W$, by the tree with one leaf, and $V$ is convex along rank-one lines, by grafting two trees under a new root. Hence $RW\ge V$.
+
+Take a tree with root $\bar F$ and label each leaf by a well that is smallest at its matrix. This is a laminate geometry with some fraction $f$ of the label $1$. Each column of the leaf matrices, less its mean, is a field in $\E$. By \eqref{eq:min} for the pairs $(L_0,L_1)$ and $(L_0^d,L_1^d)$ and by Lemma~\ref{lem:dual}, the weighted mean of $W$ over the leaves is at least
+\[
+u\cdot L_*u+\Jc p_*\cdot\Jc L_*^{-1}\Jc^T\Jc p_*+kf=u\cdot L_*u+p_*\cdot L_*^{-1}p_*+kf\ \ge\ B+t^3\,\Psi(L_*,f)\ \ge\ B+5.5\cdot10^{-7}\,t^3,
+\]
+by \eqref{eq:square} and \eqref{eq:lamPsi}. It matters here that \eqref{eq:lamPsi} holds at the tree's own fraction, whatever it is. So $RW(\bar F)\ge V(\bar F)\ge B+5.5\cdot10^{-7}t^3$.
+
+\emph{Upper bound for $QW$.} In the four-rectangle cell use the minimising fields of \eqref{eq:min} for $(L_0,L_1)$ at the mean $u$ and for $(L_0^d,L_1^d)$ at the mean $\Jc p_*$. Their fluctuations are gradients of periodic $H^1$ potentials, and $W\le W_{\chi_\sq}$ pointwise. By Lemma~\ref{lem:dual} and \eqref{eq:square},
+\[
+QW(\bar F)\le B+t^3\,\Psi(L_{*\sq},f_0)+(p_*-L_{*\sq}v)\cdot L_{*\sq}^{-1}(p_*-L_{*\sq}v).
+\]
+By the last assertion of Lemma~\ref{lem:exp} with $a=\hat v$ and $\tau\hat v=-\hat v$, $L_{*\sq}v=(1-tf_0)v+t\,U\tau\rho'=p_*+t\,U\tau\rho'$ with $|\rho'|\le t/(1-t)$. As $L_{*\sq}\succeq(1-t)I$, the last term is at most $t^4/(1-t)^3\le2t^4$. With \eqref{eq:cellPsi} and $2t^4=2\cdot10^{-8}t^3$ this gives $QW(\bar F)\le B+6.1\cdot10^{-8}t^3$. The gap is at least $(5.5\cdot10^{-7}-6.1\cdot10^{-8})\,t^3>4.8\cdot10^{-31}$. \qed
+
+The labelling of each leaf by its cheaper well is the step that Milton attributes to Kohn \cite[(2.21)]{milton}, \cite{kohn}.
+
+\subsection{Proof of Corollary \ref{cor:hom}}
+
+Both envelopes are monotone in $W$, commute with multiplication by a positive constant, with translation of the argument and with the addition of an affine function. Add $1+|k|$ to both wells of Theorem~\ref{thm:p1}, so that $W=\min_i(q_i+c_i)$ with quadratic forms $q_i$ and constants $c_i\ge1$. The gap at $\bar F$ is unchanged. Let $e$ be the unit matrix whose only nonzero entry is $F_{21}$. It is an eigenvector with eigenvalue $M$ of the matrices of both $q_0$ and $q_1$. For $0<\epsilon\le1$ let
+\[
+Q_i^\epsilon(F)=q_i(F)+\epsilon^2c_i\,(e\cdot F)^2 ,
+\]
+which are positive definite quadratic forms. Then
+\[
+\min_iQ_i^\epsilon\big(F+\tfrac1\epsilon e\big)=\frac{2M}{\epsilon}\,e\cdot F+\frac M{\epsilon^2}+W^\epsilon(F),\qquad W^\epsilon(F)=\min_i\big(q_i(F)+c_i(1+\epsilon\,e\cdot F)^2\big).
+\]
+The first two terms are affine in $F$ and do not depend on $i$. Since $q_i(F)\ge|F|^2/M$ and $c_i\ge1$, we have $W\ge(1+|F|^2)/M$, while $|W^\epsilon-W|\le\max_ic_i\,(2\epsilon|F|+\epsilon^2|F|^2)\le2\epsilon\max_ic_i\,(1+|F|^2)$. So $(1-\gamma)W\le W^\epsilon\le(1+\gamma)W$ with $\gamma=2\epsilon M\max_ic_i$, and
+\[
+RW^\epsilon(\bar F)-QW^\epsilon(\bar F)\ \ge\ RW(\bar F)-QW(\bar F)-\gamma\,\big(RW(\bar F)+QW(\bar F)\big)\ >0
+\]
+for small $\epsilon$. Then $Q_0^\epsilon,Q_1^\epsilon$ and $F=\bar F+e/\epsilon$ have the required property. \qed
+
+\textbf{An explicit pair.} The offset can also be absorbed in the first well alone, and with numbers. Let $q_0,q_1$ be the quadratic parts of the wells of Theorem~\ref{thm:p1}, so that $W=\min(q_0,q_1+k)$, and let $c=-k$, $h=10^{-34}$ and
+\[
+Q_0(F)=q_0(F)+c\,h^2F_{21}^2,\qquad Q_1=q_1,\qquad F_*=\bar F+h^{-1}e .
+\]
+Then $W_h=\min(Q_0,Q_1)$ has $RW_h(F_*)-QW_h(F_*)>4.8\cdot10^{-31}$. Indeed $W_h(F+e/h)$ is an affine function of $F$ plus $\min\bigl(q_0+c\,(1+hF_{21})^2,\,q_1\bigr)$, and $W-k=\min(q_0+c,\,q_1)$. Since $q_0\ge F_{21}^2$ and $0<c\le1$, we have $|c\,(1+hx)^2-c|\le2h\,(q_0+c)$ with $x=F_{21}$, so the first minimum lies between $(1-2h)(W-k)$ and $(1+2h)(W-k)$. With the bounds $b_Q=B+6.1\cdot10^{-8}t^3$ and $b_R=B+5.5\cdot10^{-7}t^3$ of Theorem~\ref{thm:p1}, the gap is at least
+\[
+(1-2h)(b_R-k)-(1+2h)(b_Q-k)=4.89\cdot10^{-31}-2h\,(b_R+b_Q-2k),\qquad b_R+b_Q-2k<4 ,
+\]
+which is more than $4.88\cdot10^{-31}$. Both envelopes are homogeneous of degree two, as $W_h$ is, and in the Euclidean norm $|F_*|^2=|\bar F|^2+10^{68}$ with $|\bar F|^2<1$. At $F_*/|F_*|$, a matrix of norm one, the certified gap is therefore of order $10^{-99}$: it is at least $4.88\cdot10^{-31}/(1+10^{68})>4.8\cdot10^{-99}$.
+\Lean{\texttt{Milton.Homogeneous.homogeneous\_gap}, for these two forms and this matrix with every sufficiently large $M$ in place of $M=10^{20}$, and with $RW_h(F_*)-QW_h(F_*)>3\cdot10^{-31}$ in place of $4.8\cdot10^{-31}$ (Section~\ref{sec:lean}).}
+
+\section{One potential: laminates of rank two suffice}\label{sec:one}
+
+For one potential Milton records what was known \cite[Remark~2.1]{milton}: the equivalence of $G_f$ and $GL_f$ \lq\lq has been established by Nesi \dots\ and Grabovsky \dots, subject to certain assumptions\rq\rq\ about the two phases \cite{nesi,grab,grab96}, and \lq\lq the $n=1$ case where $L_1$ and $L_2$ do not commute, and $L_1-L_2$ is neither positive nor negative semidefinite, is unresolved to my knowledge\rq\rq. For two isotropic phases the equality is due to Lurie and Cherkaev \cite{lc84} and to Murat and Tartar \cite{mt}. Grabovsky \cite{grab} treats every pair with $A\prec B$ and reports the analogous result of Nesi \cite{nesi} for pairs that are simultaneously diagonal and not ordered. When each phase may be rotated freely and the fractions are not fixed, the set of effective tensors is a different one, characterised by Francfort and Murat \cite{fm}. The next theorem needs no hypothesis on the pair, and the remark on the earlier results after it says how it stands to them.
+
+Write $A=\sigma_0$ and $B=\sigma_1$ for the two phases, symmetric positive definite $2\times2$ matrices, $f$ for the fraction of $B$, $a_-\le a_+$ for the smaller and the larger of $\det A$ and $\det B$, and
+\[
+g=1-f,\qquad\Delta=B-A,\qquad V=gA+fB,\qquad S=fA+gB .
+\]
+
+\begin{theorem}\label{thm:one}
+Let $0<f<1$. Every cell with fraction $f$ of $B$ has the effective tensor of a laminate of rank at most two with fraction $f$ of $B$. Consequently
+\begin{equation}\label{eq:Gf}
+G_f(B,A)=GL_f(B,A)=\overline{\big\{V-fg\,\Delta(S+\Y)^{-1}\Delta:\ \Y\succ0,\ a_-\le\det\Y\le a_+\big\}},
+\end{equation}
+where $\Y$ ranges over symmetric $2\times2$ matrices,
+and every tensor in this set is the effective tensor of a laminate of rank at most two with fraction $f$. Rank two cannot be lowered.
+\end{theorem}
+
+The matrix $\Y$ is Milton's $Y$-tensor of the two-phase geometry \cite[Chapter~19]{book}. The proof has two halves: planar duality confines $\det\Y$ (Lemma~\ref{lem:Y}), and an explicit laminate of rank two realises every admissible $\Y$ (Lemma~\ref{lem:rank2}). Neither uses an ordering of $A$ and $B$ or their commutation, and both hold verbatim for cells periodic on any lattice, with the frequencies in its dual lattice.
+
+\emph{Relation to the earlier results.} A linear change of variables $x\mapsto Px$ maps a geometry periodic on a lattice to one periodic on the image lattice, maps laminates to laminates, keeps fractions, and replaces every conductivity $\sigma$ by $P\sigma P^T/|\det P|$. A suitable $P$ makes $A$ and $B$ diagonal together. So the case that Remark~2.1 records as unresolved is a change of variables away from the diagonal pairs of \cite{nesi}, as reported in \cite{grab}. The results for ordered pairs and for diagonal pairs, taken over all lattices and completed by a limit where $B-A$ is singular, would together give $G_f=GL_f$ for every pair. We have not found this conclusion drawn in the literature. Theorem~\ref{thm:one} does not use it. What it gives is one proof for all pairs without cases, with the laminate of each cell in explicit form and the closure in the closed form \eqref{eq:Gf}.
+
+\subsection{The matrix \texorpdfstring{$\mathbf Y$}{Y} and its determinant}
+
+In a geometry with $0<f<1$, the difference of the phase means of a field $w\in\E$, phase~1 less phase~0, is $\zeta(w)=\av{\chi w}/(fg)$, and $w^\circ=w-(\chi-f)\zeta(w)$ has mean zero in each phase. Call the geometry \emph{stratified} if all directions $n_j$ with $\Pi_j\chi\ne0$ coincide. Otherwise $\zeta$ maps $\E$ onto $\R^2$, since $\zeta(n_j\,\Pi_j\chi)=n_j\|\Pi_j\chi\|^2/(fg)$.
+
+\begin{lemma}\label{lem:Y}
+In a geometry that is not stratified define $\Y$ by
+\begin{equation}\label{eq:Ydef}
+fg\ z\cdot\Y z=\min\big\{\av{w^\circ\cdot\sigma w^\circ}:\ w\in\E,\ \zeta(w)=z\big\},\qquad z\in\R^2 .
+\end{equation}
+Then $\Y$ is symmetric positive definite,
+\begin{equation}\label{eq:CY}
+\sigma_*=V-fg\,\Delta(S+\Y)^{-1}\Delta ,\qquad\text{and}\qquad a_-\le\det\Y\le a_+ .
+\end{equation}
+A stratified geometry with common direction $m$ has the effective tensor of the simple laminate with normal $m$ and fraction $f$.
+\end{lemma}
+\begin{proof}
+The minimiser $w(z)$ of \eqref{eq:Ydef} exists, is unique and linear in $z$, so the minimum is a quadratic form. If it vanishes at $z$ then $(\chi-f)z\in\E$, that is $z\parallel n_j$ whenever $\Pi_j\chi\ne0$, and $z=0$.
+
+\emph{The formula.} Let $E=e+w$, $w\in\E$, $z=\zeta(w)$. Then $E=e+(\chi-f)z+w^\circ$, the field $\sigma(e+(\chi-f)z)$ is constant in each phase, and $w^\circ$ has mean zero in each phase. So
+\begin{align*}
+\av{E\cdot\sigma E}&=g\,(e-fz)\cdot A(e-fz)+f\,(e+gz)\cdot B(e+gz)+\av{w^\circ\cdot\sigma w^\circ}\\
+&=e\cdot Ve+2fg\,e\cdot\Delta z+fg\,z\cdot Sz+\av{w^\circ\cdot\sigma w^\circ}.
+\end{align*}
+Minimising over $w$ at fixed $z$ and then over $z\in\R^2$ gives $e\cdot\sigma_*e=e\cdot Ve-fg\,e\cdot\Delta(S+\Y)^{-1}\Delta e$.
+
+\emph{Duality.} Fix $z$, let $w=w(z)$. Stationarity in \eqref{eq:Ydef} says $\av{\sigma w^\circ\cdot h}=0$ for all $h\in\E$ with $\zeta(h)=0$. So there is a multiplier $\gamma\in\R^2$ with $\av{\sigma w^\circ\cdot h}=\gamma\cdot\av{\chi h}$ for all $h\in\E$. Taking $h=w(z')$ and using that $\sigma w^\circ$ has mean zero in each phase, $fg\,z\cdot\Y z'=fg\,\gamma\cdot z'$, so $\gamma=\Y z$. Hence the field $\sigma w^\circ-(\chi-f)\Y z$ has mean zero and is orthogonal to $\E$. It lies in $\D$, and
+\[
+w^d:=J\sigma w^\circ-(\chi-f)J\Y z\in\E,\qquad\zeta(w^d)=-J\Y z,\qquad(w^d)^\circ=J\sigma w^\circ .
+\]
+For the dual conductivity $\sigma^d=J\sigma^{-1}J^T$ we have $\sigma^d(w^d)^\circ=Jw^\circ$, and $Jw^\circ+(\chi-f)Jz=Jw\in\D$. Thus $\av{\sigma^d(w^d)^\circ\cdot h}=-Jz\cdot\av{\chi h}$ for all $h\in\E$. This is the stationarity condition of the problem \eqref{eq:Ydef} for $\sigma^d$ at $-J\Y z$, with multiplier $-Jz$. The problem is convex, so $w^d$ is its minimiser, and the multiplier is unique because $\zeta$ is onto. By the previous paragraph the multiplier is $\Y^d(-J\Y z)$, where $\Y^d$ is the matrix \eqref{eq:Ydef} of $\sigma^d$. So $\Y^dJ\Y=J$ and
+\[
+\Y^d=J\Y^{-1}J^T=\Y/\det\Y .
+\]
+The last step is the identity $JD^{-1}J^T=D/\det D$ for symmetric invertible $2\times2$ matrices. The same identity gives $\sigma^d=\sigma/\det\sigma$ pointwise, so $\sigma/a_+\preceq\sigma^d\preceq\sigma/a_-$. The constraint set in \eqref{eq:Ydef} does not involve $\sigma$, so $\Y$ is monotone and homogeneous of degree one in $\sigma$. Hence $\Y/a_+\preceq\Y/\det\Y\preceq\Y/a_-$.
+
+\emph{Stratified geometries.} Let $E_A,E_B$ be the fields of the simple laminate with normal $m$ at the mean $e$, so $gE_A+fE_B=e$, $E_B-E_A\parallel m$ and $BE_B-AE_A\perp m$. The field $E=E_A+\chi(E_B-E_A)$ has $E-e=(\chi-f)(E_B-E_A)\in\E$ and its current less its mean is $(\chi-f)(BE_B-AE_A)\in\D$. By \eqref{eq:euler}, $\sigma_*e=gAE_A+fBE_B$.
+\end{proof}
+
+\subsection{A laminate of rank two with a prescribed \texorpdfstring{$\mathbf Y$}{Y}}
+
+\begin{lemma}\label{lem:rank2}
+Let $0<f<1$ and let $\Y$ be symmetric positive definite with $a_-\le\det\Y\le a_+$. Fix a unit vector $m$. Let $D_\lambda$ be the effective tensor of the simple laminate with normal $m$ and fraction $\lambda$ of $B$, so that $D_0=A$ and $D_1=B$, and choose
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item $\lambda\in[0,1]$ with $\det D_\lambda=\det\Y$, and $D=D_\lambda$,
+\item a unit vector $n\perp(\Y+D)m$, and $d=\dfrac{m\cdot\Y m}{m\cdot(\Y+D)m}$,
+\item $\alpha=(1-d)(1-\lambda)$, $\beta=(1-d)\lambda$, the roots $\varphi_1<\varphi_2$ of $\varphi^2-(1+f\beta-g\alpha)\varphi+f\beta$, and $\theta=\dfrac{\varphi_2-f}{\varphi_2-\varphi_1}$.
+\end{enumerate}
+Then $0\le\varphi_1<f<\varphi_2\le1$ and $0<\theta<1$, with $\varphi_1=0$ only for $\lambda=0$ and $\varphi_2=1$ only for $\lambda=1$. Layer the simple laminates with normal $m$ and fractions $\varphi_1$, $\varphi_2$ of $B$, a pure phase where the fraction is $0$ or $1$, with normal $n$ and shares $\theta$, $1-\theta$. This laminate of rank two has fraction $f$ of $B$ and effective tensor $V-fg\,\Delta(S+\Y)^{-1}\Delta$.
+\end{lemma}
+\begin{proof}
+\emph{The choices exist.} The function $\lambda\mapsto\det D_\lambda$ is continuous from $\det A$ to $\det B$, which gives $\lambda$. As $m\cdot(\Y+D)m>0$, the vectors $n$ and $m$ are independent and $0<d<1$. The quadratic $q(\varphi)$ in step 3 has $q(0)=f\beta\ge0$, $q(1)=g\alpha\ge0$ and $q(f)=-fg(1-\alpha-\beta)=-fgd<0$, which places the roots. Here $\beta=0$ only for $\lambda=0$ and $\alpha=0$ only for $\lambda=1$. With $\psi_i=1-\varphi_i$ and $\delta=\varphi_1-\varphi_2$,
+\begin{equation}\label{eq:ids}
+\varphi_1\varphi_2=f\beta,\qquad\psi_1\psi_2=q(1)=g\alpha,\qquad\theta(1-\theta)\delta^2=-q(f)=fgd,\qquad\theta\varphi_1+(1-\theta)\varphi_2=f .
+\end{equation}
+
+\emph{The four leaf fields.} The laminate has four leaves $1A,1B,2A,2B$ of weights $\theta\psi_1,\theta\varphi_1,(1-\theta)\psi_2,(1-\theta)\varphi_2$. A field with mean $e$ is determined by the difference $z$ of its phase means and by the differences $r_A$, $r_B$ of its two values in each phase, first stack less second:
+\begin{align*}
+E_{1A}&=e-fz+\tfrac{(1-\theta)\psi_2}{g}\,r_A,& E_{2A}&=e-fz-\tfrac{\theta\psi_1}{g}\,r_A,\\
+E_{1B}&=e+gz+\tfrac{(1-\theta)\varphi_2}{f}\,r_B,& E_{2B}&=e+gz-\tfrac{\theta\varphi_1}{f}\,r_B .
+\end{align*}
+By \eqref{eq:ids} its energy is
+\begin{equation}\label{eq:en4}
+e\cdot Ve+2fg\,e\cdot\Delta z+fg\,z\cdot Sz+\theta(1-\theta)\big(\alpha\,r_A\cdot Ar_A+\beta\,r_B\cdot Br_B\big).
+\end{equation}
+It is admissible in \eqref{eq:min} when $E_{iB}-E_{iA}\parallel m$ for $i=1,2$ and the means of the two stacks differ by a multiple of $n$. Subtracting the two conditions on the stacks, and using $\varphi_2-f=-\theta\delta$ and hence $(1-\theta)(\varphi_2-f)/(fg)=-d/\delta$ by \eqref{eq:ids}, these three conditions read
+\[
+r_B-r_A\parallel m,\qquad z-\tfrac d\delta\,r_A\parallel m,\qquad\delta z+\alpha r_A+\beta r_B\parallel n .
+\]
+For $\lambda=0$ or $1$ one stack is a pure phase and one of the four leaves has weight zero. The value written for that leaf enters neither the energy \eqref{eq:en4}, nor the condition on the other stack, nor the means of the two stacks. So the condition on its own stack may be imposed on it without loss, and the three conditions stand.
+
+Let $\ell=(1-\lambda)r_A+\lambda r_B$, so that $\alpha r_A+\beta r_B=(1-d)\ell$, and write $z=xn+ym$. The conditions become
+\[
+r_B-r_A\parallel m,\qquad\ell=\delta\Big(\frac xd\,n-\frac y{1-d}\,m\Big).
+\]
+
+\emph{The energy.} For a given $z$ the vectors $r_A,r_B$ are the two fields of the simple laminate with normal $m$ and fraction $\lambda$, at the mean $\ell$. The minimum of the last term of \eqref{eq:en4} over them is $\theta(1-\theta)(1-d)\,\ell\cdot D\ell$, and by \eqref{eq:ids} this equals $fg\,(Tz)\cdot D(Tz)$, where
+\[
+T(xn+ym)=\eta\,x\,n-\eta^{-1}y\,m,\qquad\eta^2=\frac{1-d}{d}=\frac{m\cdot Dm}{m\cdot\Y m}.
+\]
+Now $T^TDT=\Y$. Indeed both forms take the value $m\cdot\Y m$ at $m$, their mixed values at $(n,m)$ are $-n\cdot Dm$ and $n\cdot\Y m$, equal by the choice of $n$, and their determinants agree since $\det T=-1$. Minimising \eqref{eq:en4} over $z\in\R^2$ gives the effective tensor $V-fg\,\Delta(S+\Y)^{-1}\Delta$.
+\end{proof}
+
+\subsection{Proof of Theorem \ref{thm:one}}
+
+Let $\mathcal L$ be the set of effective tensors of the laminates of rank two with normals $n,m$ on the circle, inner fractions $\varphi_1,\varphi_2\in[0,1]$ and share $\theta\in[0,1]$ subject to $\theta\varphi_1+(1-\theta)\varphi_2=f$. A stack with $\varphi_i\in\{0,1\}$ is a pure phase and a share in $\{0,1\}$ leaves one stack, so $\mathcal L$ consists of tensors of laminates of rank at most two and fraction $f$. The layering formula is continuous on this compact set of parameters, so $\mathcal L$ is compact.
+
+Write $C(\Y)=V-fg\,\Delta(S+\Y)^{-1}\Delta$. By Lemma~\ref{lem:rank2}, $C(\Y)\in\mathcal L$ for every symmetric $\Y\succ0$ with $a_-\le\det\Y\le a_+$.
+
+Next take a cell with fraction $f$. If it is not stratified, its tensor is such a $C(\Y)$ by Lemma~\ref{lem:Y}. If it is stratified with direction $m$, its tensor is that of a simple laminate, which is in $\mathcal L$, and equals $V-fg\,\Delta mm^T\Delta/(m\cdot Sm)$. This is the limit of $C(\Y_\epsilon)$ for $\Y_\epsilon=\epsilon\,mm^T+(c/\epsilon)\,m^\perp m^{\perp T}$ with $a_-\le c\le a_+$ and $\epsilon\to0$, because $(S+\Y_\epsilon)^{-1}\to mm^T/(m\cdot Sm)$. So the tensors of all cells lie in $\mathcal L$, which is the first assertion, and in the closure $\mathcal C$ of the set of all $C(\Y)$. Hence $G_f\subset\mathcal C\subset\mathcal L\subset GL_f$. A laminate with rational normals is a limit of cells of the same fraction on the unit torus, with its layers on separated scales \cite[Chapter~9]{book}, and the layering formula is continuous in the normals. So $GL_f\subset G_f$, and the four sets coincide.
+
+\emph{Rank two cannot be lowered.} For the checkerboard of $A=I$ and $B=4I$, $\sigma_*=2I$. A simple laminate with $f=\frac12$ has the eigenvalues $\frac85$ and $\frac52$. Here \eqref{eq:CY} gives $\Y=2I$, and Lemma~\ref{lem:rank2} with $m=e_1$ gives $\lambda=\frac12$, $D=\diag(\frac85,\frac52)$, $n=e_2$, $d=\frac59$, $\alpha=\beta=\frac29$, the quadratic $\varphi^2-\varphi+\frac19$ and $\theta=\frac12$. This is the laminate of Figure~\ref{fig:stack}, with $\varphi_1=(3-\sqrt5)/6$. With the conductors $1$ and $x$ its two conductivities are $x(a+b)/(2ab)$ along $e_1$ and $2ab/(a+b)$ along $e_2$, where $a+b=x+1$ and $ab=x+(x-1)^2/9$, which gives Table~\ref{tab:board}. \qed
+
+\section{The Lean statements}\label{sec:lean}
+
+The three negative answers are formalised in Lean~4 with Mathlib \cite{lean,mathlib}. So are Theorem~\ref{thm:p2}$'$ and the explicit pair of Section~\ref{sec:p1}, in the weaker forms listed at the end of this section: for every sufficiently large $M$, with no threshold named, and with $3\cdot10^{-31}$ in place of the printed distance and gap. The definitions and statements below are printed line for line from seven files of the formal development, without their comments and without the lines that import files and open and close namespaces and sections. The omitted lines open \texttt{Milton.Transport} in every file, \texttt{Milton.Planar} in every file after the first, \texttt{MeasureTheory} in the files for Problems 5 and 2 and in the last two, and \texttt{Filter}, \texttt{Milton.P1} and, scoped, \texttt{Classical} in the last two. The first five files and the two files of definitions they import, \texttt{Transport.lean} and \texttt{TransportCell.lean}, accompany this paper as ancillary files. The theorems \texttt{Milton.P5.answer}, \texttt{Milton.P2.answer} and \texttt{Milton.P1.answer} prove the three propositions \texttt{Answer} with no axiom beyond the three standard ones of Lean. The last two files hold, with their proofs and on the same three axioms, the theorems \texttt{free\_fraction} and \texttt{homogeneous\_gap}. Of these files only the definitions that the two statements use, and the two statements, are printed. They accompany this paper too, with the files \texttt{Milton/P2/Data.lean} and \texttt{Milton/P1/Wells.lean} that define four of their names, and they do not compile without the repository \url{https://github.com/philippbogdan/milton-composites}, which holds all the proofs.
+
+{\footnotesize
+\begin{alltt}
+\textrm{\textit{Milton/Defs/Planar.lean, namespace} Milton.Planar}
+def t : \(\mathbb{R}\) := 1 / 10^8
+def f\(\sb{0}\) : \(\mathbb{R}\) := 11/25
+def phase (M : \(\mathbb{R}\)) (b : Bool) (F : X 2 2) : \(\mathbb{R}\) :=
+  (F 0 0)^2 + M * (F 0 1)^2 + M * (F 1 0)^2 + (F 1 1)^2 +
+    (if b then 2 * t * F 0 0 * F 1 1 else 0)
+variable \{m : \(\mathbb{N}\)\}
+def dot (F H : X 2 m) : \(\mathbb{R}\) := \(\sum\) j, \(\sum\) i, F j i * H j i
+def PD (L : X 2 m \(\to\) \(\mathbb{R}\)) : Prop :=
+  (\(\exists\) A : X 2 m \(\to\sb{l}\)[\(\mathbb{R}\)] X 2 m, (\(\forall\) F H, dot F (A H) = dot (A F) H) \(\land\)
+    \(\forall\) F, L F = dot F (A F)) \(\land\) \(\forall\) F, F \(\ne\) 0 \(\to\) 0 < L F
+\vspace{3pt}
+\textrm{\textit{Milton/Targets/P5.lean, namespace} Milton.P5}
+abbrev Test := \{L : Bool \(\to\) X 2 1 \(\to\) \(\mathbb{R}\) // \(\forall\) b, PD (L b)\} \(\times\) X 2 1
+def cellLaw (x : Test) : \(\mathbb{R}\) := cellPower square x.1.val x.2
+def treeLaw (t : Transport.Tree 2) (x : Test) : \(\mathbb{R}\) := treePower t x.1.val x.2
+def Answer : Prop :=
+  MeasurableSet square \(\land\) volume.real square = f\(\sb{0}\) \(\land\)
+    cellLaw \(\notin\) closure (treeLaw \textquotesingle\textquotesingle{} \{t | t.Valid\})
+\vspace{3pt}
+\textrm{\textit{Milton/Targets/P2.lean, namespace} Milton.P2}
+def Answer : Prop :=
+  MeasurableSet square \(\land\) volume.real square = f\(\sb{0}\) \(\land\)
+  \(\exists\) M : \(\mathbb{R}\), 1 \(\le\) M \(\land\) (\(\forall\) b, PD (phase M b)) \(\land\)
+    cellPower square (phase M) \(\notin\) closure
+      \{P | \(\exists\) t : Transport.Tree 2, t.Valid \(\land\) t.frac = f\(\sb{0}\) \(\land\) P = treePower t (phase M)\}
+\vspace{3pt}
+\textrm{\textit{Milton/Defs/P1.lean, namespace} Milton.P1}
+def mean : X 2 4 :=
+  let p := (1 - t * f\(\sb{0}\)) / 2
+  ![![1/2 - 69*t/100, 0], ![0, 1/2 - 7*t/300], ![0, p], ![p, 0]]
+def wells (L : Bool \(\to\) X 2 4 \(\to\) \(\mathbb{R}\)) (k : \(\mathbb{R}\)) (F : X 2 4) : \(\mathbb{R}\) :=
+  min (L false F) (L true F + k)
+def RankOneConvex (V : X 2 4 \(\to\) \(\mathbb{R}\)) : Prop :=
+  \(\forall\) F H, (\(\exists\) n a, F - H = rankOne n a) \(\to\) \(\forall\) \(\theta\) : \(\mathbb{R}\), 0 \(\le\) \(\theta\) \(\to\) \(\theta\) \(\le\) 1 \(\to\)
+    V (\(\theta\) \(\bullet\) F + (1 - \(\theta\)) \(\bullet\) H) \(\le\) \(\theta\) * V F + (1 - \(\theta\)) * V H
+def RW (W : X 2 4 \(\to\) \(\mathbb{R}\)) (F : X 2 4) : \(\mathbb{R}\) :=
+  sSup \{r | \(\exists\) V, RankOneConvex V \(\land\) (\(\forall\) H, V H \(\le\) W H) \(\land\) r = V F\}
+def QW (W : X 2 4 \(\to\) \(\mathbb{R}\)) (F : X 2 4) : \(\mathbb{R}\) :=
+  sInf \{r | \(\exists\) g, Compatible g \(\land\) r = meanEnergy W F g\}
+\vspace{3pt}
+\textrm{\textit{Milton/Targets/P1.lean, namespace} Milton.P1}
+def Answer : Prop :=
+  \(\exists\) (L : Bool \(\to\) X 2 4 \(\to\) \(\mathbb{R}\)) (k : \(\mathbb{R}\)), (\(\forall\) b, PD (L b)) \(\land\)
+    QW (wells L k) mean < RW (wells L k) mean
+\vspace{3pt}
+\textrm{\textit{Milton/Further/FreeFraction.lean, namespace} Milton.FreeFraction}
+def marked (M : \(\mathbb{R}\)) (i : Bool) : X 2 2 \(\to\) \(\mathbb{R}\) :=
+  phase (M + if i then 1 else 0) i
+def probe : X 2 2 := ![![0, 1], ![0, 0]]
+abbrev Power := X 2 2 \(\to\) \(\mathbb{R}\)
+def score (M : \(\mathbb{R}\)) (P : Power) : \(\mathbb{R}\) := P u - P v + k * (P probe - M)
+def competitors (M : \(\mathbb{R}\)) : Set Power :=
+  \{P | \(\exists\) T : Tree 2, T.Valid \(\land\) P = treePower T (marked M)\}
+theorem free_fraction :
+    MeasurableSet square \(\land\) volume.real square = 11/25 \(\land\)
+    \(\forall\sp{f}\) M : \(\mathbb{R}\) in atTop, (\(\forall\) i, PD (marked M i)) \(\land\)
+      (\(\forall\) P \(\in\) closure (convexHull \(\mathbb{R}\) (competitors M)),
+       score M (cellPower square (marked M)) + 3/10^31 \(\le\) score M P) \(\land\)
+      cellPower square (marked M) \(\notin\) closure (convexHull \(\mathbb{R}\) (competitors M))
+\vspace{3pt}
+\textrm{\textit{Milton/Further/Homogeneous.lean, namespace} Milton.Homogeneous}
+abbrev Mat := X 2 4
+def h : \(\mathbb{R}\) := 1/10^34
+def shift : Mat := ![![0,10^34], ![0,0], ![0,0], ![0,0]]
+private def corr (i : Bool) : \(\mathbb{R}\) := if i then 0 else (-k) * h^2
+def H (M : \(\mathbb{R}\)) (i : Bool) (F : Mat) := law M i F + corr i * (F 0 1)^2
+def W (M : \(\mathbb{R}\)) := wells (H M) 0
+theorem homogeneous_gap :
+    \(\forall\sp{f}\) M : \(\mathbb{R}\) in atTop, (\(\forall\) i, PD (H M i)) \(\land\)
+      QW (W M) (mean+shift) + 3/10^31 < RW (W M) (mean+shift)
+\end{alltt}
+}
+
+The names that are not defined above are defined in \texttt{Transport.lean} and \texttt{TransportCell.lean}, except \texttt{u}, \texttt{v}, \texttt{k} and \texttt{law} in the last two files. \texttt{X d m} is the type of $m$ columns in $\R^d$, with \texttt{F j i} $=\partial_iu_j$. A \texttt{Tree} is a finite binary tree with a Boolean label at each leaf and a normal and a share at each node, \texttt{Valid} asks for unit normals and shares strictly between $0$ and $1$, \texttt{frac} is the fraction of the label \texttt{true}, and \texttt{treePower} is the minimum \eqref{eq:min} over leaf fields whose child means differ by $n\otimes a$ at every node. \texttt{cellPower} is the infimum \eqref{eq:min} over the $L^2$ closure of the span of the fields $\nu\cos(2\pi\nu\cdot x)$, $\nu\sin(2\pi\nu\cdot x)$, $\nu\in\Z^2$, on the unit torus, \texttt{square} is the set $\{\chi_\sq=1\}$, which carries the label \texttt{true}, and \texttt{Compatible g} says that each column of \texttt{g} lies in that closure. The closures are for pointwise convergence. \texttt{cellLaw} and \texttt{treeLaw} map a pair of positive definite forms on \texttt{X 2 1} and a vector to the power $e\cdot\sigma_*e$. In \texttt{treeLaw} and in \texttt{Milton.P2.Answer} the bound variable \texttt{t} is a tree, not the constant \texttt{t}. Every \texttt{sInf} and \texttt{sSup} above is taken over a nonempty set that is bounded on the relevant side, and the integrands are integrable, so no default value of Lean enters.
+
+In the last two files \texttt{u}, \texttt{v} and \texttt{k} are $u$, $v$ and $k$ of \eqref{eq:loads} and \eqref{eq:Psi}, from \texttt{Data.lean}, and \texttt{law M i} is the quadratic part $q_i$ of the well $W_i$ of Theorem~\ref{thm:p1} with $M$ free, from \texttt{Wells.lean}. So \texttt{marked M} is the pair $\tilde L_0,\tilde L_1$, \texttt{probe} is $e_2$ and \texttt{score M} is $S$, read on the functions $e\mapsto e\cdot Ce$, and \texttt{competitors M} holds the laminates of every fraction. \texttt{H M} is the pair $Q_0,Q_1$ of the explicit pair of Section~\ref{sec:p1}, \texttt{W M} is $W_h$ and \texttt{mean+shift} is $F_*$. The quantifier before \texttt{M} says: for every sufficiently large $M$. No threshold is named, and none can be read from the proofs.
+
+What they cover.
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item \texttt{Milton.P5.Answer} is Theorem~\ref{thm:p5} for the closure of the set of laminate laws. The convex hull, and with it the inequality of the second sentence, are not in the formal statement.
+\item \texttt{Milton.P2.Answer} is Theorem~\ref{thm:p2} for $N=2$ with $t=10^{-8}$ and some $M\ge1$. The value $M=10^{20}$, the distance $5\cdot10^{-31}$, convex combinations and $N>2$ are not in the formal statement.
+\item \texttt{Milton.P1.Answer} asserts a strict gap at the matrix $\bar F$ of Theorem~\ref{thm:p1}, for some pair of positive definite forms and some offset. The displayed wells with $M=10^{20}$ and the numbers of Theorem~\ref{thm:p1} are not in the formal statement, and neither is Corollary~\ref{cor:hom}, whose forms carry no offset. For that see \texttt{homogeneous\_gap} below.
+\item \texttt{free\_fraction} is Theorem~\ref{thm:p2}$'$ for $N=2$ and every sufficiently large $M$: the phases are positive definite, the test $S$ is smaller at the cell by at least $3\cdot10^{-31}$ than at every point of the closed convex hull of the laminates of all fractions, and the cell is not in that hull. The value $10^{40}$, the distance in the operator norm and $N>2$ are not in the formal statement.
+\item \texttt{homogeneous\_gap} is the explicit pair of Section~\ref{sec:p1} for every sufficiently large $M$, with $RW_h(F_*)-QW_h(F_*)>3\cdot10^{-31}$. It contains Corollary~\ref{cor:hom}. The value $M=10^{20}$ and the number $4.8\cdot10^{-31}$ are not in the formal statement.
+\item Theorem~\ref{thm:one} is not formalised.
+\end{itemize}
+
+Every number computed in this paper is recomputed by the script \texttt{checks/run.sh} in the ancillary files, and \texttt{checks/TABLE.md} lists each number with its check. Numbers taken from the literature, which are $\sqrt x$ for the checkerboard and the dimensions $16$ and $32$ of \cite{cao}, are cited and not recomputed.
+
+\par\smallskip
+\textbf{Use of generative AI.} Generative AI tools were used to develop and check mathematical arguments, write the Lean proofs and the computational checks, and draft the manuscript.
+
+\begin{thebibliography}{99}\small
+\bibitem{milton} G.~W. Milton, Some open problems in the theory of composites, \emph{Philos. Trans. R. Soc. A} \textbf{379} (2021), 20200115. Problem numbers, equation numbers and quotations follow \href{https://arxiv.org/abs/2008.03394v1}{arXiv:2008.03394v1}.
+\bibitem{cao} L. Cao, Hierarchical laminates cannot reproduce all effective properties of planar two-phase composites: a counterexample with a 16-component potential, \href{https://arxiv.org/abs/2610.37899v1}{arXiv:2610.37899v1} (2026).
+\bibitem{bogdan} P. Bogdan, On fourteen problems in the theory of composites, \href{https://arxiv.org/abs/2611.29402}{arXiv:2611.29402} (2026).
+\bibitem{book} G.~W. Milton, \emph{The Theory of Composites}, Cambridge University Press, Cambridge, 2002.
+\bibitem{dykhne} A.~M. Dykhne, Conductivity of a two-dimensional two-phase system, \emph{Sov. Phys. JETP} \textbf{32} (1971), 63 to 65.
+\bibitem{keller} J.~B. Keller, A theorem on the conductivity of a composite medium, \emph{J. Math. Phys.} \textbf{5} (1964), 548 to 549.
+\bibitem{lc84} K.~A. Lurie and A.~V. Cherkaev, Exact estimates of conductivity of composites formed by two isotropically conducting media taken in prescribed proportion, \emph{Proc. Roy. Soc. Edinburgh Sect. A} \textbf{99} (1984), 71 to 87.
+\bibitem{mt} F. Murat and L. Tartar, Calculus of variations and homogenization, in \emph{Topics in the Mathematical Modelling of Composite Materials}, A. Cherkaev and R. Kohn, eds., Birkh\"auser, Boston, 1997, 139 to 173. French original 1985.
+\bibitem{grab} Y. Grabovsky, The G-closure of two well-ordered, anisotropic conductors, \emph{Proc. Roy. Soc. Edinburgh Sect. A} \textbf{123} (1993), 423 to 432.
+\bibitem{grab96} Y. Grabovsky, Bounds and extremal microstructures for two-component composites: a unified treatment based on the translation method, \emph{Proc. R. Soc. Lond. A} \textbf{452} (1996), 919 to 944.
+\bibitem{nesi} V. Nesi, Using quasiconvex functionals to bound the effective conductivity of composite materials, \emph{Proc. Roy. Soc. Edinburgh Sect. A} \textbf{123} (1993), 633 to 679.
+\bibitem{fm} G.~A. Francfort and F. Murat, The proofs of the optimal bounds for mixtures of two anisotropic conducting materials in two dimensions, \emph{Mech. Mater.} \textbf{41} (2009), 448 to 455.
+\bibitem{kohn} R.~V. Kohn, The relaxation of a double-well energy, \emph{Contin. Mech. Thermodyn.} \textbf{3} (1991), 193 to 236.
+\bibitem{dacorogna} B. Dacorogna, \emph{Direct Methods in the Calculus of Variations}, 2nd ed., Springer, New York, 2008.
+\bibitem{sverak} V. \v{S}ver\'ak, Rank-one convexity does not imply quasiconvexity, \emph{Proc. Roy. Soc. Edinburgh Sect. A} \textbf{120} (1992), 185 to 189.
+\bibitem{grab18} Y. Grabovsky, From microstructure-independent formulas for composite materials to rank-one convex, non-quasiconvex functions, \emph{Arch. Ration. Mech. Anal.} \textbf{227} (2018), 607 to 636.
+\bibitem{cassese} G. Cassese, A solution to Morrey's problem in $\R^{2\times m}$, \href{https://arxiv.org/abs/2608.03488v3}{arXiv:2608.03488v3} (2026).
+\bibitem{abgp} A. Agazzi, G. Bruno, A. Guerra and F. Pasqualotto, Morrey's problem in $\R^{2\times4}$ and $\R^{3\times3}_{\mathrm{sym}}$, \href{https://arxiv.org/abs/2608.12298v1}{arXiv:2608.12298v1} (2026).
+\bibitem{lean} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, in \emph{Automated Deduction, CADE 28}, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625 to 635.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs (CPP 2020)}, ACM, 2020, 367 to 381.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,103 @@
+\section{A rigid framework that blocks one stress}\label{sec:rigid}
+
+This section is about a rigid phase only. The dual fields are now strains that vanish on the rigid set, and the counterpart of the frame is a thin rigid framework that allows exactly the mean strains orthogonal to a given stress $e$.
+
+\begin{lemma}[The rigid framework]\label{lem:rigid}
+Let $e\in V$, $e\ne0$, and $\epsilon>0$. There are a lattice $\Lambda$ of unit covolume, a closed set $Z\subset\T$ that is a finite union of closed convex sets, and an open set $O\supset Z$ with $|O|<\epsilon$, both with boundaries of measure zero, such that:
+\begin{enumerate}
+\item[\textup{(1)}] If $H\in V$ and $w\in H^1(\T;\R^d)$ satisfy $e(Hx+w)=0$ almost everywhere on $Z$, then $H:e=0$.
+\item[\textup{(2)}] For every $H\in V$ with $H:e=0$ there is $w_H\in H^1(\T;\R^d)$, linear in $H$, with $e(Hx+w_H)=0$ on $Z$, $w_H=0$ outside $O$ and $\|\nabla w_H\|_{L^2}\le\epsilon|H|$.
+\end{enumerate}
+\end{lemma}
+
+By (1), in any cell whose rigid phase contains $Z$ every dual field has a mean orthogonal to $e$. By (2) every such mean is the mean of a strain that vanishes on $Z$ and differs from the constant only on $O$, by little.
+
+\subsection{In the plane: squares touching at corners}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=118mm]{figures/squares.pdf}
+\caption{A link of the planar framework. Rigid squares that touch at corners turn against each other, about a common spin.}
+\label{fig:squares}
+\end{figure}
+
+Let $J$ be the rotation through $\pi/2$. A rigid motion of the plane is $x\mapsto v+\omega Jx$, and $\omega$ is its spin.
+
+\step{A link.} Let $a\ne0$ be a period, $t=a/|a|$ and $n=Jt$. Fix an even integer $\nu\ge2$, a number $\theta$ with $0<|\theta|<1/2$ and a large even integer $k$, and let $h=|a|/k$. For $\nu\le i\le k-\nu$ and $j\in\{0,1\}$ let $Q_{ij}$ be the closed square with centre $x_{ij}=h(it+jn)$ and the four vertices
+\[
+ x_{ij}\pm h\bigl(\tfrac12t+\sigma\theta n\bigr),\qquad x_{ij}\pm h\bigl(\tfrac12n-\sigma\theta t\bigr),\qquad\sigma=(-1)^{i+j}.
+\]
+Each square has one vertex on each side of the box of side $h$ about its centre, and since $\sigma$ alternates, neighbouring squares share that vertex. So the squares touch at corners and nowhere else (Figure~\ref{fig:squares}). At the lattice points $0$ and $a$ sit two translates of a rigid \emph{hub}. An arm of the hub at $0$, the rectangle of half-width $h/16$ about the segment from $0$ to $x_{\nu0}$, ends at the centre of $Q_{\nu0}$ and so welds this square to the hub. In the same way $Q_{k-\nu,0}$ is welded to the hub at $a$.
+
+\step{Contacts.} Let $u\in H^1_{\rm loc}$ have zero strain on two squares that touch at a corner $P$. Then $u$ is a rigid motion on each, and the two rigid motions agree at $P$. Otherwise their values on the two sectors with apex $P$ differ by at least some $\delta>0$ near $P$. On almost every small circle of radius $\varrho$ about $P$ the variation of $u$ is then at least $2\delta$, so $\int|\nabla u|^2$ over the circle is at least $2\delta^2/(\pi\varrho)$ by the Cauchy and Schwarz inequality, and the integral over $\varrho$ diverges.
+
+\step{The link as one equation.} Four squares around a common box corner touch cyclically at four points, at the offsets $(\frac12,\sigma\theta)$, $(1+\sigma\theta,\frac12)$, $(\frac12,1-\sigma\theta)$, $(-\sigma\theta,\frac12)$ from the first centre, in units of $h$ and in the basis $(t,n)$. These form a parallelogram with sides $d_1,d_2,-d_1,-d_2$. Following the contact conditions around the cycle, the spins $\omega_1,\dots,\omega_4$ of the four squares satisfy $(\omega_2-\omega_4)Jd_1+(\omega_3-\omega_1)Jd_2=0$. The sides $d_1,d_2$ are independent, so opposite squares have equal spins, and along the link the spins are $\bar\omega+\sigma\varpi$ with two numbers $\bar\omega,\varpi$. The contact of two neighbouring squares, with centres $x$ and $x+hd$ for $d=t$ or $d=n$, then gives for the velocities of the centres
+\begin{equation}\label{eq:centres}
+ v(x+hd)-v(x)=h\,(\bar\omega J-2\theta\varpi\,\Id)\,d .
+\end{equation}
+Conversely, spins $\bar\omega+\sigma\varpi$ and centre velocities obeying \eqref{eq:centres} satisfy all contact conditions. Now let $u=Hx+w$ with $w$ periodic. The hubs at $0$ and at $a$ move by $v_0+\omega Jx$ and by $v_0+Ha+\omega J(x-a)$, with the same spin $\omega$. The two welded squares have $\sigma=1$, so $\bar\omega+\varpi=\omega$, and their centres $x_{\nu0}=\nu ht$ and $x_{k-\nu,0}=a-\nu ht$ move with the hubs. Comparing with \eqref{eq:centres} summed along the row,
+\[
+ Ha-2\nu h\,\omega Jt=(k-2\nu)h\,\bigl((\omega-\varpi)Jt-2\theta\varpi t\bigr),\qquad\text{that is}\qquad Ht-\omega n=-\bigl(1-\tfrac{2\nu}k\bigr)\varpi\,(n+2\theta t).
+\]
+The two components determine $\varpi$ and leave one condition on $H$ and $\omega$:
+\begin{equation}\label{eq:link}
+ n\cdot Ht-\beta\,t\cdot Ht=\omega,\qquad\beta=\frac1{2\theta},\quad|\beta|>1 .
+\end{equation}
+A link therefore admits the mean strain $H$ with hub spin $\omega$ exactly when \eqref{eq:link} holds.
+
+\step{Two links.} Take the lattice generated by $a_1,a_2$ with unit directions $t_1,t_2$, where $t_2$ is $t_1$ turned anticlockwise through an angle $0<\vartheta<\pi$, and put a link on each generator, with the same $k$ and its own $\theta_\iota$. Write $\cos\vartheta=\mathsf c$, $\sin\vartheta=\mathsf s$, so that $t_2=\mathsf ct_1+\mathsf sJt_1$, and $e=\sum_{\iota,\kappa}g_{\iota\kappa}\,t_\iota t_\kappa^{T}$. Since $Jt_1=(t_2-\mathsf ct_1)/\mathsf s$ and $Jt_2=(\mathsf ct_2-t_1)/\mathsf s$, the difference of the two left sides of \eqref{eq:link} is
+\[
+ \frac1{\mathsf s}\Bigl(2\,t_1\cdot Ht_2-(\mathsf c+\mathsf s\beta_1)\,t_1\cdot Ht_1-(\mathsf c-\mathsf s\beta_2)\,t_2\cdot Ht_2\Bigr),
+\]
+and this equals $e:H/(\mathsf s\,g_{12})$ for
+\[
+ \beta_1=-\frac{\mathsf c+g_{11}/g_{12}}{\mathsf s},\qquad\beta_2=\frac{\mathsf c+g_{22}/g_{12}}{\mathsf s}.
+\]
+With these values the two links admit $H$, with a common spin, exactly when $e:H=0$. It remains to choose the directions so that $g_{12}\ne0$ and $|\beta_\iota|>1$. If $e$ has rank two, let $t_1$ be a unit eigenvector and $t_2=\sin\varphi\,t_1+\cos\varphi\,Jt_1$ with a small $\varphi\ne0$, so that $\vartheta=\pi/2-\varphi$. Then $g_{12}$ is small and not zero while $g_{11},g_{22}$ stay near the two eigenvalues, which are not zero, so $|\beta_\iota|$ is large. If $e=\pm vv^{T}$, take $t_1$ and $t_2$ at the angles $-\vartheta/2$ and $\vartheta/2$ from $v$, measured anticlockwise, with $\vartheta<\pi/2$. Then all $g_{\iota\kappa}$ are equal and $|\beta_\iota|=(1+\mathsf c)/\mathsf s>1$.
+
+The framework $Z$ consists of the hub at each lattice point, which is the square of side $h$ about the point with its four arms, where $h$ is the larger of the two meshes, and of the squares of the links on both generators. The integer $\nu$ is chosen once, in terms of $|a_1|/|a_2|$ and $\vartheta$, so large that for all large $k$ the strips of squares of the different links, which begin near the distance $\nu h_\iota$ from the lattice points, stay apart from each other, from the hub squares and from the arms of the other links. The whole picture near a lattice point scales with $1/k$, so pieces of $Z$ that do not touch are at least $ch$ apart. Then pieces of $Z$ meet only at the corner contacts and at the two welds of each link, and (1) holds by the three steps above.
+
+\step{The small correction.} Here $c$ stands for constants that do not depend on $k$ and $H$. Let $e:H=0$. The spins $\omega$, $\bar\omega_\iota$, $\varpi_\iota$ are linear in $H$ and bounded by $c|H|$, uniformly in $k$. Let $u$ be the rigid motion on each piece of $Z$ fixed by $v_0=0$ and \eqref{eq:centres}, and $w=u-Hx$ on $Z$. Along a link, by the second display above,
+\[
+ (\bar\omega J-2\theta\varpi\,\Id-H)\,t=-\frac{2\nu}k\,\varpi\,(n+2\theta t),
+\]
+and all squares lie within $2h$ of the axis. So $|w|\le c|H|/k$ on $Z$. On each piece $w$ is affine with gradient at most $c|H|$. At a contact the two squares fill two opposite sectors of opening $\pi/2$ whose bisectors make an obtuse angle, so the distance between two points of the two squares is comparable to the sum of their distances to the corner. Two points on pieces that do not touch are at least $ch$ apart, and there $|w|\le c|H|h$. So $w$ is Lipschitz on $Z$ with constant $c|H|$. Let $O$ be the neighbourhood of $Z$ of width $1/k$. Prescribing $w=0$ outside $O$ keeps the Lipschitz constant $c|H|$, and the extension $w_H(x)=\inf_y\,(w(y)+c|H|\,|x-y|)$, taken in each component over the points $y$ where $w$ is prescribed, is Lipschitz with a constant $c|H|$. So $\|\nabla w_H\|_2^2\le c|H|^2|O|\le c|H|^2/k$. Do this for $H$ in a basis of $e^\perp$ and extend linearly. Rescale to unit covolume. This proves the lemma in the plane.
+
+\subsection{In space: a hub and four bars}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=100mm]{figures/hub.pdf}
+\caption{One bar of the spatial framework joins an arm of the hub to an arm of a translate of the hub. The rounded ends touch at points.}
+\label{fig:hub}
+\end{figure}
+
+A rigid motion of space is $x\mapsto v+\varpi\times x$. Two rigid bodies joined by a rigid bar with a point contact at each end can move with the velocities $v_1,v_2$ at the two contacts exactly when $v_2-v_1$ is orthogonal to the bar.
+
+\step{Four equations.} Choose a basis $u_1,u_2,u_3$ of $\R^3$ with $u_1\cdot e(u_2-u_3)\ne0$: take independent $u_1$ and $v$ with $u_1\cdot ev\ne0$, a vector $u_3$ outside their plane, and $u_2=u_3+v$. Let $b_1,b_2,b_3$ be the dual basis, $\Lambda=\mathbb Zb_1+\mathbb Zb_2+\mathbb Zb_3$ and $g_{ij}=u_i\cdot eu_j$, so that $e=\sum g_{ij}\,b_ib_j^{T}$. Let
+\[
+ q_i=b_i,\quad d_i=\sum_jg_{ji}\,b_j-\lambda(b_2+b_3)\quad(i\le3),\qquad q_4=b_1+b_2+b_3,\quad d_4=\lambda(b_2+b_3),
+\]
+with a number $\lambda\notin\{0,g_{23}\}$. Then
+\begin{equation}\label{eq:fourbars}
+ \sum_{i=1}^4d_i\,q_i^{T}=e,\qquad\spn\{q_i\times d_i:\ 1\le i\le4\}=\R^3 .
+\end{equation}
+The first identity is immediate. For the second, the determinant of $q_i\times d_i$, $i\le3$, is a nonzero multiple of $\lambda\,(g_{23}-\lambda)\,(g_{12}-g_{13})$.
+
+The framework has one hub per period and four bars. The bar $i$ has the direction $d_i$. One of its ends touches an arm of the hub. The other touches an arm of the translate of the hub by $q_i$ (Figure~\ref{fig:hub}). Let $u=Hx+w$, $w$ periodic, be rigid on the hub with spin $\varpi$ and on the bars, with equal velocities at the contacts. The hub translated by $q_i$ moves with the same spin and an additional $Hq_i$, so the two ends of the bar $i$ have velocities that differ by $(H-\Omega)q_i+\Omega d_i'$, where $\Omega x=\varpi\times x$ and $d_i'$ is the vector along the bar. The bar condition is
+\[
+ d_i\cdot(H-\Omega)q_i=0,\qquad\text{that is}\qquad (d_i\otimes q_i):H=\varpi\cdot(q_i\times d_i)\qquad(1\le i\le4).
+\]
+By \eqref{eq:fourbars} the vectors $q_i\times d_i$ span $\R^3$, and their sum is the axial vector of $e-e^{T}=0$. So their only linear relation is the sum, and the four equations have a solution $\varpi$ exactly when $\sum_i(d_i\otimes q_i):H=e:H=0$. The solution is unique and linear in $H$.
+
+\step{The bodies.} Fix four disjoint segments in $\T$, the axes of the bars, with directions $d_i$. Let the axis $i$ run from $x_i$ to $y_i$. Fix a point $o$ and eight polygonal paths which, lifted to $\R^3$, join $o$ to $x_i$ and $o+q_i$ to $y_i$, arriving along the axis. In general position the paths meet each other and the axes nowhere but at $o$ and at the ends of the axes. For a radius $r$ shorten each axis and each path by $r$ at each end of an axis. The hub is the closed $r$-neighbourhood of the eight shortened paths, and the bars are the closed $r$-neighbourhoods of the shortened axes. For small $r$ these are finite unions of convex sets, a bar touches the hub at the two ends of its axis, where two spherical caps of radius $r$ are tangent, and there are no other contacts. Let $Z_r$ be their union.
+
+\step{Contacts.} Near a contact, at the distance $\varsigma$ from the common axis, the two caps are separated by the gap $\mathsf g(\varsigma)=2(r-\sqrt{r^2-\varsigma^2})$, of order $\varsigma^2/r$. If $u\in H^1_{\rm loc}$ is rigid on both bodies and the two rigid motions differ at the contact, by $\delta$ say, then along almost every segment across the gap, parallel to the axis, $u$ changes by at least $\delta/2$ for small $\varsigma$, so the integral of $|\nabla u|^2$ over the gap is at least $\int(\delta^2/4\mathsf g(\varsigma))\,2\pi\varsigma\,d\varsigma=\infty$. So the velocities agree at the contacts, and (1) follows from the four equations.
+
+\step{The small correction.} Here $c$ does not depend on $r$ and $H$. Let $e:H=0$ and fix a radius $r_0$. Take the rigid motions of the hub, with $v_0=0$ and the spin $\varpi$ above, and of the bars. At a contact the two motions agree at the contact point, so they differ by at most $c|H|\varsigma$ nearby. Interpolate between them linearly across the gap in the direction of the axis. The derivative along the axis is at most $c|H|\varsigma/\mathsf g(\varsigma)\le c|H|r_0/\varsigma$ and the others are bounded by $c|H|$, so the squared gradient is integrable over the gap, against $\mathsf g(\varsigma)\,\varsigma\,d\varsigma$. Away from the contacts the bodies are a positive distance apart. A partition of unity with bounded gradients joins the interpolated field near the contacts, the rigid motions near the bodies and $Hx$ far from them, all of which are bounded on a period. This gives a bounded $w_0\in H^1(\T;\R^3)$, linear in $H$, with $Hx+w_0$ rigid on each body of $Z_{r_0}$.
+
+For $r<r_0$ the bodies of $Z_r$ lie inside those of $Z_{r_0}$, with the same contact points. Let $\varsigma(x)$ be the distance to the union of the axes and paths and let $\zeta_r$ equal $1$ for $\varsigma\le r$, $0$ for $\varsigma\ge\sqrt r$ and be linear in $\log\varsigma$ between. Then $w_H=\zeta_rw_0$ equals $w_0$ on $Z_r$ and vanishes outside $O_r=\{\varsigma<\sqrt r\}$, whose volume is of order $r$, and
+\[
+ \|\nabla w_H\|_2^2\le2\int_{O_r}|\nabla w_0|^2+2\,\|w_0\|_\infty^2\int|\nabla\zeta_r|^2\ \longrightarrow\ 0\qquad(r\to0),
+\]
+because $\int|\nabla\zeta_r|^2\le c\int_r^{\sqrt r}\varsigma^{-2}(\tfrac12\log r)^{-2}\varsigma\,d\varsigma=c/|\log r|$. Rescale to unit covolume. This proves Lemma~\ref{lem:rigid}. \qed

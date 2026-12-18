@@ -1,0 +1,187 @@
+\section{A frame that releases one strain}\label{sec:frame}
+
+This section is about void only. We build, around a solid block that fills almost the whole period, a frame of thin rods with two properties at once: the cell gives way to one prescribed strain $F$ at almost no cost, and it carries every stress that does no work on $F$ almost as the solid does. Taking $F=I$ gives nearly free dilation with nearly full shear stiffness. The bundles of thin rods in this frame, easy to bend and able to carry axial force, are the device of Chen's honeycomb \cite[Section~2.3]{chen}.
+
+\begin{lemma}[The frame]\label{lem:frame}
+Let $F=\operatorname{diag}(s_1,\dots,s_d)$ with $|s_i|\le1$. For every integer $N\ge1$ there is a solid $G\subset\T=\R^d/\mathbb Z^d$, a finite union of polytopes, that contains the block $B=(0,L)^d$ with $1-L\le1/N$, such that:
+\begin{enumerate}
+\item[\textup{(1)}] There is a displacement $u=Fx+w$, $w\in H^1(\T;\R^d)$, that is constant on $B$ and has $\avg{\chi_G|e(u)|^2}\le1/N$.
+\item[\textup{(2)}] For every $H\in V$ with $H:F=0$ there is an equilibrated stress $\tau_H$, linear in $H$, that vanishes outside $G$, has mean $H$ and satisfies $\|\tau_H-H\|_{L^2}^2\le c_d|H|^2/N$.
+\end{enumerate}
+\end{lemma}
+
+In (1) the displacement is a translation on the block. So (1) holds for every solid that agrees with $G$ outside a compact subset of $B$: whatever is put inside the block is carried along. The condition $H:F=0$ cannot be dropped: by \eqref{eq:work}, $H:F=\avg{\tau_H:e(u)}$, and by (1) and (2) the right side tends to zero as $N\to\infty$. We write $c$ for constants that depend only on $d$, and $c_N$ for constants that may depend on $N$.
+
+\subsection{Two tools}
+\step{Bending a rod.} A \emph{rod} of direction $b$ and height $g$ over a section $\sigma$ is the set of points $X=X_0+\xi+zb$ with $\xi\in\sigma$ and $0\le z\le g$. Here $n$ is a unit vector, $b\cdot n=1$, so $|b|\ge1$, and $\sigma$ lies in the plane through $X_0$ orthogonal to $n$, within the distance $\rho<g/4$ of $X_0$. Let the two ends $z=0$ and $z=g$ be given the translations $U_0$ and $U_0+\Delta u$ with $\Delta u\perp b$. Fix a smooth $\psi$ with $\psi=0$ on $(-\infty,1/4]$ and $\psi=1$ on $[3/4,\infty)$, put $r(X)=b\cdot(X-X_0)/(g|b|^2)$ and
+\begin{equation}\label{eq:bend}
+ u(X)=U_0+\psi(r)\,\Delta u-\psi'(r)\,\frac{\Delta u\cdot(X-X_0)}{g|b|^2}\,b .
+\end{equation}
+The two terms of $\nabla u$ that contain $\psi'$ add up to a skew matrix, and $\Delta u\cdot(X-X_0)=\Delta u\cdot\xi$. Hence
+\begin{equation}\label{eq:bendstrain}
+ e(u)=-\psi''(r)\,\frac{\Delta u\cdot\xi}{g^2|b|^4}\,b\otimes b,\qquad |e(u)|\le c\,\frac{|\Delta u|\,\rho}{g^2}.
+\end{equation}
+On the end $z=0$ we have $|r|\le\rho/g<1/4$ and on the end $z=g$ we have $r>3/4$. So $u$ equals $U_0$ near the first end and $U_0+\Delta u$ near the second. The rod bends in an S shape, and its strain is proportional to its width.
+
+\step{Loading a body.} A \emph{body} is a bounded open set $P$ that is a finite union of open convex polytopes $P_1,\dots,P_m$, such that the graph with an edge for every pair with $P_a\cap P_b\ne\emptyset$ is connected. Let $\Gamma\subset\partial P$ be a measurable subset of the union of the faces of the $P_a$ and let $\gamma\in L^2(\Gamma;\R^d)$ be a traction with zero total force and moment, $\int_\Gamma\gamma=0$ and $\int_\Gamma x\wedge\gamma=0$. Then there is a symmetric $\varsigma\in L^2(P;V)$, linear in $\gamma$, with
+\begin{equation}\label{eq:neumann}
+ \int_P\varsigma:e(v)=\int_\Gamma\gamma\cdot v\quad\text{for all }v\in H^1(P;\R^d),\qquad \|\varsigma\|_{L^2(P)}\le c_P\,\|\gamma\|_{L^2(\Gamma)} .
+\end{equation}
+Indeed, by Korn's inequality on each convex $P_a$ there is a rigid motion $r_a$ with $\|v-r_a\|_{H^1(P_a)}\le c_P\|e(v)\|_{L^2(P_a)}$ \cite[Thm.~A.1]{lew-muller}. On an overlap two of these motions differ by at most $c_P\|e(v)\|_{L^2(P)}$ in $L^2$, hence everywhere, since all norms on the rigid motions are equivalent. Along the connected graph this gives one rigid motion $r$ with $\|v-r\|_{H^1(P_a)}\le c_P\|e(v)\|_{L^2(P)}$ for every $a$. The trace on a face of $P_a$ is bounded on $H^1(P_a)$ \cite{gagliardo-trace}. So $v\mapsto\int_\Gamma\gamma\cdot v=\int_\Gamma\gamma\cdot(v-r)$ is bounded by $c_P\|\gamma\|\,\|e(v)\|$. By the same bound the product $\int_Pe(v'):e(v)$ makes $H^1(P;\R^d)$ modulo rigid motions a Hilbert space, and the Riesz representative $v_\gamma$ of the functional gives $\varsigma=e(v_\gamma)$. For a cube $P$ and $\Gamma=\partial P$ the same proof gives
+\begin{equation}\label{eq:neumanncube}
+ \|\varsigma\|_{L^2(P)}\le c\,\sup\Bigl\{\int_{\partial P}\gamma\cdot v:\ \|v\|_{L^2(\partial P)}^2+[v]^2\le1\Bigr\},\qquad [v]^2=\iint_{\partial P\times\partial P}\frac{|v(x)-v(y)|^2}{|x-y|^d},
+\end{equation}
+with a constant that is uniform for cubes of side between $1/2$ and $1$, because the norm on the right is the trace norm of $H^1(P)$ \cite[Thm.~1.I]{gagliardo-trace}.
+
+A stress $\varsigma$ as in \eqref{eq:neumann}, extended by zero outside $P$, is equilibrated away from $\Gamma$ and exerts the traction $\gamma$ on $\Gamma$. A \emph{bundle} is a family of parallel rods of direction $b$ over sections of total measure $A$. A bundle with \emph{load} $q$ carries the stress $(q/A)\,b\otimes b$ in its rods. This stress has no traction on the sides of the rods, and since $b\cdot n=1$ it passes the force $qb$ through every section $z=\text{const}$.
+
+\subsection{The frame in the plane}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=150mm]{figures/planar.pdf}
+\caption{The planar frame at a corner of the block. Connectors tie every collar to the corner body.}
+\label{fig:planar}
+\end{figure}
+
+\step{Geometry.} Let $\gamma_0=1/1000$, $h=1/(N+\gamma_0)$, $L=Nh$ and $g=\gamma_0h/3$, so the gap between neighbouring blocks has the width $1-L=3g$. On the face $x_i=L$ of the block write $n=e_i$, $t=e_{3-i}$, $y=x\cdot t$ and $z=x_i-L$. The gap over this face is $0<y<L$, $0<z<3g$, and the next block begins at $z=3g$. Along the face place $2N$ \emph{patches}, the segments $|y-y_r|\le p/2$ at $z=0$ with
+\[
+ y_r=(2r-1)\,\frac h4,\qquad p=\frac h{24},\qquad \epsilon_r=(-1)^{r+1}\qquad(1\le r\le2N).
+\]
+With $\epsilon=\epsilon_r$ and a small parameter $0<\eta\le1$ let
+\[
+ m_\epsilon=n+\epsilon\,t,\qquad l_\epsilon=m_\epsilon+\eta\,s_i\,t .
+\]
+Divide each patch into an even number $k$ of equal segments and keep the middle half of each. The \emph{first rods} of the patch are the rods of direction $m_\epsilon$ over the kept sections, from $z=0$ to $z=g$. The \emph{collar} of the patch is the rectangle $g<z<2g$, $|y-y_r|<2p$. The \emph{last rods} have direction $l_\epsilon$ and run from $z=2g$ to $z=3g$, over the sections where the straight continuations of the first rods leave the collar. Each family is a bundle of total section $A=p/2$. Next, between the collars $r$ and $r+1$ run the \emph{connectors}: divide the heights $|z-3g/2|\le g/8$ into $k$ equal parts, keep the middle half of each, and take the rods of direction $t$ over them from $y=y_r+2p$ to $y=y_{r+1}-2p$. Finally the last collar of each face carries an \emph{arm}, the rectangle $|z-3g/2|<g/8$, $y_{2N}<y<L+13g/8$. The two arms overlap in the square $(L+11g/8,L+13g/8)^2$, and the two last collars with their arms form one body, the \emph{corner body}. The solid $G$ consists of the block, the rods, the collars and the arms, repeated periodically.
+
+A rod drifts sideways by at most $4g$, far less than $p$, and the collars are $h/2$ apart with half-width $2p=h/12$. So the pieces meet only where rods end on a block or a collar (Figure~\ref{fig:planar}). Apart from the ends of its last rods, everything of one period lies in the open unit square of that period. Collars and corner bodies are bodies in the sense above, of a shape that depends on $N$ only.
+
+\step{The strain $F$.} Translate the block of the period $R\in\mathbb Z^2$ by $FR$, the collar of a patch of sign $\epsilon$ on face $i$ by $FR+(t-\epsilon n)/\eta$, and bend every rod by \eqref{eq:bend} between the translations of its two ends. This is consistent on the corner body, whose two collars have $\epsilon=-1$ and the common translation $FR+(e_1+e_2)/\eta$. In each rod the relative translation of the ends is orthogonal to the rod:
+\[
+\begin{aligned}
+ &\text{first rods:}&&\Delta u=(t-\epsilon n)/\eta,&&\Delta u\cdot m_\epsilon=0,\\
+ &\text{last rods:}&&\Delta u=s_in-(t-\epsilon n)/\eta,&&\Delta u\cdot l_\epsilon=s_i-\bigl((\epsilon+\eta s_i)-\epsilon\bigr)/\eta=0,\\
+ &\text{connectors:}&&\Delta u=(\epsilon_r-\epsilon_{r+1})\,n/\eta,&&\Delta u\cdot t=0 .
+\end{aligned}
+\]
+The strain vanishes on blocks, collars and arms. On the rods it is at most $c\,\eta^{-1}\rho/g^2$ by \eqref{eq:bendstrain}, where the half-width $\rho$ is at most $p/k$. The connectors are longer than $g$, which only lowers their strain. With $N$ and $\eta$ fixed this tends to zero as $k\to\infty$. Near each end a rod carries the constant translation of the body it meets, and pieces that do not meet are a positive distance apart. So the fields on the pieces, each smooth near its piece, are glued by a partition of unity to a Lipschitz field $u$ on the plane with $u-Fx$ periodic. This is (1), for $k$ large.
+
+\step{A stress $H$ with $H:F=0$: the rods.} On face $i$ write $He_i=\alpha_in+\beta_it$ and put
+\[
+ q_{i\epsilon}=\tfrac12\bigl(\alpha_i+\epsilon(\beta_i-\eta s_i\alpha_i)\bigr),\qquad\text{so that}\qquad q_{i+}\,l_++q_{i-}\,l_-=He_i .
+\]
+Give every last bundle of sign $\epsilon$ the load $q_{i\epsilon}/N$. The two last bundles of a tile then pass the force $He_i/N$ through every section $z=\text{const}$, and the whole face passes $He_i$. Give every first bundle the same load $q_{i\epsilon}/N$ as the last bundle above it, and continue its stress $(q/A)\,m_\epsilon\otimes m_\epsilon$ straight through the collar to the side $z=2g$. This \emph{reference stress} is equilibrated in the collar. Where it leaves the collar the last rods begin, with direction $l_\epsilon$ instead of $m_\epsilon$. A bundle of load $q$ and direction $b$ pulls the body at its lower end with the force $qb$ and the body at its upper end with $-qb$. So the collar of the patch $r$ receives from its two bundles the net force
+\[
+ \frac{q_{i\epsilon}}N\,(l_\epsilon-m_\epsilon)=\delta_r\,t,\qquad \delta_r=\frac{\eta\,s_i\,q_{i\epsilon_r}}N .
+\]
+Let the connector from the collar $r$ to the collar $r+1$ carry the load $-(\delta_1+\dots+\delta_r)$. Then the collars $1,\dots,2N-1$ receive zero total force, and the last collar receives $(\delta_1+\dots+\delta_{2N})\,t=\eta\,s_i\alpha_i\,t$. The corner body, which contains the last collars of both faces, receives
+\[
+ \eta\,(s_1\alpha_1\,e_2+s_2\alpha_2\,e_1)=\eta\,s_1\alpha_1\,(e_2-e_1),
+\]
+because $s_1\alpha_1+s_2\alpha_2=H:F=0$. This is where the hypothesis enters. The first bundle of the last collar of face one has the direction $m_-=e_1-e_2$. Lowering its load by $\eta s_1\alpha_1$ balances the forces on the corner body.
+
+Each collar and the corner body now receive zero total force, and a total moment of size at most $c_N\eta|H|$, since the unbalanced forces have this size. On one first bundle of each body add the loads $+a$ and $-a$ on the two halves of its patch. The two halves have equal sections whose centroids are $(p/2)\,t$ apart, so this adds no force and the moment $a\,(p/2)\,t\wedge m_\epsilon\ne0$. Choose $a$, with $|a|\le c_N\eta|H|$, to cancel the moment of the body. We call the couples $\pm a$ and the lowering of the load at the corner body the \emph{corrections}.
+
+\step{The bodies.} On a collar or corner body $P$ let $\gamma$ be the traction of all its rods minus the traction of its reference stresses. It lives on the sides where rods end, it has zero force and moment, and $\|\gamma\|_{L^2}\le c_N\eta|H|$ uniformly in $k$: the mismatch $l_\epsilon-m_\epsilon$, the connector loads and the corrections all carry a factor $\eta$, and the total sections of the bundles do not depend on $k$. Let $\varsigma_P$ be the stress of \eqref{eq:neumann}. The stress in $P$ is the reference stress plus $\varsigma_P$. Now fix $\eta=\eta(N)$ so small that
+\begin{equation}\label{eq:eta}
+ \eta\le\sqrt h,\qquad\sum_P\|\varsigma_P\|_{L^2}^2\le h|H|^2,\qquad\frac{|\text{load}|}{\text{section}}\le\sqrt h\,|H|
+\end{equation}
+for every connector and every correction. This is possible because the connector loads, the corrections and the tractions $\gamma$ all carry the factor $\eta$.
+
+\subsection{The block and the assembly}
+What follows holds in the plane and, with the frame of the next subsection, in space. Divide each side of the block into its $N^{d-1}$ \emph{tiles} of side $h$.
+
+\step{The block.} The block is loaded on its sides $x_i=L$ by its first bundles and on its sides $x_i=0$ by the last bundles of the neighbouring periods. Let $\gamma$ be this traction minus the traction of the constant stress $L^{1-d}H$. Three facts about $\gamma$:
+
+\emph{It has zero total force and moment.} Each rod pulls its two ends with opposite forces along one line, and the collars and corner bodies are balanced. So the forces that the rods of one period exert on blocks have zero sum and zero total moment. Of these, the last bundles of face $i$ pull the next block, displaced by $e_i$, with the total force $-He_i$, and by periodicity the same forces act on the side $x_i=0$ of the block itself, at points displaced by $-e_i$. So the forces of all rods on one block add up to zero, and their moments to $\sum_ie_i\wedge He_i$, which vanishes because $H$ is symmetric. The traction of a constant stress is balanced.
+
+\emph{It is bounded,} $|\gamma|\le c|H|$, because the loads are at most $c|H|/N^{d-1}$ on sections of measure $ch^{d-1}$, and the corrections obey \eqref{eq:eta}.
+
+\emph{Its mean over each tile is at most $c\sqrt h\,|H|$.} On a tile of a side $x_i=0$ the last bundles pass exactly $He_i/N^{d-1}$, which is the force of $L^{1-d}H$ on a tile, so the mean is zero. On a tile of a side $x_i=L$ the first bundles pass $\sum_\epsilon q_{i\epsilon}m_\epsilon/N=(He_i-\eta s_i\alpha_it)/N$ in the plane, and in space $He_i/N^2$ up to a term of size $c\eta|H|/N^2$. To this come the corrections on the tiles that carry them. By \eqref{eq:eta} the mean of $\gamma$ over a tile is at most $c\sqrt h\,|H|$ in each case.
+
+Now let $v$ be a function on $\partial B$ and $\bar v_\Sigma$, $\bar\gamma_\Sigma$ the means over a tile $\Sigma$. Then
+\begin{align*}
+ \int_{\partial B}\gamma\cdot v&=\sum_\Sigma\int_\Sigma(\gamma-\bar\gamma_\Sigma)\cdot(v-\bar v_\Sigma)+\sum_\Sigma|\Sigma|\,\bar\gamma_\Sigma\cdot\bar v_\Sigma,\\
+ \int_\Sigma|v-\bar v_\Sigma|^2&=\frac1{2|\Sigma|}\iint_{\Sigma\times\Sigma}|v(x)-v(y)|^2\le c\,h\iint_{\Sigma\times\Sigma}\frac{|v(x)-v(y)|^2}{|x-y|^d}.
+\end{align*}
+So the supremum in \eqref{eq:neumanncube} is at most $c\sqrt h\,|H|$, and the block carries a stress $\varsigma_B$ with the traction $\gamma$ and $\|\varsigma_B\|_{L^2}\le c\sqrt h\,|H|$.
+
+\step{The assembly.} Let $\tau_H$ be $L^{1-d}H+\varsigma_B$ in the block, the bundle stresses in the rods, the reference stresses plus $\varsigma_P$ in the other bodies, and zero in the void. Testing with a smooth periodic displacement and using \eqref{eq:neumann} on every body, the tractions cancel in pairs at the rod ends. So $\tau_H$ is equilibrated on $\T$. The flux of an equilibrated periodic stress through the sections $x_i=\text{const}$ is constant. A section with $L+2g<x_i<1$ meets the solid only in the last rods of face $i$, which pass $He_i$. Hence $\avg{\tau_H}=H$. Finally $\tau_H-H$ is $(L^{1-d}-1)H+\varsigma_B$ in the block, and outside the block, on a volume of at most $ch$, it is bounded by $c|H|$ apart from the stresses $\varsigma_P$. With \eqref{eq:eta} this gives $\|\tau_H-H\|_2^2\le ch|H|^2$. All choices were linear in $H$. This proves Lemma~\ref{lem:frame} in the plane.
+
+\subsection{The frame in space}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=131mm]{figures/shells.pdf}
+\caption{The spatial frame near one face of the block. Two shells at different heights in the gap each hold half of the collars.}
+\label{fig:shells}
+\end{figure}
+
+In the plane a collar cannot be joined to the next collar of its kind without crossing the rods of the collar between them, which is why connectors had to bend. In space there is room: all collars of one kind are joined into a single body, and two such bodies suffice.
+
+\step{Directions.} Let $w_1=(1,1,1)$ and $w_2=(1,2,3)$. On the face $x_i=L$, with $n=e_i$, let $\pi_{ia}$ be the projection of $w_a$ onto $n^\perp$, let $v_{ia}=\pi_{ia}/|\pi_{ia}|^2$ and let $t_{ia}$ be a unit vector of $n^\perp$ orthogonal to $\pi_{ia}$. For $a\in\{1,2\}$ and $r\in\{0,1\}$ put
+\[
+ m_{iar}=n-(n\cdot w_a)\,v_{ia}+r\,t_{ia},\qquad l_{iar}=m_{iar}+\eta\,s_i\,v_{ia}.
+\]
+Then $m_{iar}\cdot n=l_{iar}\cdot n=1$, $m_{iar}\cdot w_a=0$ and $l_{iar}\cdot w_a=\eta s_i$. The vectors $m_{ia0},m_{ia1}$ span $w_a^\perp$. The vectors $\pi_{i1},\pi_{i2}$ are independent for each $i$, so $t_{i1},t_{i2}$ span $n^\perp$.
+
+\step{Geometry.} Let $\gamma_0=10^{-6}$ and $h$, $L$, $g$ as before. Each tile of each face carries four square patches of side $p=h/400$, one for each label $(a,r)$, centred at the points $(jh/5,h/2)$, $j=1,\dots,4$, of the tile. Divide a patch into $k\times k$ equal squares, $k$ even, and keep the concentric square of half the side in each. The first rods of the patch have direction $m_{iar}$ and run from $z=0$ to $z=g$. Its collar is the full sweep of the patch along $m_{iar}$ for $g<z<2g$. Its last rods have direction $l_{iar}$ and run from $z=2g$ to $z=3g$, over the sections where the straight continuations of the first rods leave the collar. Each bundle has the total section $A=p^2/4$. All rods drift sideways by less than $p/100$. The \emph{guard} of a patch is the part of the gap over the square of side $8p$ about its centre. Guards are disjoint, since the patches are $80p$ apart. For $a=1,2$ let $g_1=7g/6$, $g_2=10g/6$, and let shell$_a$ be the set
+\[
+ \bigl\{x\in(0,1)^3:\ x_j>p\ \text{for all }j,\ \ L+g_a<\max_jx_j<L+g_a+g/6\bigr\}
+\]
+minus the closed guards of the patches of the other label.
+The \emph{frame} $a$ is the union of shell$_a$ and all collars of label $a$ (Figure~\ref{fig:shells}). The solid $G$ is the block, the rods and the two frames, repeated periodically.
+
+\step{What meets what.} The shell, before the guards are removed, is the union of three \emph{slabs}, one over each face: the slab over the face $x_i=L$ is the box
+\[
+ L+g_a<x_i<L+g_a+g/6,\qquad p<x_j<L+g_a+g/6\quad(j\ne i).
+\]
+It lies in the middle third of the gap of this face, at the heights between $g_a$ and $g_a+g/6$, and it reaches past the edges of the face, where the three slabs overlap. We check six things.
+\begin{itemize}
+\item \emph{The two shells are disjoint,} because the largest coordinate lies in $(L+7g/6,L+8g/6)$ on one and in $(L+10g/6,L+11g/6)$ on the other.
+\item \emph{A collar meets the slab of its own label over its face, and nothing else of the shells.} A collar lies over its face, within $p$ of the centre of its patch, at the heights $g<z<2g$. So it crosses the height ranges of both slabs over its face. The slab of its own label contains its cross-section there, and the two overlap in an open set. The slab of the other label has had the guard of the patch removed and stays at the distance $3p$ from the collar. The slabs over another face $x_j=L$ have $x_j>L$, and the collar has $x_j<L$.
+\item \emph{Rods and collars of different patches are apart.} Over one face each of them lies within $p$ of the centre of its patch, and the centres are $80p$ apart. Over different faces $x_i=L$ and $x_j=L$ they are apart because the first have $x_j<L$ and the second $x_j\ge L$.
+\item \emph{Rods meet no shell.} The rods over the face $x_i=L$ lie at the heights $0<z<g$ and $2g<z<3g$, and their other coordinates stay in $(p,L)$, because the patches are at least $h/5-p$ from the edges of their tiles. A slab over this face has $g<z<2g$, and a slab over another face $x_j=L$ has $x_j>L$.
+\item \emph{A frame meets no block and no other period.} On a frame the largest coordinate exceeds $L$, so the frame lies outside the block $(0,L)^3$. The block, the rods and the frames of the period displaced by $R\in\mathbb Z^3$ lie in the closed cube $R+[0,1]^3$, and the frames of the period itself lie in $(p,L+2g)^3$, at a positive distance from the boundary of $[0,1]^3$. The rods of the period $R$ have every coordinate in $R_j+(p,1]$, so rods of different periods are apart, and a rod meets another period only where a last rod ends on the next block.
+\item \emph{A frame is a body.} A slab minus the closed guards, which are finitely many disjoint boxes that cross it, is a union of open boxes with a connected overlap graph. The guards of the other faces do not reach it. The three slabs overlap, and each collar is a convex polytope that overlaps its slab.
+\end{itemize}
+So the two frames are disjoint, they are bodies in the sense above with a shape that depends on $N$ only, and they meet the rest of the solid only where rods end on their collars.
+
+\step{The strain $F$.} Translate the block of the period $R$ by $FR$ and the frame $a$ by $FR+w_a/\eta$. For the first rods $\Delta u=w_a/\eta$ is orthogonal to $m_{iar}$. For the last rods $\Delta u=s_in-w_a/\eta$ is orthogonal to $l_{iar}$, because $l_{iar}\cdot w_a=\eta s_i$. Bend the rods by \eqref{eq:bend}. This gives (1) as in the plane.
+
+\step{A stress $H$ with $H:F=0$.} On face $i$ choose loads $q_{iar}$, linear in $H$ and bounded by $c|H|$, with
+\[
+ q_{ia0}+q_{ia1}=\tfrac12\,n\cdot Hn\quad(a=1,2),\qquad\sum_{a,r}q_{iar}\,l_{iar}=Hn .
+\]
+The normal components agree. Given the first two equations, the tangential part of the third prescribes $q_{i11}t_{i1}+q_{i21}t_{i2}$, and $t_{i1},t_{i2}$ span $n^\perp$. Give the first and the last bundle of label $(a,r)$ in each tile the load $q_{iar}/N^2$ and continue the stress of the first rods straight through the collar, as reference stress. At the upper end of its collars the frame $a$ is then left with the total force
+\[
+ f_a=\eta\sum_is_i\,(q_{ia0}+q_{ia1})\,v_{ia}=\frac\eta2\sum_is_i\,H_{ii}\,v_{ia},\qquad w_a\cdot f_a=\frac\eta2\,F:H=0 ,
+\]
+since $w_a\cdot v_{ia}=1$. So $f_a$ lies in $w_a^\perp$, the span of $m_{1a0}$ and $m_{1a1}$. Change the loads of the two first bundles of label $a$ on one tile of face one, by at most $c\eta|H|$, to cancel $f_a$. The frame $a$ is left with a moment of size at most $c_N\eta|H|$, since at each collar the forces of the first and the last bundle act along lines through one point and differ by a vector of size $c\eta|H|$. On each of those two bundles, $r\in\{0,1\}$, and for each tangential coordinate $e_j$, $j\in\{2,3\}$, add loads $+a_{rj}$ and $-a_{rj}$ on the two halves of the patch split along $e_j$. Such a couple has the moment $a_{rj}(p/2)\,e_j\wedge m_{1ar}$. These four bivectors span all bivectors: the planes $e_1^\perp$ and $w_a^\perp$ are distinct, and for a basis $(c_0,c_1,c_2)$ with $c_0$ in both planes, $c_1\in e_1^\perp$ and $c_2\in w_a^\perp$, the products $c_1\wedge c_0$, $c_0\wedge c_2$, $c_1\wedge c_2$ are of the form (vector of $e_1^\perp$)$\,\wedge\,$(vector of $w_a^\perp$). So couples of size at most $c_N\eta|H|$ cancel the moment. These changes of loads and couples are the corrections. Each frame $P$ now carries a balanced traction $\gamma$ with $\|\gamma\|_{L^2}\le c_N\eta|H|$, uniformly in $k$, and \eqref{eq:neumann} gives $\varsigma_P$. Fix $\eta$ by \eqref{eq:eta}. The block and the assembly are as in the previous subsection. The shells end below the height $2g$, so a section with $L+2g<x_i<1$ again meets only last rods. This proves Lemma~\ref{lem:frame}. \qed
+
+\subsection{Fibres on every scale}
+In Lemma~\ref{lem:frame} the energy of the strain $F$ is small, and it becomes smaller as the rods are divided. To make it zero in one fixed solid we divide once and for all, on every scale.
+
+Let $K_0=[1/8,7/8]$. For $j\ge1$ let $K_j$ be the union of $2^j$ equal closed intervals obtained by removing an open interval from the middle of each interval of $K_{j-1}$, of total length $|K_j|=1/2+2^{-j-2}$. The set $K=\bigcap_jK_j$ is closed and symmetric about $1/2$, it has length $1/2$, and the intervals of $K_j$ have length less than $2^{-j}$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=100mm]{figures/fibres.pdf}
+\caption{The section of a bundle of fibres on every scale: the sets $K_j$ decrease to a set of length $1/2$.}
+\label{fig:fibres}
+\end{figure}
+
+\begin{lemma}[A frame with a zero mode]\label{lem:fibres}
+Let $F$ and $N$ be as in Lemma~\ref{lem:frame}. There is a measurable set $G\subset\T$ containing $B$ such that
+\[
+ \inf_{w\in H^1(\T;\R^d)}\avg{\chi_{G'}\,|F+e(w)|^2}=0
+\]
+for every measurable $G'$ that agrees with $G$ outside a compact subset of $B$, and such that \textup{(2)} of Lemma~\ref{lem:frame} holds for $G$.
+\end{lemma}
+\begin{proof}
+Build the frame as before with one change: where a segment of length $\ell$ was divided into $k$ parts with the middle half of each kept, keep instead a copy of $K$ scaled to length $\ell/2$ in each half of the segment. This applies to the patches, in each of their coordinates, and to the sections of the planar connectors. The rods become families of \emph{fibres}, straight segments over a closed section without interior points. The section of a bundle and of each of its halves has the same measure and the same centroid as before.
+
+The stress $(q/A)\,b\otimes b$ on a bundle of fibres is equilibrated inside the gap and exerts the same total forces and moments at its two ends: integrate the derivative of a test displacement along each fibre, and then over the section by Fubini. The tractions on the bodies are functions in $L^2$ of the faces, zero off the sections of the fibres, with the same norms, forces and moments as before, and \eqref{eq:neumann} applies to them. So the loads, the choice of $\eta$ and the estimate of $\tau_H$ are unchanged, and (2) holds.
+
+For the strain, fix $j$ and replace each bundle of fibres by the finitely many rods over the scaled copies of $K_j$, or of products of such copies. These rods contain the fibres and are a positive distance apart. Bend each of them by \eqref{eq:bend} about its own centre line, with the translations of the blocks and frames as before, and glue. The resulting $u_j=Fx+w_j$ is a translation on the block, and on the fibres its strain is at most $c\,\eta^{-1}2^{-j}p/g^2$. So the energy on $G$, and on every $G'$ as in the statement, tends to zero as $j\to\infty$.
+\end{proof}

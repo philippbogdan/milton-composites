@@ -1,0 +1,115 @@
+\section{The moduli: proofs of Theorems~\ref{thm:rect}, \ref{thm:p9}, \ref{thm:p11} and of Proposition~\ref{prop:lip}}\label{sec:moduli}
+
+\subsection{The rectangles}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=108mm]{figures/rect.pdf}
+\caption{Theorem~\ref{thm:rect} for $(\kappa,\mu)=(1/3,1/2)$ in space: the pairs at $f=1/2$, with void and with a rigid phase.}
+\label{fig:rect}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rect}]
+A rotation $\varrho$ acts on $V$ by $E\mapsto\varrho E\varrho^{T}$. It commutes with $D$ and sends $\Pi_n$ to $\Pi_{\varrho n}$. So the set $\mathcal K_f$ of Lemma~\ref{lem:testset} is invariant under rotations. Let $T$ be isotropic with $(T,\Pi)\in\mathcal K_f$. Averaging over all rotations and using the convexity of $\mathcal K_f$ gives $(T,\Pi_0)\in\mathcal K_f$, where $\Pi_0$ is the average of $\Pi_n$ over the sphere. By Theorem~\ref{thm:closure} the isotropic tensors of $\cG_f$ are therefore exactly the isotropic $T$ with $0\preceq T\preceq B_f(\Pi_0)$.
+
+The tensor $\Pi_0$ is self-adjoint and commutes with rotations, so it is a multiple of the identity on $I$ and on the trace-free matrices. Let $P_0$ be the average of the projections onto $C^{1/2}J_n$. It is $P(W_0)$ for the average $W_0$ of $n^{\otimes4}$ over the sphere, which has $N=I/d$. By the formula in Proposition~\ref{prop:moments} with $G=I/\sqrt d$ and $Z=\sqrt\kappa\,I$, its eigenvalue on $I$ is
+\[
+ \mathsf p=\frac\kappa\mu-\Bigl(\frac1\mu-\frac1{\kappa+b}\Bigr)\kappa=\frac\kappa{\kappa+b}.
+\]
+Each projection has trace $d$, so the eigenvalue of $P_0$ on trace-free matrices is $\mathsf r=(d-\mathsf p)/(d(d+1)/2-1)$. Substituting,
+\[
+ b=\kappa\Bigl(\frac1{\mathsf p}-1\Bigr),\qquad s=\mu\Bigl(\frac1{\mathsf r}-1\Bigr).
+\]
+With void $\Pi_0=\Id-P_0$ has the eigenvalues $1-\mathsf p$, $1-\mathsf r$, and with a rigid phase $\Pi_0=P_0$ has $\mathsf p$, $\mathsf r$. By \eqref{eq:B}, $B_f(\Pi_0)$ has the eigenvalues of $D$ times $\pi/(\pi+q)$ for the two eigenvalues $\pi$ of $\Pi_0$:
+\begin{align*}
+ &\text{void:}& d\kappa\,\frac{f(1-\mathsf p)}{1-f\mathsf p}&=dK_f,& 2\mu\,\frac{f(1-\mathsf r)}{1-f\mathsf r}&=2M_f,\\
+ &\text{rigid:}& \frac1{d\kappa}\,\frac{f\mathsf p}{1-f+f\mathsf p}&=\frac1{dK^f},& \frac1{2\mu}\,\frac{f\mathsf r}{1-f+f\mathsf r}&=\frac1{2M^f}.
+\end{align*}
+These are the two rectangles, in stiffness and in compliance. For the last statement, an isotropic $T$ with both eigenvalues strictly below those of $B_f(\Pi_0)$ and the eigenvalue on trace-free matrices positive has at most one zero mode, and Theorem~\ref{thm:onecell} applies.
+\end{proof}
+
+\subsection{Zero bulk and full shear}
+
+\begin{proof}[Proof of Theorem~\ref{thm:p9}]
+(a) By Lemma~\ref{lem:dual}(i), $0\preceq T\preceq fC$. For an isotropic response this is $0\le\kappa_*\le f\kappa$ and $0\le\mu_*\le f\mu$. If $f<1$ then $\mu_*-c\kappa_*\le f\mu<\mu$. If $f=1$ then $T=C$ and $\mu_*-c\kappa_*=\mu-c\kappa<\mu$.
+
+(b) As $f\to1$ we have $K_f\to\kappa$ and $M_f\to\mu$. Choose $f<1$ with $K<K_f$ and $M<M_f$ and apply the last statement of Theorem~\ref{thm:rect}. If $K>0$ the tensor is positive definite, and Theorem~\ref{thm:onecell} gives cubical pores.
+
+(c) follows from (a) and (b).
+\end{proof}
+
+\subsection{The incompressible sheet}
+Let $d=2$ and $0<f<1$. For the energy $Q_\infty$ of \eqref{eq:Qinf} the dual fields are again the equilibrated stresses that vanish outside $S$, and only their deviators cost.
+
+\begin{lemma}[Duality for the incompressible solid]\label{lem:incdual}
+$Q_\infty$ is a finite quadratic form, and
+\[
+ Q_\infty(F)=\max_\tau\Bigl\{2\,F:\avg\tau-\frac1{2\mu}\avg{|\dev\tau|^2}\Bigr\},
+\]
+the maximum being over the equilibrated stresses that vanish outside $S$.
+\end{lemma}
+\begin{proof}
+For $\psi\in L^2(S)$ let $\varphi$ solve $\Delta\varphi=\chi\psi-(1-f)^{-1}\avg{\chi\psi}(1-\chi)$ on $\T$. The right side has mean zero, so $w=\nabla\varphi\in H^1$, $\Div w=\psi$ on $S$ and $\|\nabla w\|_2\le c_f\|\psi\|_2$. So the divergence on $S$ maps $H^1(\T;\R^2)$ onto $L^2(S)$ with a bounded right inverse. In particular there is $w_F$, linear in $F$, with $\tr(F+e(w_F))=0$ on $S$, and $Q_\infty$ is finite.
+
+Let $W_0$ be the space of $w\in H^1$ with $\Div w=0$ on $S$, let $\mathcal E_0$ be the closure of $\{\chi e(w):w\in W_0\}$ in the space $X$ of trace-free fields in $L^2(S;V)$, and let $p_F$ be the projection of $\chi(F+e(w_F))$ onto the orthogonal complement of $\mathcal E_0$ in $X$. Then $Q_\infty(F)=2\mu\avg{|p_F|^2}$, a quadratic form. The functional $w\mapsto\avg{\chi\,p_F:e(w)}$ on $H^1$ vanishes on $W_0$. By the first paragraph it is $\avg{\chi\,\mathsf h\,\Div w}$ for some $\mathsf h\in L^2(S)$. Hence $\tau_F=2\mu\,\chi\,(p_F-\mathsf h\,I)$ is orthogonal to all $e(w)$: it is an equilibrated stress that vanishes outside $S$, with $\dev\tau_F=2\mu\,p_F$. For an admissible $z=F+e(w)$ we have $\chi z-p_F\in\mathcal E_0$ and $\tr z=0$ on $S$, so by \eqref{eq:work}
+\[
+ F:\avg{\tau_F}=\avg{\tau_F:z}=2\mu\avg{\chi\,p_F:z}=2\mu\avg{|p_F|^2}=Q_\infty(F).
+\]
+So $\tau_F$ gives the value $2Q_\infty(F)-Q_\infty(F)$ in the maximum. Conversely, for any such $\tau$ and admissible $z$,
+$2F:\avg\tau=2\avg{\chi\dev\tau:z}\le2\mu\avg{\chi|z|^2}+\avg{|\dev\tau|^2}/2\mu$.
+\end{proof}
+
+In the plane the determinant is a null Lagrangian for stresses: if $\tau$ is equilibrated, then
+\begin{equation}\label{eq:det}
+ \avg{\det\tau}=\det\avg\tau .
+\end{equation}
+Indeed the Fourier coefficient of $\tau$ at $k\ne0$ is a multiple of $t\otimes t$ with $t\perp k$, of determinant zero, and by Parseval the frequencies do not interact. This is the invariance of Lurie and Cherkaev \cite{lc84plate} and of Cherkaev, Lurie and Milton \cite{clm92}, which Milton invokes before Problem 11. Since $\det\tau=(\tr\tau)^2/4-|\dev\tau|^2/2$, the solid with moduli $(\kappa',\mu')$ and the incompressible solid with $1/\mu=1/\mu'+1/\kappa'$ have compliance energies that differ by a multiple of the determinant:
+\begin{equation}\label{eq:shift}
+ \frac{|\dev\tau|^2}{2\mu}=\Bigl(\frac{(\tr\tau)^2}{4\kappa'}+\frac{|\dev\tau|^2}{2\mu'}\Bigr)-\frac{\det\tau}{\kappa'} .
+\end{equation}
+We use the companion solid $(\kappa',\mu')=(2\mu,2\mu)$.
+
+\begin{lemma}[Translation]\label{lem:translation}
+Let $T'$ be the response of a planar cell with $0<f<1$ for the solid $(\kappa',\mu')=(2\mu,2\mu)$ and void, and let $\Delta$ be the tensor with $H:\Delta H=\det H/\kappa'$. On the same cell
+\[
+ Q_\infty(F)=F:\Phi(T')F,\qquad\Phi(X)=X^{1/2}\bigl(\Id-X^{1/2}\Delta X^{1/2}\bigr)^{-1}X^{1/2}.
+\]
+The map $\Phi$ is continuous and injective on $\{0\preceq X\preceq fC'\}$ and commutes with rotations. If $X$ is isotropic with moduli $(K',M')$, then $\Phi(X)$ is isotropic with moduli $(K,M)$ given by
+\[
+ K=\frac{K'}{1-K'/\kappa'},\qquad M=\frac{M'}{1+M'/\kappa'},
+\]
+so that $K=0$ exactly when $K'=0$ and $M=0$ exactly when $M'=0$. For positive moduli this is $1/K=1/K'-1/\kappa'$ and $1/M=1/M'+1/\kappa'$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:dual}, the means of the dual fields form $\ran T'$ and the least compliance energy of a dual field of mean $H$ for the companion solid is $H:T'^\dagger H$. By \eqref{eq:shift} and \eqref{eq:det} the least value of $\avg{|\dev\tau|^2}/2\mu$ is then $H:T'^\dagger H-H:\Delta H$. Lemma~\ref{lem:incdual} gives
+\[
+ Q_\infty(F)=\max_{H\in\ran T'}\bigl\{2F:H-H:T'^\dagger H+H:\Delta H\bigr\}.
+\]
+Substituting $H=T'^{1/2}v$ gives the formula with $\Phi$, provided $\Id-X^{1/2}\Delta X^{1/2}\succ0$ for $X=T'$. Now $C'^{-1}-\Delta$ is the compliance of the incompressible solid, which is positive semidefinite, and $X\preceq fC'$ means $X^{1/2}C'^{-1}X^{1/2}\preceq f\,\Id$. So $X^{1/2}\Delta X^{1/2}\preceq f\,\Id$ and $\Id-X^{1/2}\Delta X^{1/2}\succeq(1-f)\Id$ on the whole set. This gives the continuity. The form $F:\Phi(X)F$ is the value at $2F$ of the Legendre transform of the function equal to $H:X^\dagger H-H:\Delta H$ on $\ran X$ and to $+\infty$ elsewhere. This function is convex and lower semicontinuous, since it is at least $(1-f)\,H:X^\dagger H$ on $\ran X$. So $\Phi(X)$ determines it, hence $X$. The eigenvalues of $\Delta$ are $1/(2\kappa')$ on $I$ and $-1/(2\kappa')$ on trace-free matrices, and those of an isotropic $X$ are $2K'$ and $2M'$. On a common eigenvector of $X$ and $\Delta$, with eigenvalues $x$ and $\delta$, the eigenvalue of $\Phi(X)$ is $x/(1-\delta x)$, also when $x=0$. This gives the moduli.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:p11}]
+Let $\cG_f'$ be the closure of Theorem~\ref{thm:closure} for the companion solid and void. Every response satisfies $T'\preceq fC'$, so by Lemma~\ref{lem:translation} the forms $Q_\infty$ of the cells of fraction $f$ are the images $\Phi(T')$, and their closure is the compact set $\Phi(\cG_f')$. If $\Phi(X)$ is isotropic, then $\Phi(\varrho X\varrho^{-1})=\Phi(X)$ for every rotation $\varrho$ acting on $V$, and $X$ is isotropic because $\Phi$ is injective. So the isotropic members of $\Phi(\cG_f')$ are the images of the isotropic members of $\cG_f'$, which Theorem~\ref{thm:rect} lists: $0\le K'\le K_f'$ and $0\le M'\le M_f'$ with, for $\kappa'=\mu'=b'=2\mu$ and $s'=2\mu/3$,
+\[
+ K_f'=\frac{2f\mu}{2-f},\qquad M_f'=\frac{2f\mu}{4-3f}.
+\]
+The formulas of Lemma~\ref{lem:translation} are increasing in $K'$ and $M'$ and send these ends to
+\[
+ \Bigl(\frac{2-f}{2f\mu}-\frac1{2\mu}\Bigr)^{-1}=\frac{f\mu}{1-f},\qquad\Bigl(\frac{4-3f}{2f\mu}+\frac1{2\mu}\Bigr)^{-1}=\frac{f\mu}{2-f}.
+\]
+This is (a). For (b) let $(K',M')$ correspond to $(K,M)$. Then $0\le K'<K_f'$ and $0<M'<M_f'$, so by Theorem~\ref{thm:rect} one cell of fraction $f$ has the response with moduli $(K',M')$ for the companion solid, and by Lemma~\ref{lem:translation} the same cell has $Q_\infty(F)=K(\tr F)^2+2M|\dev F|^2$. The values $f=19/20$, $K=0$, $M=9\mu/10$ are admissible because $9/10<19/21$. For (c), a sheet of fraction $f<1$ with $\kappa_*=0$ has $\mu_*\le f\mu/(2-f)<\mu$ by (a), and (b) gives values as close to $\mu$ as we please.
+\end{proof}
+
+\subsection{Lipschitz solids}
+
+\begin{proof}[Proof of Proposition~\ref{prop:lip}]
+Let $u_j=x+w_j$ with $w_j$ periodic and $\avg{\chi|e(u_j)|^2}\to0$, and let $\widetilde S\subset\R^d$ be the periodic lift of $S$.
+
+\emph{No component of $\widetilde S$ contains two points $x$ and $x+\lambda$ with $\lambda\in\Lambda\setminus\{0\}$.} Otherwise join them inside the component by a finite chain of balls $D_1,\dots,D_m\subset\widetilde S$, each meeting the next, with $D_m=D_1+\lambda$. By Korn's inequality there are rigid motions $r_{j\nu}$ with $\|u_j-r_{j\nu}\|_{H^1(D_\nu)}\to0$. On the overlaps consecutive motions differ by $o(1)$, so the coefficients of $r_{j1}$ and $r_{jm}$ differ by $o(1)$. But $u_j(x+\lambda)=u_j(x)+\lambda$, so the rigid motion $x\mapsto r_{j1}(x-\lambda)+\lambda$ also approximates $u_j$ on $D_m$. It differs from $r_{j1}$ by the constant $\lambda-\Omega_j\lambda$, where $\Omega_j$ is the skew part of $r_{j1}$. Hence $\Omega_j\lambda-\lambda\to0$, while $\lambda\cdot\Omega_j\lambda=0$. Hence $|\lambda|^2=0$, a contradiction.
+
+\emph{Every component of $\widetilde S$ is bounded.} The closure of $S$ is covered by finitely many small balls inside $S$ and small boundary charts in which $S$ is the connected region on one side of a Lipschitz graph. An unbounded component would contain two different lifts of one of these finitely many connected pieces, hence two points that differ by a period.
+
+\emph{The response vanishes.} Choose a point $x_{\mathcal C}$ in each component $\mathcal C$ of $\widetilde S$ with $x_{\mathcal C+\lambda}=x_{\mathcal C}+\lambda$, which is possible by the first step. For $E\in V$ let $u=Ex_{\mathcal C}$ on $\mathcal C$. The components fall into finitely many classes under translation by periods, so $u-Ex$ is periodic on $\widetilde S$ and bounded with bounded gradient, and it extends to some $w\in H^1(\T;\R^d)$, because $S$ is a Lipschitz domain. As $e(u)=0$ on $S$, the energy of the mean strain $E$ is zero.
+\end{proof}
+
+The same proof applies to the incompressible sheet: if $Q_\infty(I)=0$ for an open $S$ with Lipschitz boundary, then $Q_\infty=0$.

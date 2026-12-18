@@ -1,0 +1,10 @@
+result: smallest B found, against L (an O(b) trend shows as (L-B)/b steady, an O(sqrt b) one as (L-B)/sqrt(b) steady)
+  t=0.36 b=0.01: L=0.022400  C7(i) exact B=0.022209  smallest B=0.016790  L-B=+5.610e-03  (L-B)/b=0.561  (L-B)/sqrt(b)=0.0561  47 forks, from 'rate.py: carried from the best tree at b=0.01'
+  t=0.36 b=0.001: L=0.022400  C7(i) exact B=0.022381  smallest B=0.020798  L-B=+1.602e-03  (L-B)/b=1.602  (L-B)/sqrt(b)=0.0506  47 forks, from 'rate.py: carried from the best tree at b=0.01'
+  t=0.36 b=0.0001: L=0.022400  C7(i) exact B=0.022398  smallest B=0.021976  L-B=+4.237e-04  (L-B)/b=4.237  (L-B)/sqrt(b)=0.0424  47 forks, from 'rate.py: carried from the best tree at b=0.01'
+  t=0.4 b=0.01: L=0.040000  C7(i) exact B=0.039641  smallest B=0.030126  L-B=+9.874e-03  (L-B)/b=0.987  (L-B)/sqrt(b)=0.0987  39 forks, from 'rate.py: carried from the best tree at b=0.01'
+  t=0.4 b=0.001: L=0.040000  C7(i) exact B=0.039964  smallest B=0.036825  L-B=+3.175e-03  (L-B)/b=3.175  (L-B)/sqrt(b)=0.1004  39 forks, from 'rate.py: carried from the best tree at b=0.01'
+  t=0.4 b=0.0001: L=0.040000  C7(i) exact B=0.039996  smallest B=0.039302  L-B=+6.978e-04  (L-B)/b=6.978  (L-B)/sqrt(b)=0.0698  7 forks, from 'C7(i) oblique normals 1 restart'
+  t=0.45 b=0.01: L=0.035000  C7(i) exact B=0.034667  smallest B=0.023824  L-B=+1.118e-02  (L-B)/b=1.118  (L-B)/sqrt(b)=0.1118  67 forks, from 'rate.py: carried from the best tree at b=0.01'
+  t=0.45 b=0.001: L=0.035000  C7(i) exact B=0.034967  smallest B=0.031247  L-B=+3.753e-03  (L-B)/b=3.753  (L-B)/sqrt(b)=0.1187  67 forks, from 'rate.py: carried from the best tree at b=0.01'
+  t=0.45 b=0.0001: L=0.035000  C7(i) exact B=0.034997  smallest B=0.034140  L-B=+8.597e-04  (L-B)/b=8.597  (L-B)/sqrt(b)=0.0860  7 forks, from 'from b=0.01: C7(i) tilted 1 restart'

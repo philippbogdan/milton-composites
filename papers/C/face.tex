@@ -1,0 +1,30 @@
+% The shared face of the five papers.
+% First line of a main file: \input{face}  (it holds \documentclass). Then \begin{document}.
+\documentclass[a4paper,11pt]{article}
+\usepackage[a4paper,left=23mm,right=23mm,top=22mm,bottom=23mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,array,booktabs,graphicx}
+\usepackage{xcolor}
+\usepackage[unicode,hidelinks,bookmarksopen=false]{hyperref}
+\usepackage{orcidlink}
+\usepackage{microtype}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus .7pt}
+\setlength{\emergencystretch}{2.2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+% The palette: vermilion marks the one thing a figure is about; limestone and fired clay
+% are for shaded solids and fields; everything else is black, white and grey.
+\definecolor{vermilion}{HTML}{E73121}
+\definecolor{limestone}{HTML}{DDDAD0}
+\definecolor{firedclay}{HTML}{AE644C}
+% Title block: \Face{Title}{Date line}
+\newcommand{\Face}[2]{{\raggedright\fontsize{23}{27}\selectfont #1\par}\smallskip
+{\large Philipp Bogdan\,\orcidlink{0009-0009-7405-3555}\par}
+{\itshape Imperial College London}\quad
+\href{mailto:philipp.bogdan25@imperial.ac.uk}{\texttt{philipp.bogdan25@imperial.ac.uk}}\par
+{\small #2\par}\smallskip}
