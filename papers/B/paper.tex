@@ -104,6 +104,9 @@ only mutually orthogonal directions, so both parts of the question are answered 
 may take $\sigma_1=1+1/b$ and $\sigma_2=1+2/b$ with $b=1-|S|$, and $\sigma_0$ close to $1$.
 Section~\ref{sec:free} gives $\sigma_0$ and $\eps$ in terms of $b$ and of the gap $\eta$ of
 Theorem~\ref{thm:cell} below.
+One contrast cannot suffice: at a single contrast $\sigma>0$ every composite of the two phases has the effective
+tensor of some laminate of the same volume fraction, by the bounds of Murat and Tartar and of Lurie
+and Cherkaev and their attainment \cite{mt,lc,tartar}, \cite[Section~23.2]{book}.
 
 \smallskip
 \textbf{The test.} Take a composite, laminate or cell, in which the phase $\sigma$ has volume
@@ -190,10 +193,18 @@ real contrast has positive determinant almost everywhere.
 geometries for which the $G$-closure and its lamination closure differ, and proposed conductivity in
 a small magnetic field as a candidate \cite[Remark~2.4 of the arXiv version]{milton}. He pointed to the positive determinant in laminates
 \cite{bn}, to periodic cells of interlinked rings in which the determinant changes sign \cite{bmn},
-and to the sign of $\tr\cof E$, to which the sign of the effective Hall coefficient is related, as a
-quantity that might separate the two classes. Kern has since found two-phase laminates, numerically, in which the
+and to the sign of $\tr\cof E$, to which the sign of the effective Hall coefficient is related \cite{bergman83,bm09}, as a
+quantity that might separate the two classes. Briane and Nesi studied this quantity, the second
+invariant of the field matrix, in laminates: it is non-negative in orthogonal laminates of isotropic
+phases, and it takes negative values in a laminate of three phases \cite[Theorem~2.15 and
+Section~6.3, Proposition~2.14]{bn}. They also used the positive determinant to show that laminates of three or
+more phases do not attain the Hashin and Shtrikman bounds in certain regimes \cite{bn}. Kern has since found two-phase laminates, numerically, in which the
 Hall coefficient is reversed \cite{kern}, so that sign alone does not separate them. What does is
-the determinant itself, used at complex contrast and in the dilute limit. The representation of
+the determinant itself, used at complex contrast and in the dilute limit. Laminates are known not to
+reach the whole $G$-closure for an elastic composite of seven phases built on an example of
+\v{S}ver\'ak \cite[Section~31.9]{book}, and, by a recent preprint, for planar two-phase composites
+governed by systems whose potentials have $16$ or more components \cite{cao}, there too by way of a
+medium that is locally a laminate. The representation of
 $\sigma_*(\sigma)$ by a positive measure, on which the test rests, goes back to Bergman, Milton,
 and Golden and Papanicolaou \cite{bergman,milton81,gp}.
 
@@ -235,6 +246,10 @@ In the cell $\Gamma$ is the Fourier multiplier $k\otimes k/|k|^2$. In the lamina
 $\Gamma(uI)=\sum_v\av{\varphi_vu}\,\varphi_v\,n_v\otimes n_v$ and $\sum_v\av{\varphi_vu}\varphi_v=u-\av u$.
 
 Let $\chi$ be the indicator of the phase $\sigma$, let $f=\av\chi$ and write $\sigma=1+h$.
+The next lemma is standard. For random media, existence and uniqueness of the fields and analyticity
+of the effective tensor off the negative axis are in \cite[Sections~3 and~4]{gp}, and a Hilbert space
+split into orthogonal subspaces, finite-dimensional ones included, is the setting of
+\cite[Section~12.7]{book}. We include the short proof.
 
 \begin{lemma}[The field matrix]\label{lem:field}
 Let $\sigma=1+h\in\C\setminus(-\infty,0]$. There is a unique matrix field $E_h$ with the columns of
@@ -310,7 +325,9 @@ $n\cdot Kn\ne0$ for the laminate itself by the argument given there for $K_i$. F
 the numbers $n\cdot Kn$ are positive.
 \end{proof}
 
-For $\sigma>0$ this is the theorem of Briane and Nesi \cite{bn}. We shall need it off the real axis.
+For $\sigma>0$ this is the theorem of Briane and Nesi \cite[Theorem~2.13]{bn}, and the proof follows
+theirs \cite[Section~6.1]{bn}, where the field on one layer is that on another times the identity plus
+a rank-one matrix, of determinant a ratio of normal conductivities. We shall need it off the real axis.
 
 \smallskip
 \textbf{The representation.} Suppose $0<f<1$ and write $\avx{\cdot}=\av{\chi\,\cdot}/f$ for the mean
@@ -370,7 +387,9 @@ only if $\rho$ is the unit mass at $t$. The pair is then
 $P_t=\bigl(1-\frac1{3(1+t)},\,1-\frac2{3(1+2t)}\bigr)$, and the line $\Bs_t=0$ is the tangent at $P_t$
 to the curve $t\mapsto P_t$, $t\ge\frac13$. Of \eqref{eq:rep} these bounds use only that $\gamma$ is a probability measure on $[0,\infty)$ with mean $\frac13$,
 and not that $\gamma$ lives on $[0,1/b]$. So at a fixed $b$ the lens between the two curves is an outer
-bound: every composite of volume fraction $1-b$ lies in it. The number $b\,\Bs_t$ is
+bound: every composite of volume fraction $1-b$ lies in it. Bergman bounded the conductivity of an
+isotropic composite of known volume fraction at one contrast given its value at another
+\cite{bergman76,bergman}, \cite[Section~27.5]{book}, and the lens is a bound of this kind. The number $b\,\Bs_t$ is
 $\frac32(1+2t)^2$ times the depth below the tangent at $P_t$, measured along the coordinate $M_2$.
 Theorem~\ref{thm:laminates} says that for $\frac13<t<\frac12$ and small $b$ no laminate has
 $\Bs_t<L(t)-\delta$. Theorem~\ref{thm:cell} gives cells that do. At the ends
@@ -552,6 +571,12 @@ $e_2(Y)^-<\Delta R^2\le\Delta(1+|Y|^2)$.
 \end{proof}
 
 \subsection{Stopping a laminate}\label{sec:stop}
+The means $F_v$ of a field $F$ as in Lemma~\ref{lem:mart}(a) form a martingale on the tree with
+increments of rank at most one, the picture of a laminate in \cite[Definition~4]{cassese}; compare
+the bi-martingales of Aumann and Hart \cite{ah}. The construction below splits forks at the
+points $v(\lambda)$ and stops the refined martingale, and \eqref{eq:stoplaw} is the optional stopping
+identity.
+
 Let $v$ be a fork with children $v_1,v_2$ and proportions $\theta,1-\theta$. For $0\le\lambda\le1$ let
 $v(\lambda)$ be the fork with the same children and the proportions $\lambda,1-\lambda$, so that
 $\avv\cdot{v(\lambda)}=\lambda\avv\cdot{v_1}+(1-\lambda)\avv\cdot{v_2}$. Thus $v(\theta)=v$,
@@ -820,7 +845,8 @@ two phases with
 \begin{equation}\label{eq:Kalpha}
    f_\alpha=1-bt\,\tr P_\alpha,\qquad K_\alpha(\sigma)=I+hf_\alpha\,(I+hbt\,P_\alpha)^{-1}.
 \end{equation}
-Joining these by the local laminate at $y$ gives a laminate $\Ls_b(y)$ of the two phases, of rank at
+This is Tartar's formula for coated laminates \cite{tartar}, \cite[Section~9.4]{book}, with core
+$\sigma$ and coating $1$. Joining these by the local laminate at $y$ gives a laminate $\Ls_b(y)$ of the two phases, of rank at
 most $N_0+3$, with a tensor $K_y(\sigma)$. Finally let $K_b(\sigma)$ be the effective tensor of the
 periodic coefficient $y\mapsto K_y(\sigma)$ on $\Tt$. The mean of $\tr D^2\psi$ is zero, so
 $\avs{\tr P_\alpha}=3-Q=1/t$ and the mean volume fraction of the phase $\sigma$ is $\avs{f_\alpha}=1-b$.
@@ -962,7 +988,9 @@ Put
 The function under the minimum is $w(x,q)-y\cdot q$ plus terms independent of $q$. It is strongly
 convex in $q$, so the minimum is attained at a single point $q=q(x,y)$, the solution of
 $y=w_q(x,q)$. The map $(x,q)\mapsto(x,w_q(x,q))$ is a bi-Lipschitz bijection of $\R^3$ which
-commutes with the period translations, and $\psi$ has the same periods as $\tilde w$. With
+commutes with the period translations, and $\psi$ has the same periods as $\tilde w$. The map is the
+partial Legendre transform in the variables $q$, in the higher-dimensional form of Rios, Sawyer and
+Wheeden \cite{rsw}. With
 $\Phi=\psi+(x^2+|y|^2)/2=\max_q(y\cdot q-w(x,q))$ we have $\Phi_x=-w_x$ and $\Phi_y=q$ at
 $q=q(x,y)$, so $\psi\in W^{2,\infty}$. Differentiating once more, with $d:=w_{qx}$,
 \begin{equation}\label{eq:legendre}
@@ -1235,6 +1263,17 @@ where $K_S(\sigma)=\sigma_S(\sigma)I$.
 \end{proposition}
 Measurable means that the trees are subtrees of one finite tree, and that the leaf labels, the
 normals and the proportions, which may degenerate to $0$ or $1$, are measurable in $y$.
+
+The second step of the proof is a case of the local character of the $G$-closure: a field of tensors,
+each a limit of effective tensors of two-phase cells, is itself a limit, in the sense of
+homogenisation, of two-phase mixtures with the same local volume fractions. For one conductivity
+problem in any dimension this is due to Dal Maso and Kohn (unpublished, with a proof in
+\cite[Chapter~2]{allaire}), after Lurie and Cherkaev and, independently, Tartar for two isotropic
+conductors in the plane \cite[Section~1]{bb}. Raitums \cite{raitums} extended it to nonlinear strongly
+monotone operators, and
+Babadjian and Barchiesi \cite{bb} proved a variational version for convex energies of vector-valued
+maps. Their theorem applies to several contrasts at once, on taking one potential for each
+$\sigma\in\Sigma$. We give a direct proof, which keeps the cell periodic and makes it cubic.
 \begin{proof}
 Call a pair $(K(\cdot),f)$ \emph{approximable} if for every $\eps$ there is a measurable
 $A\subset\Tt$ with $\bigl||A|-f\bigr|<\eps$ and $|K_A(\sigma)-K(\sigma)|<\eps$ for $\sigma\in\Sigma$.
@@ -1478,13 +1517,31 @@ arguments, write the Lean proof and the computational checks, and draft the manu
 \begin{thebibliography}{99}\itemsep1pt
 \bibitem{an} G. Alessandrini and V. Nesi, Univalent $\sigma$-harmonic mappings, Arch. Ration. Mech.
 Anal. 158 (2001), 155 to 171.
+\bibitem{allaire} G. Allaire, Shape Optimization by the Homogenization Method, Applied Mathematical
+Sciences 146, Springer, New York, 2002.
+\bibitem{ah} R. J. Aumann and S. Hart, Bi-convexity and bi-martingales, Israel J. Math. 54 (1986),
+159 to 180.
+\bibitem{bb} J.-F. Babadjian and M. Barchiesi, A variational approach to the local character of
+$G$-closure: the convex case, Ann. Inst. H. Poincar\'e Anal. Non Lin\'eaire 26 (2009), 351 to 373.
+\bibitem{bergman76} D. J. Bergman, Variational bounds on some bulk properties of a two-phase
+composite material, Phys. Rev. B 14 (1976), 1531 to 1542.
 \bibitem{bergman} D. J. Bergman, The dielectric constant of a composite material: a problem in
 classical physics, Phys. Rep. 43 (1978), 377 to 407.
+\bibitem{bergman83} D. J. Bergman, Self-duality and the low field Hall effect in 2D and 3D
+metal-insulator composites, in Percolation Structures and Processes (G. Deutscher, R. Zallen and
+J. Adler, eds.), Annals of the Israel Physical Society 5, Israel Physical Society, Jerusalem, 1983,
+297 to 321.
 \bibitem{b26} P. Bogdan, On fourteen problems in the theory of composites, arXiv:2611.29402 (2026).
+\bibitem{bm09} M. Briane and G. W. Milton, Homogenization of the three-dimensional Hall effect and
+change of sign of the Hall coefficient, Arch. Ration. Mech. Anal. 193 (2009), 715 to 736.
 \bibitem{bmn} M. Briane, G. W. Milton and V. Nesi, Change of sign of the corrector's determinant for
 homogenization in three-dimensional conductivity, Arch. Ration. Mech. Anal. 173 (2004), 133 to 150.
 \bibitem{bn} M. Briane and V. Nesi, Is it wise to keep laminating?, ESAIM Control Optim. Calc. Var.
 10 (2004), 452 to 477.
+\bibitem{cao} L. Cao, Hierarchical laminates cannot reproduce all effective properties of planar
+two-phase composites: a counterexample with a 16-component potential, arXiv:2610.37899 (2026).
+\bibitem{cassese} G. Cassese, Martingales, laminates and minimal Korn inequalities, J. Math. Pures
+Appl. 213 (2026), 103941. arXiv:2512.02784.
 \bibitem{folland} G. B. Folland, Introduction to Partial Differential Equations, second edition,
 Princeton University Press, 1995.
 \bibitem{gp} K. Golden and G. Papanicolaou, Bounds for effective parameters of heterogeneous media
@@ -1493,6 +1550,8 @@ by analytic continuation, Comm. Math. Phys. 90 (1983), 473 to 491.
 108 (2023), 235303.
 \bibitem{lean} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, in
 Automated Deduction, CADE 28, Lecture Notes in Computer Science 12699, Springer, 2021, 625 to 635.
+\bibitem{lc} K. A. Lurie and A. V. Cherkaev, Exact estimates of the conductivity of a binary mixture
+of isotropic materials, Proc. Roy. Soc. Edinburgh Sect. A 104 (1986), 21 to 38.
 \bibitem{mathlib} The mathlib Community, The Lean mathematical library, in Proceedings of the 9th
 ACM SIGPLAN International Conference on Certified Programs and Proofs, 2020, 367 to 381.
 \bibitem{milton81} G. W. Milton, Bounds on the complex permittivity of a two-component composite
@@ -1503,5 +1562,14 @@ functions of two-dimensional, two-phase media, in Advances in Multiphase Flow an
 \bibitem{book} G. W. Milton, The Theory of Composites, Cambridge University Press, 2002.
 \bibitem{milton} G. W. Milton, Some open problems in the theory of composites, Philos. Trans. R. Soc.
 A 379 (2021), 20200115. arXiv:2008.03394.
+\bibitem{mt} F. Murat and L. Tartar, Calcul des variations et homog\'en\'eisation, in Les m\'ethodes de
+l'homog\'en\'eisation: th\'eorie et applications en physique, Collection de la Direction des \'Etudes
+et Recherches d'\'Electricit\'e de France 57, Eyrolles, Paris, 1985, 319 to 369.
+\bibitem{raitums} U. Raitums, On the local representation of $G$-closure, Arch. Ration. Mech. Anal.
+158 (2001), 213 to 234.
+\bibitem{rsw} C. Rios, E. T. Sawyer and R. L. Wheeden, A higher-dimensional partial Legendre transform,
+and regularity of degenerate Monge-Amp\`ere equations, Adv. Math. 193 (2005), 373 to 415.
+\bibitem{tartar} L. Tartar, Estimations fines des coefficients homog\'en\'eis\'es, in Ennio De Giorgi
+Colloquium (P. Kr\'ee, ed.), Research Notes in Mathematics 125, Pitman, London, 1985, 168 to 187.
 \end{thebibliography}
 \end{document}

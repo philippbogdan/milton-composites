@@ -27,7 +27,7 @@
 One periodic cell of four rectangles answers three planar problems of Milton in the negative.
 No laminate, of any rank, layer directions and proportions, approaches its conductivity law (Problem~5).
 With $2$ coupled potentials, the least possible number, its effective tensor at volume fraction $11/25$ lies outside the lamination closure, and for a second pair of phases outside the closure of the laminates of all fractions (Problem~2, where Cao used $16$ potentials and has a cell at every fraction), and it gives two positive definite quadratic forms on $\R^{2\times4}$, the gradients of maps from the plane to $\R^4$, whose minimum has $QW<RW$ (Problem~1, where Cao used $\R^{2\times32}$).
-With $1$ potential the opposite holds for every pair of positive definite planar phases, ordered or not, commuting or not: each cell has the effective tensor of an explicit laminate of rank at most two, and the set of effective tensors at each fraction is given in closed form.
+With $1$ potential the opposite holds for every pair of positive definite planar phases, as follows from the work of Grabovsky and Nesi: here each cell has the effective tensor of an explicit laminate of rank at most two, and the set of effective tensors at each fraction is given in closed form.
 Lean~4 proofs cover the three negative answers in the forms printed in Section~\ref{sec:lean}.
 
 \begin{figure}[H]
@@ -60,18 +60,18 @@ conductors $1$ and $9$ & $3$ & $3$ & $81/29$ & $29/9$\\
 \caption{A checkerboard and the laminate of rank two with the same effective tensor at $x=4$. The conductor $x$ is hatched.}\label{fig:stack}
 \end{figure}
 
-For one pair of conductors the laminate reproduces the cell. For the next pair it does not. Whether some laminate has the effective tensor of a cell, at fixed conductors, is a question about a \emph{tensor}. Whether one laminate has it for all conductors at once is a question about a \emph{law}, the function $(\sigma_1,\sigma_2)\mapsto\sigma_*$. Milton's Problems 2 and 5 ask the two questions \cite{milton}, and Problem~1 puts the first of them in the language of energies. For two isotropic planar phases laminates approximate every law \cite[discussion after (3.10)]{milton}. Where each of the fourteen problems of \cite{milton} stands is set out in \cite{bogdan}.
+For one pair of conductors the laminate reproduces the cell. For the next pair it does not. Whether some laminate has the effective tensor of a cell, at fixed conductors, is a question about a \emph{tensor}. Whether one laminate has it for all conductors at once is a question about a \emph{law}, the function $(\sigma_1,\sigma_2)\mapsto\sigma_*$. Milton's Problems 2 and 5 ask the two questions \cite{milton}, and Problem~1 puts the first of them in the language of energies. For two isotropic planar phases laminates approximate every law \cite{milton86}, \cite[Section~18.5]{book}, \cite[discussion after (3.10)]{milton}, and every planar polycrystal of one crystal has the law, as a function of the crystal's conductivity, of a polycrystal built by sequential lamination \cite{cm94}. For two anisotropic phases, in cells symmetric under reflection in a centre line, Milton derives approximations of the law from approximate representations of the underlying operators \cite{milton18}. Where each of the fourteen problems of \cite{milton} stands is set out in \cite{bogdan}.
 
 \textbf{Results.} Move the two cuts of the checkerboard to $2/5$ of the width and $1/5$ of the height (Figure~\ref{fig:hero}). For anisotropic phases:
 \begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
 \item no laminate, and no limit of convex combinations of laminates, has the law of this cell (Theorem~\ref{thm:p5}, Problem~5),
 \item with two coupled potentials and one explicit pair of phases, no laminate of the same fraction comes within $5\cdot10^{-31}$ of its effective tensor (Theorem~\ref{thm:p2}, Problem~2), and for a second explicit pair no laminate of any fraction does (Theorem~\ref{thm:p2}$'$),
 \item two quadratic wells on $\R^{2\times4}$ built from the first pair have $QW<RW$ at an explicit matrix, and the wells can be taken homogeneous, again explicitly (Theorem~\ref{thm:p1}, Corollary~\ref{cor:hom} and the explicit pair after it, Problem~1),
-\item with one potential every cell of every pair of phases has the effective tensor of a laminate of rank at most two (Theorem~\ref{thm:one}).
+\item with one potential every cell of every pair of phases has the effective tensor of an explicit laminate of rank at most two (Theorem~\ref{thm:one}); that the two closures agree in this case follows from the work of Grabovsky and Nesi \cite{grab,nesi,nesi96}.
 \end{itemize}
-Milton records the case of two potentials as open \cite[Remark~2.1]{milton} and asks for the least number of potentials at which the two closures differ \cite[Remark~2.3]{milton}. For seven phases, and with the tensors $K_j$ of his (2.6) in place of the $L_j$, he records that the two closures differ already for three potentials, by a variant of an example of \v{S}ver\'ak \cite{sverak}. For positive definite phases, as in Problem~2, the second and fourth results give the answer two, for the closures at a fixed fraction and for the closures over all fractions. Remark~2.3 also admits semidefinite phases, and for those one potential is not decided here. The third result is for matrices with four columns, and matrices with two or three columns are not decided by it.
+Milton records the case of two potentials as open \cite[Remark~2.1]{milton} and asks for the least number of potentials at which the two closures differ \cite[Remark~2.3]{milton}. For seven phases, and with the tensors $K_j$ of his (2.6) in place of the $L_j$, he records that the two closures differ already for three potentials, by a variant of an example of \v{S}ver\'ak \cite{sverak}. For positive definite phases, as in Problem~2, the second result and the equality at one potential, which follows from \cite{grab,nesi,nesi96} and which the fourth reproves, give the answer two, for the closures at a fixed fraction and for the closures over all fractions. Remark~2.3 also admits semidefinite phases, and for those one potential is not decided here. The third result is for matrices with four columns, and matrices with two or three columns are not decided by it.
 
-Cao answered Problems 1 and 2 first, with $32$ columns and $16$ potentials \cite{cao}. His theorems are stated before ours in Sections \ref{sec:p2} and \ref{sec:p1}. They are not stated for Problem~5, and we do not know whether his obstruction passes to the law of one potential. The proofs are complete, apart from the classical facts cited where they are used. The one argument behind the three negative answers is an inequality on trees, Lemma~\ref{lem:tree}: a polynomial that is affine along every layering, and a separately convex function that forces its mean absolute value up.
+Cao answered Problems 1 and 2 first, with $32$ columns and $16$ potentials \cite{cao}. His theorems are stated before ours in Sections \ref{sec:p2} and \ref{sec:p1}. They are not stated for Problem~5, and we do not know whether his obstruction passes to the law of one potential. The proofs are complete, apart from the classical facts cited where they are used. The one argument behind the three negative answers is an inequality on trees, Lemma~\ref{lem:tree}: a polynomial that is affine along every layering, and a separately convex function that forces its mean absolute value up. Its frame, three coordinates each moved by one class of layerings and Jensen's inequality for functions convex along each coordinate, is that of \v{S}ver\'ak's example \cite{sverak} in the form in which Milton uses it to build a composite that no laminate mimics \cite[Sections~31.8 and~31.9]{book}. The polynomial, the comparison function and the bound are constructed here.
 
 \textbf{Conventions.} Vectors are columns, $a\cdot b$ is the Euclidean product, $J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ is the quarter turn, $\|\cdot\|$ is the operator norm of a matrix and the $L^2$ norm of a function, and $A\preceq B$ is the order of symmetric matrices. Phase~1 is the phase of volume fraction $f$, and the other is phase~0.
 
@@ -104,7 +104,7 @@ The minimiser exists, is unique and linear in $e$. A field $E=e+w$ with $w\in\E^
 \begin{equation}\label{eq:euler}
 \mathbf j-\av{\mathbf j}\in\D^N,\qquad\text{and then}\quad \av{\mathbf j}=L_*e .
 \end{equation}
-The first part is the Euler equation of \eqref{eq:min}, because $\E^N$ and $\D^N$ are orthogonal complements among the fields of mean zero. For the second, let $E'$ be the minimiser at another mean $e'$. Then $e'\cdot\av{\mathbf j}=\av{E'\cdot LE}$, and this symmetric bilinear form of $(e',e)$ is $e'\cdot L_*e$ by \eqref{eq:min}.
+The first part is the Euler equation of \eqref{eq:min}, because $\E^N$ and $\D^N$ are orthogonal complements among the fields of mean zero. For the second, let $E'$ be the minimiser at another mean $e'$. Then $e'\cdot\av{\mathbf j}=\av{E'\cdot LE}$, and this symmetric bilinear form of $(e',e)$ is $e'\cdot L_*e$ by \eqref{eq:min}. This is the abstract setting for effective tensors of \cite[Section~12.7]{book}, with $\D$ for his $\mathcal J$, which admits finite-dimensional spaces such as those of a laminate.
 
 For a cell this is the cell problem of periodic homogenisation. For a laminate we take \eqref{eq:min} as the definition, and it is the classical one. Let $j$ be the root. A field $e+w$ with $w\in\E^N$ has means $e_1,e_2$ below the two children with $\theta_je_1+(1-\theta_j)e_2=e$ and with $e_1-e_2$ a multiple of $n_j$ in each potential, and below each child it is a field of that subtree, of the same kind. Minimising below the children first leaves $\theta_j\,e_1\cdot L^{(1)}e_1+(1-\theta_j)\,e_2\cdot L^{(2)}e_2$, where $L^{(1)},L^{(2)}$ are the effective tensors of the two subtrees. Its minimum over $e_1,e_2$ is the classical formula for layering $L^{(1)}$ and $L^{(2)}$ with normal $n_j$ and shares $\theta_j$, $1-\theta_j$, the effective tensor of ideal layers on separated scales \cite[Chapter~9]{book}. By induction on the tree, \eqref{eq:min} is the tensor of the hierarchical laminate. For one potential we write $\sigma_0,\sigma_1,\sigma_*$.
 
@@ -116,7 +116,7 @@ Thus $\mu$ is a positive measure on directions of total mass $\|\chi-f\|^2=f(1-f
 \begin{equation}\label{eq:cs}
 |K(a,b)|\le\mu(|a|^2)^{1/2}\,\mu(|b|^2)^{1/2}.
 \end{equation}
-We extend $\mu$ linearly and $K$ bilinearly to complex $a,b$, and \eqref{eq:cs} still holds.
+We extend $\mu$ linearly and $K$ bilinearly to complex $a,b$, and \eqref{eq:cs} still holds. On a cell $\mu$ is, with $n$ and $-n$ identified, the H-measure of $\chi$ in the sense of Tartar \cite{tartar89,tartar90}, in the form given for periodic geometries in \cite[(14.7), (14.8)]{book}.
 
 \emph{The four rectangles.} In the unit cell let $\xi_1=1$ where $x_1<2/5$ and $\xi_2=1$ where $x_2<1/5$, both $0$ elsewhere, and
 \[
@@ -193,7 +193,7 @@ Let $X=25f-11+25\sum_{j\in\mathcal X}\Pi_j\chi$, so that $\ell:=X+Y+Z=25\chi-11$
 \begin{equation}\label{eq:jensen}
 \Gamma(25f-11,0,0)\ \le\ \bav{\Gamma(X,Y,Z)},
 \end{equation}
-with equality if $\Gamma$ is affine along these lines.
+with equality if $\Gamma$ is affine along these lines. Milton uses the same inequality for laminate fields \cite[p.~687]{book}.
 
 \emph{Step 2: a polynomial without squares.} Let
 \[
@@ -238,7 +238,7 @@ Hence $\Phi(p,r)\ge\mathbb E\,R\ge10/2213$.
 
 \subsection{Reading the moments from conductivities}
 
-A conductivity measurement does not see rows and columns. The next lemma recovers $\mu$ and $K$ from measurements, at symbols that still mix all directions.
+A conductivity measurement does not see rows and columns. The next lemma recovers $\mu$ and $K$ from measurements, at symbols that still mix all directions. Its expansion is the classical weak-contrast series \cite{brown}, \cite[Sections~14.1, 14.6 and~15.1]{book}, here cut after the third term with an explicit remainder. That $\mu$ gives the second-order term, and that sequential laminates reproduce this term in every geometry in the limit of infinitely many layering directions, are due to Avellaneda and to Tartar \cite{avellaneda,tartar89,tartar90}, \cite[(14.9), (14.10)]{book}. This is why the test below needs the third-order moment $K$.
 
 \begin{lemma}\label{lem:probe}
 Let $0<s<\frac12$, $0<\varepsilon\le\frac18$, $v\in\{e_1,e_2,e_1+e_2\}$ and $e=v/|v|^2$. Take the phases
@@ -330,7 +330,7 @@ and so has every limit of convex combinations of such tensors. Thus $L_{*\sq}\in
 
 The statement concerns $f=11/25$ and laminates of that fraction. Theorem~\ref{thm:p2}$'$ in Section~\ref{sec:free} removes the restriction on the laminates, for a second pair of phases. Cao's theorem covers laminates of all fractions and has a cell at every fraction. The numbers $t$, $M$ and $5\cdot10^{-31}$ are those that the estimates below certify, and the estimates are not optimised. The theorem shows that the two sets differ. It does not say by how much they differ at moderate $t$ and $M$.
 
-Milton records two potentials as an open case \cite[Remark~2.1]{milton}. By Theorem~\ref{thm:one} two cannot be lowered to one, so two is the least number of potentials at which $G_f$ and $GL_f$ differ for some pair of positive definite phases and some fraction. By Theorem~\ref{thm:p2}$'$, and by Theorem~\ref{thm:one} at every fraction, it is also the least number at which the closures over all fractions differ for some pair of positive definite phases. This answers the first question of \cite[Remark~2.3]{milton} for positive definite phases. The remark admits semidefinite phases, and for those one potential is not decided here. He also reports evidence that the two sets agree in planar elasticity, a subcase of two potentials. Neither Theorem~\ref{thm:p2} nor Theorem~\ref{thm:p2}$'$ touches that subcase: an elasticity tensor vanishes on the antisymmetric part of a gradient, and $L_0$, $L_1$ and $\tilde L_1$ are positive definite on all of $\R^4$.
+Milton records two potentials as an open case \cite[Remark~2.1]{milton}. Two cannot be lowered to one: for one potential the two sets agree, as follows from the work of Grabovsky and Nesi \cite{grab,nesi}, see \cite[Section~8]{nesi96}, and as Theorem~\ref{thm:one} proves again. So two is the least number of potentials at which $G_f$ and $GL_f$ differ for some pair of positive definite phases and some fraction. By Theorem~\ref{thm:p2}$'$, and by Theorem~\ref{thm:one} at every fraction, it is also the least number at which the closures over all fractions differ for some pair of positive definite phases. This answers the first question of \cite[Remark~2.3]{milton} for positive definite phases. The remark admits semidefinite phases, and for those one potential is not decided here. He also reports evidence that the two sets agree in planar elasticity, a subcase of two potentials. Neither Theorem~\ref{thm:p2} nor Theorem~\ref{thm:p2}$'$ touches that subcase: an elasticity tensor vanishes on the antisymmetric part of a gradient, and $L_0$, $L_1$ and $\tilde L_1$ are positive definite on all of $\R^4$.
 
 \subsection{One tensor reads rows, columns and their product}
 
@@ -359,7 +359,7 @@ fa,\qquad-t\,\diag(\mu(p),\mu(r))\,\tau a,\qquad t^2\big(\av{\chi T_p(\chi T_r\c
 and a rest of norm at most $\sum_{i\ge3}t^i|a|=t^3|a|/(1-t)$. Since $\tau\,\diag(\mu(p),\mu(r))\,\tau=\diag(\mu(r),\mu(p))$ this is \eqref{eq:H}. Stopping after the first term gives the last assertion.
 \end{proof}
 
-The coefficient of $t^3$ is the mixed moment that Problem~5 needed three probes and a limit to reach. To isolate $\Phi(p,r)$ put
+Like Lemma~\ref{lem:probe}, this is the weak-contrast series \cite[Section~14.1]{book}, here for two coupled potentials. The coefficient of $t^3$ is the mixed moment that Problem~5 needed three probes and a limit to reach. To isolate $\Phi(p,r)$ put
 \begin{equation}\label{eq:loads}
 \hat u=\begin{pmatrix}\frac12-\frac{69}{100}t\\[2pt]\frac12-\frac7{300}t\end{pmatrix},\quad\hat v=\begin{pmatrix}\frac12\\[2pt]-\frac12\end{pmatrix},\quad u=U\hat u,\quad v=U\hat v,\quad O=\hat u\hat u^T-\hat v\hat v^T,
 \end{equation}
@@ -423,7 +423,7 @@ Any $M\ge10^{20}$ serves equally in \eqref{eq:lamPsi} and \eqref{eq:cellPsi}.
 
 \subsection{Laminates of all fractions}\label{sec:free}
 
-The test $\Psi(\cdot,f)$ needs the fraction, which is why Theorem~\ref{thm:p2} compares the cell with laminates of its own fraction only. A second pair of phases writes the fraction into the tensor, and the restriction goes.
+The test $\Psi(\cdot,f)$ needs the fraction, which is why Theorem~\ref{thm:p2} compares the cell with laminates of its own fraction only. A second pair of phases writes the fraction into the tensor, and the restriction goes. The idea is the device of \cite[Section~30.1]{book}, see also \cite[(2.15) to (2.19)]{milton}, where an added field that is constant carries the fraction; here a stiff entry reads the fraction to within $1/M$, inside the class of Problem~2.
 
 \begin{thmprime}
 Let $N=2$, $t=10^{-8}$ and $M\ge10^{40}$, and with $L_0,L_1$ from \eqref{eq:pair} put
@@ -512,7 +512,7 @@ In every geometry, if the phases $L_0,L_1$ on $(\R^2)^N$ have the effective tens
 Let $E=e+w$ and $\mathbf j=LE$ be as in \eqref{eq:euler}. Then $E^d:=\Jc\mathbf j$ has $E^d-\av{E^d}\in\E^N$, because $J\D=\E$, and its current for the dual phases is $L^dE^d=\Jc L^{-1}\mathbf j=\Jc E$, with $\Jc E-\Jc e=\Jc w\in\D^N$. By \eqref{eq:euler} the dual effective tensor maps $\av{E^d}=\Jc L_*e$ to $\Jc e$, for every $e$.
 \end{proof}
 
-For cells this is the classical duality of planar conductivity \cite{keller,dykhne}. The point is that it holds on every laminate with the same labels, which is the primal and complementary pairing of Cao's construction \cite[Section~6]{cao}.
+For cells this is the classical duality of planar conductivity \cite{keller,dykhne}, for anisotropic phases that of Mendelson \cite{mendelson}, \cite[Section~3.1]{book}, and for coupled potentials that of \cite[Section~6.5]{book}. The point is that it holds on every laminate with the same labels, which is the primal and complementary pairing of Cao's construction \cite[Section~6]{cao}.
 
 \subsection{Proof of Theorem \ref{thm:p1}}
 
@@ -521,7 +521,7 @@ For every geometry with fraction $f$ and effective tensor $L_*$ of the pair \eqr
 u\cdot L_*u+p_*\cdot L_*^{-1}p_*+kf=B+t^3\,\Psi(L_*,f)+(p_*-L_*v)\cdot L_*^{-1}(p_*-L_*v).
 \end{equation}
 
-\emph{Lower bound for $RW$.} Consider finite trees of matrices: the root carries a matrix $G$, and the children of a node carrying $G'$ carry $G'+(1-\theta)\,n\otimes a$ and $G'-\theta\,n\otimes a$, with shares $\theta$ and $1-\theta$, where $n$ is a unit vector, $a\in\R^4$ and $0<\theta<1$. Let $V(G)$ be the infimum over such trees of the weighted mean of $W$ over the leaf matrices. Then $V\le W$, by the tree with one leaf, and $V$ is convex along rank-one lines, by grafting two trees under a new root. Hence $RW\ge V$.
+\emph{Lower bound for $RW$.} Consider finite trees of matrices: the root carries a matrix $G$, and the children of a node carrying $G'$ carry $G'+(1-\theta)\,n\otimes a$ and $G'-\theta\,n\otimes a$, with shares $\theta$ and $1-\theta$, where $n$ is a unit vector, $a\in\R^4$ and $0<\theta<1$. Let $V(G)$ be the infimum over such trees of the weighted mean of $W$ over the leaf matrices. Then $V\le W$, by the tree with one leaf, and $V$ is convex along rank-one lines, by grafting two trees under a new root. Hence $RW\ge V$. Successive rank-one splittings are the algorithm of Kohn and Strang for $RW$ \cite{kohnstrang}, \cite[Section~31.5]{book}, see also \cite{pedregal93}.
 
 Take a tree with root $\bar F$ and label each leaf by a well that is smallest at its matrix. This is a laminate geometry with some fraction $f$ of the label $1$. Each column of the leaf matrices, less its mean, is a field in $\E$. By \eqref{eq:min} for the pairs $(L_0,L_1)$ and $(L_0^d,L_1^d)$ and by Lemma~\ref{lem:dual}, the weighted mean of $W$ over the leaves is at least
 \[
@@ -566,7 +566,7 @@ which is more than $4.88\cdot10^{-31}$. Both envelopes are homogeneous of degree
 
 \section{One potential: laminates of rank two suffice}\label{sec:one}
 
-For one potential Milton records what was known \cite[Remark~2.1]{milton}: the equivalence of $G_f$ and $GL_f$ \lq\lq has been established by Nesi \dots\ and Grabovsky \dots, subject to certain assumptions\rq\rq\ about the two phases \cite{nesi,grab,grab96}, and \lq\lq the $n=1$ case where $L_1$ and $L_2$ do not commute, and $L_1-L_2$ is neither positive nor negative semidefinite, is unresolved to my knowledge\rq\rq. For two isotropic phases the equality is due to Lurie and Cherkaev \cite{lc84} and to Murat and Tartar \cite{mt}. Grabovsky \cite{grab} treats every pair with $A\prec B$ and reports the analogous result of Nesi \cite{nesi} for pairs that are simultaneously diagonal and not ordered. When each phase may be rotated freely and the fractions are not fixed, the set of effective tensors is a different one, characterised by Francfort and Murat \cite{fm}. The next theorem needs no hypothesis on the pair, and the remark on the earlier results after it says how it stands to them.
+For one potential Milton records what was known \cite[Remark~2.1]{milton}: the equivalence of $G_f$ and $GL_f$ \lq\lq has been established by Nesi \dots\ and Grabovsky \dots, subject to certain assumptions\rq\rq\ about the two phases \cite{nesi,grab,grab96}, and \lq\lq the $n=1$ case where $L_1$ and $L_2$ do not commute, and $L_1-L_2$ is neither positive nor negative semidefinite, is unresolved to my knowledge\rq\rq. For two isotropic phases the equality is due to Lurie and Cherkaev \cite{lc84} and to Murat and Tartar \cite{mt}. Grabovsky \cite{grab} treats every pair with $A\prec B$ and reports the analogous result of Nesi \cite{nesi} for pairs that are simultaneously diagonal and not ordered. Nesi's review records the $G$-closure with prescribed fractions and fixed orientations as known: by Milton and Kohn \cite{mk88} for commuting ordered pairs, by Grabovsky without commutation, and by his own extension of Grabovsky's proof without the ordering \cite[Section~8]{nesi96}. When each phase may be rotated freely and the fractions are not fixed, the set of effective tensors is a different one, characterised by Francfort and Murat \cite{fm}. The next theorem needs no hypothesis on the pair, and the remark on the earlier results after it says how it stands to them.
 
 Write $A=\sigma_0$ and $B=\sigma_1$ for the two phases, symmetric positive definite $2\times2$ matrices, $f$ for the fraction of $B$, $a_-\le a_+$ for the smaller and the larger of $\det A$ and $\det B$, and
 \[
@@ -582,9 +582,9 @@ where $\Y$ ranges over symmetric $2\times2$ matrices,
 and every tensor in this set is the effective tensor of a laminate of rank at most two with fraction $f$. Rank two cannot be lowered.
 \end{theorem}
 
-The matrix $\Y$ is Milton's $Y$-tensor of the two-phase geometry \cite[Chapter~19]{book}. The proof has two halves: planar duality confines $\det\Y$ (Lemma~\ref{lem:Y}), and an explicit laminate of rank two realises every admissible $\Y$ (Lemma~\ref{lem:rank2}). Neither uses an ordering of $A$ and $B$ or their commutation, and both hold verbatim for cells periodic on any lattice, with the frequencies in its dual lattice.
+The matrix $\Y$ is Milton's $Y$-tensor of the two-phase geometry \cite[Chapter~19]{book}: the formula for $\sigma_*$ in \eqref{eq:CY} is \cite[(19.2)]{book}, and \eqref{eq:Ydef} is the variational principle of \cite[Section~19.6]{book}. The proof has two halves: planar duality confines $\det\Y$ (Lemma~\ref{lem:Y}), and an explicit laminate of rank two realises every admissible $\Y$ (Lemma~\ref{lem:rank2}). Neither uses an ordering of $A$ and $B$ or their commutation, and both hold verbatim for cells periodic on any lattice, with the frequencies in its dual lattice.
 
-\emph{Relation to the earlier results.} A linear change of variables $x\mapsto Px$ maps a geometry periodic on a lattice to one periodic on the image lattice, maps laminates to laminates, keeps fractions, and replaces every conductivity $\sigma$ by $P\sigma P^T/|\det P|$. A suitable $P$ makes $A$ and $B$ diagonal together. So the case that Remark~2.1 records as unresolved is a change of variables away from the diagonal pairs of \cite{nesi}, as reported in \cite{grab}. The results for ordered pairs and for diagonal pairs, taken over all lattices and completed by a limit where $B-A$ is singular, would together give $G_f=GL_f$ for every pair. We have not found this conclusion drawn in the literature. Theorem~\ref{thm:one} does not use it. What it gives is one proof for all pairs without cases, with the laminate of each cell in explicit form and the closure in the closed form \eqref{eq:Gf}.
+\emph{Relation to the earlier results.} A linear change of variables $x\mapsto Px$ maps a geometry periodic on a lattice to one periodic on the image lattice, maps laminates to laminates, keeps fractions, and replaces every conductivity $\sigma$ by $P\sigma P^T/|\det P|$, as in \cite[Section~8.3]{book} up to the constant factor. A suitable $P$ makes $A$ and $B$ diagonal together. So the case that Remark~2.1 records as unresolved is a change of variables away from the diagonal pairs of \cite{nesi}, as reported in \cite{grab}. The results for ordered pairs and for diagonal pairs, taken over all lattices and completed by a limit where $B-A$ is singular, would together give $G_f=GL_f$ for every pair, and Nesi's review states that the $G$-closure in this setting is known \cite[Section~8]{nesi96}. So we do not claim the equality as new. Grabovsky describes Nesi's analysis as one for coaxial pairs and the general case as not clear \cite{grab96}. Theorem~\ref{thm:one} does not use these results. What it adds, as far as we know, is that a laminate of rank at most two suffices for every cell of every pair, with that laminate in explicit form, the closure in the single closed form \eqref{eq:Gf} for every pair, and one proof for all pairs without cases.
 
 \subsection{The matrix \texorpdfstring{$\mathbf Y$}{Y} and its determinant}
 
@@ -609,7 +609,7 @@ The minimiser $w(z)$ of \eqref{eq:Ydef} exists, is unique and linear in $z$, so 
 \av{E\cdot\sigma E}&=g\,(e-fz)\cdot A(e-fz)+f\,(e+gz)\cdot B(e+gz)+\av{w^\circ\cdot\sigma w^\circ}\\
 &=e\cdot Ve+2fg\,e\cdot\Delta z+fg\,z\cdot Sz+\av{w^\circ\cdot\sigma w^\circ}.
 \end{align*}
-Minimising over $w$ at fixed $z$ and then over $z\in\R^2$ gives $e\cdot\sigma_*e=e\cdot Ve-fg\,e\cdot\Delta(S+\Y)^{-1}\Delta e$.
+Minimising over $w$ at fixed $z$ and then over $z\in\R^2$ gives $e\cdot\sigma_*e=e\cdot Ve-fg\,e\cdot\Delta(S+\Y)^{-1}\Delta e$. Where $B-A$ is invertible, the identity $\Y^d=J\Y^{-1}J^T$ shown next also follows from the duality of $Y$-tensors \cite[(19.5)]{book} and the planar duality \cite{mendelson}, \cite[(3.3), (3.4)]{book}. The argument below does not need $B-A$ invertible.
 
 \emph{Duality.} Fix $z$, let $w=w(z)$. Stationarity in \eqref{eq:Ydef} says $\av{\sigma w^\circ\cdot h}=0$ for all $h\in\E$ with $\zeta(h)=0$. So there is a multiplier $\gamma\in\R^2$ with $\av{\sigma w^\circ\cdot h}=\gamma\cdot\av{\chi h}$ for all $h\in\E$. Taking $h=w(z')$ and using that $\sigma w^\circ$ has mean zero in each phase, $fg\,z\cdot\Y z'=fg\,\gamma\cdot z'$, so $\gamma=\Y z$. Hence the field $\sigma w^\circ-(\chi-f)\Y z$ has mean zero and is orthogonal to $\E$. It lies in $\D$, and
 \[
@@ -619,7 +619,7 @@ For the dual conductivity $\sigma^d=J\sigma^{-1}J^T$ we have $\sigma^d(w^d)^\cir
 \[
 \Y^d=J\Y^{-1}J^T=\Y/\det\Y .
 \]
-The last step is the identity $JD^{-1}J^T=D/\det D$ for symmetric invertible $2\times2$ matrices. The same identity gives $\sigma^d=\sigma/\det\sigma$ pointwise, so $\sigma/a_+\preceq\sigma^d\preceq\sigma/a_-$. The constraint set in \eqref{eq:Ydef} does not involve $\sigma$, so $\Y$ is monotone and homogeneous of degree one in $\sigma$. Hence $\Y/a_+\preceq\Y/\det\Y\preceq\Y/a_-$.
+The last step is the identity $JD^{-1}J^T=D/\det D$ for symmetric invertible $2\times2$ matrices. The same identity gives $\sigma^d=\sigma/\det\sigma$ pointwise \cite[(3.5)]{book}, so $\sigma/a_+\preceq\sigma^d\preceq\sigma/a_-$. The constraint set in \eqref{eq:Ydef} does not involve $\sigma$, so $\Y$ is monotone and homogeneous of degree one in $\sigma$. Hence $\Y/a_+\preceq\Y/\det\Y\preceq\Y/a_-$. Duality and the variational principle give in the same way the bound $a_-\le\det\sigma_*\le a_+$, the case $c=0$ of \cite[(22.16), (22.17)]{book}, from the work of Francfort and Murat \cite{fm87}; here the argument is applied to $\Y$.
 
 \emph{Stratified geometries.} Let $E_A,E_B$ be the fields of the simple laminate with normal $m$ at the mean $e$, so $gE_A+fE_B=e$, $E_B-E_A\parallel m$ and $BE_B-AE_A\perp m$. The field $E=E_A+\chi(E_B-E_A)$ has $E-e=(\chi-f)(E_B-E_A)\in\E$ and its current less its mean is $(\chi-f)(BE_B-AE_A)\in\D$. By \eqref{eq:euler}, $\sigma_*e=gAE_A+fBE_B$.
 \end{proof}
@@ -777,20 +777,33 @@ Every number computed in this paper is recomputed by the script \texttt{checks/r
 \par\smallskip
 \textbf{Use of generative AI.} Generative AI tools were used to develop and check mathematical arguments, write the Lean proofs and the computational checks, and draft the manuscript.
 
-\begin{thebibliography}{99}\small
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
 \bibitem{milton} G.~W. Milton, Some open problems in the theory of composites, \emph{Philos. Trans. R. Soc. A} \textbf{379} (2021), 20200115. Problem numbers, equation numbers and quotations follow \href{https://arxiv.org/abs/2008.03394v1}{arXiv:2008.03394v1}.
 \bibitem{cao} L. Cao, Hierarchical laminates cannot reproduce all effective properties of planar two-phase composites: a counterexample with a 16-component potential, \href{https://arxiv.org/abs/2610.37899v1}{arXiv:2610.37899v1} (2026).
 \bibitem{bogdan} P. Bogdan, On fourteen problems in the theory of composites, \href{https://arxiv.org/abs/2611.29402}{arXiv:2611.29402} (2026).
 \bibitem{book} G.~W. Milton, \emph{The Theory of Composites}, Cambridge University Press, Cambridge, 2002.
 \bibitem{dykhne} A.~M. Dykhne, Conductivity of a two-dimensional two-phase system, \emph{Sov. Phys. JETP} \textbf{32} (1971), 63 to 65.
 \bibitem{keller} J.~B. Keller, A theorem on the conductivity of a composite medium, \emph{J. Math. Phys.} \textbf{5} (1964), 548 to 549.
+\bibitem{mendelson} K.~S. Mendelson, A theorem on the effective conductivity of a two-dimensional heterogeneous medium, \emph{J. Appl. Phys.} \textbf{46} (1975), 4740 to 4741.
+\bibitem{milton86} G.~W. Milton, A proof that laminates generate all possible effective conductivity functions of two-dimensional, two-phase media, in \emph{Advances in Multiphase Flow and Related Problems}, G. Papanicolaou, ed., SIAM, Philadelphia, 1986, 136 to 146.
+\bibitem{cm94} K.~E. Clark and G.~W. Milton, Modelling the effective conductivity function of an arbitrary two-dimensional polycrystal using sequential laminates, \emph{Proc. Roy. Soc. Edinburgh Sect. A} \textbf{124} (1994), 757 to 783.
+\bibitem{milton18} G.~W. Milton, Approximating the effective tensor as a function of the component tensors in two-dimensional composites of two anisotropic phases, \emph{SIAM J. Math. Anal.} \textbf{50} (2018), 3327 to 3364.
+\bibitem{brown} W.~F. Brown, Solid mixture permittivities, \emph{J. Chem. Phys.} \textbf{23} (1955), 1514 to 1517.
+\bibitem{avellaneda} M. Avellaneda, Optimal bounds and microgeometries for elastic two-phase composites, \emph{SIAM J. Appl. Math.} \textbf{47} (1987), 1216 to 1228.
+\bibitem{tartar89} L. Tartar, H-measures and small amplitude homogenization, in \emph{Random Media and Composites}, R.~V. Kohn and G.~W. Milton, eds., SIAM, Philadelphia, 1989, 89 to 99.
+\bibitem{tartar90} L. Tartar, H-measures, a new approach for studying homogenisation, oscillations and concentration effects in partial differential equations, \emph{Proc. Roy. Soc. Edinburgh Sect. A} \textbf{115} (1990), 193 to 230.
 \bibitem{lc84} K.~A. Lurie and A.~V. Cherkaev, Exact estimates of conductivity of composites formed by two isotropically conducting media taken in prescribed proportion, \emph{Proc. Roy. Soc. Edinburgh Sect. A} \textbf{99} (1984), 71 to 87.
 \bibitem{mt} F. Murat and L. Tartar, Calculus of variations and homogenization, in \emph{Topics in the Mathematical Modelling of Composite Materials}, A. Cherkaev and R. Kohn, eds., Birkh\"auser, Boston, 1997, 139 to 173. French original 1985.
 \bibitem{grab} Y. Grabovsky, The G-closure of two well-ordered, anisotropic conductors, \emph{Proc. Roy. Soc. Edinburgh Sect. A} \textbf{123} (1993), 423 to 432.
 \bibitem{grab96} Y. Grabovsky, Bounds and extremal microstructures for two-component composites: a unified treatment based on the translation method, \emph{Proc. R. Soc. Lond. A} \textbf{452} (1996), 919 to 944.
 \bibitem{nesi} V. Nesi, Using quasiconvex functionals to bound the effective conductivity of composite materials, \emph{Proc. Roy. Soc. Edinburgh Sect. A} \textbf{123} (1993), 633 to 679.
+\bibitem{nesi96} V. Nesi, Quasiconformal mappings as a tool to study certain two-dimensional $G$-closure problems, \emph{Arch. Ration. Mech. Anal.} \textbf{134} (1996), 17 to 51.
+\bibitem{mk88} G.~W. Milton and R.~V. Kohn, Variational bounds on the effective moduli of anisotropic composites, \emph{J. Mech. Phys. Solids} \textbf{36} (1988), 597 to 629.
+\bibitem{fm87} G.~A. Francfort and F. Murat, Optimal bounds for conduction in two-dimensional, two-phase, anisotropic media, in \emph{Non-Classical Continuum Mechanics}, R.~J. Knops and A.~A. Lacey, eds., London Math. Soc. Lecture Note Ser. 122, Cambridge University Press, Cambridge, 1987, 197 to 212.
 \bibitem{fm} G.~A. Francfort and F. Murat, The proofs of the optimal bounds for mixtures of two anisotropic conducting materials in two dimensions, \emph{Mech. Mater.} \textbf{41} (2009), 448 to 455.
 \bibitem{kohn} R.~V. Kohn, The relaxation of a double-well energy, \emph{Contin. Mech. Thermodyn.} \textbf{3} (1991), 193 to 236.
+\bibitem{kohnstrang} R.~V. Kohn and G. Strang, Optimal design and relaxation of variational problems, I, II, III, \emph{Comm. Pure Appl. Math.} \textbf{39} (1986), 113 to 137, 139 to 182, 353 to 377.
+\bibitem{pedregal93} P. Pedregal, Laminates and microstructure, \emph{European J. Appl. Math.} \textbf{4} (1993), 121 to 149.
 \bibitem{dacorogna} B. Dacorogna, \emph{Direct Methods in the Calculus of Variations}, 2nd ed., Springer, New York, 2008.
 \bibitem{sverak} V. \v{S}ver\'ak, Rank-one convexity does not imply quasiconvexity, \emph{Proc. Roy. Soc. Edinburgh Sect. A} \textbf{120} (1992), 185 to 189.
 \bibitem{grab18} Y. Grabovsky, From microstructure-independent formulas for composite materials to rank-one convex, non-quasiconvex functions, \emph{Arch. Ration. Mech. Anal.} \textbf{227} (2018), 607 to 636.

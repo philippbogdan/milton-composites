@@ -95,7 +95,9 @@ fourteen problems stands.
 Theorems \ref{thm:arc} and \ref{thm:below} attain a stretch of the arc at every volume
 fraction below $(5+\sqrt5)/10$, and Corollary~\ref{cor:mirror} a second one above
 $(5-\sqrt5)/10$. Corollary~\ref{cor:top} gives pairs of
-materials for which the laminate is the most absorbing isotropic composite there is.
+materials for which the laminate is the most absorbing isotropic composite there is. Earlier
+points of the arc are the most absorbing for some pairs \cite[Section~3]{milton},
+\cite[Fig.~6]{kmm}, but not in the example of Corollary~\ref{cor:top}.
 
 \Milton{7}
 He continues: ``In particular, can the assemblages of doubly coated disks or coated spheres be
@@ -446,8 +448,9 @@ and \cite{ljl2} has every dimension. Liu,
 James and Leo obtain it as the contact set of a periodic obstacle problem. From obstacles made
 of several concave quadratic caps they obtain inclusions with several components, among them
 a core inside an annulus, which they call a generalisation of multi-coated spheres
-\cite[Section~3]{ljl2}. There the field is uniform in every component, as it is in the pairs
-of Kang, Kim and Milton \cite{kkm}. In a doubly coated ball the field of the shell is not
+\cite[Section~3]{ljl2}. There the field is uniform in every component, as it is in the inclusion
+pairs first found by Cherepanov \cite{cherepanov} and constructed differently by Kang, Kim and
+Milton \cite{kkm}. In a doubly coated ball the field of the shell is not
 uniform, and the shell needs a potential of its own. The proof below gets it from a second
 obstacle problem inside the body of the first. The
 caps below have sizes proportional to their depth, which keeps the proof short and makes the
@@ -485,6 +488,11 @@ $\nabla v=\nabla g$ on $G\cap\{v=g\}$ and $D^2v=D^2g$ almost everywhere on $G\ca
 not, such that $V(x)\to\infty$ as $|x|\to\infty$.
 \end{enumerate}
 \end{lemma}
+Existence and $C^{1,1}$ regularity of the minimiser used below are \cite[Theorem~1]{ljl2},
+under the same hypotheses on $\psi$, with the regularity drawn there from \cite{brezis}. The
+comparison and second-difference arguments are the standard ones, given for fractional powers
+of the Laplacian in \cite[Propositions~3.6 and 3.10]{silvestre}; they are written out here for
+the bounds in (a) and for (d).
 \begin{proof}
 Let $Y$ be a period, $\mathcal K$ the set of periodic $v\in H^1_{\mathrm{loc}}$ with
 $v\ge\psi$, and $\mathcal J(v)=\int_Y(\tfrac12|\nabla v|^2+cv)$. On $\mathcal K$ one has
@@ -735,7 +743,9 @@ inclusion of Theorem~\ref{thm:inclusion} with $f=1/4$ and $b=8/17$ has $\eps_*=4
 \end{proposition}
 Each material alone has the loss $1$. The circle carries one of the two arcs of Milton's
 lens \cite{milton81}, that of the doubly coated disks with $q$ in the core. The proof below
-extends this bound from isotropic composites to the half trace of any cell.
+extends this bound from isotropic composites to the half trace of any cell. Its cancellation of
+the non-zero frequencies is the device of the translation method \cite{lc,mt}; for complex
+moduli see \cite{cg} and the trace bounds of \cite[Sections~23.6 and 23.7]{book}.
 \begin{proof}
 For loads $e,e'$ with fields $E,E'$ we have $e'\cdot\eps_*e=\mean{E'\cdot\eps E}$, because
 $E'-e'$ is a gradient and $\eps E$ is divergence free. So $\eps_*$ is a symmetric matrix, and
@@ -829,7 +839,12 @@ at $y$, and in case (4) inside a cusp, and none of these sets contains a sector.
 holds: $\partial O$ is a regular real-analytic curve, and $S$ continues holomorphically across
 it. So $\Theta$ is smooth
 up to $\partial O$ from $\Omega$, and on $\partial O$ we have $\Theta=0$, $\nabla\Theta=0$ and
-$D^2\Theta=\nu\otimes\nu$ with $\nu$ the unit normal.
+$D^2\Theta=\nu\otimes\nu$ with $\nu$ the unit normal. This paragraph is the case of a convex
+coincidence set of Sakai's theorem on free boundaries in the plane
+\cite[Theorem~1.1]{sakai93}, which uses the same function $S$ \cite[Lemma~2.1]{sakai93} and
+also gives the smoothness of $\Theta$ up to $\partial O$; the step added here is that convexity
+leaves only case (1). On rectangular lattices $O$ is one of Vigdergauz's inclusions \cite{ljl},
+for which Grabovsky and Kohn \cite{gk} give an explicit formula.
 
 For a unit vector $e$ the function $\partial_e^2\Theta\ge0$ is harmonic in $\Omega$. If it
 vanished at a point of $\Omega$ it would vanish in $\Omega$, and then
@@ -1064,9 +1079,26 @@ Phys. Solids 208 (2026), 106429. The quotation is from the conclusions of arXiv:
 polycrystals, J. Phys. C: Solid State Phys. 10 (1977), 407 to 417.
 \bibitem{ljl2} L. Liu, R. D. James and P. H. Leo, New extremal inclusions and their
 applications to two-phase composites, arXiv:2107.04088 (2021).
+\bibitem{cherepanov} G. P. Cherepanov, Inverse problems of the plane theory of elasticity,
+J. Appl. Math. Mech. 38 (1974), 915 to 931.
 \bibitem{kkm} H. Kang, E. Kim and G. W. Milton, Inclusion pairs satisfying Eshelby's uniformity
 property, SIAM J. Appl. Math. 69 (2008), 577 to 595.
+\bibitem{brezis} H. Brezis and D. Kinderlehrer, The smoothness of solutions to nonlinear
+variational inequalities, Indiana Univ. Math. J. 23 (1974), 831 to 844.
+\bibitem{silvestre} L. Silvestre, Regularity of the obstacle problem for a fractional power of
+the Laplace operator, Comm. Pure Appl. Math. 60 (2007), 67 to 112.
+\bibitem{lc} K. A. Lurie and A. V. Cherkaev, Exact estimates of conductivity of composites
+formed by two isotropically conducting media taken in prescribed proportion, Proc. Roy. Soc.
+Edinburgh Sect. A 99 (1984), 71 to 87.
+\bibitem{mt} F. Murat and L. Tartar, Calcul des variations et homog\'en\'eisation, in Les
+m\'ethodes de l'homog\'en\'eisation: th\'eorie et applications en physique, Eyrolles, Paris,
+1985, 319 to 369.
+\bibitem{cg} A. V. Cherkaev and L. V. Gibiansky, Variational principles for complex
+conductivity, viscoelasticity, and similar problems in media with complex moduli, J. Math.
+Phys. 35 (1994), 127 to 145.
 \bibitem{sakai} M. Sakai, Regularity of a boundary having a Schwarz function, Acta Math. 166
 (1991), 263 to 297.
+\bibitem{sakai93} M. Sakai, Regularity of free boundaries in two dimensions, Ann. Sc. Norm.
+Super. Pisa Cl. Sci. (4) 20 (1993), 323 to 339.
 \end{thebibliography}
 \end{document}
